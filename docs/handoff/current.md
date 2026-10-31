@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-10-31T21:34:00+08:00
+Updated: 2026-11-01T06:15:00+08:00
 Repository: aegis-360
 Branch: main
-Baseline commit: 9736867a98c24a845a6974adc29bf78505c8bcff
-Remote status: `origin/main` matched baseline at last local verification; exact-SHA GitHub `validate` CI passed for baseline. This milestone is local and unpublished.
-Working tree at checkpoint: milestone source, scripts and docs are expected edits; verify status before further work.
+Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
+Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
+Working tree at checkpoint: clean before this handoff edit; verify status before further work.
 
 ## Objective
 
@@ -16,7 +16,7 @@ prepares an independent successor gate. Global planning owns view choice (ADR
 
 ## Last completed milestone
 
-The guided v3 result is published at `BinHsu/aegis-360@9736867` with exact-SHA
+The guided v3 diagnosis is published at `BinHsu/aegis-360@9f93c4a` with exact-SHA
 green `validate` CI. Two serial six-packet runs completed 12/12, were
 byte-identical per packet, and got 3/6 labels right. A 2026-10-31 visual audit
 localized the Old Ghost 205.6-second center error to observation, the Old Ghost
@@ -26,8 +26,7 @@ comparison to unresolved label/time scale. See
 
 ## Repository state
 
-- The current source/docs milestone is local only. Confirm final changed files
-  with `git status`; do not infer remote publication from a local commit.
+- The Stage A error-localization milestone was published at `BinHsu/aegis-360@9f93c4a`; exact-SHA CI passed.
 - T7 holds all media, model weights, raw outputs, compiled binaries and build
   scratch. Only source, scripts and path-free aggregate evidence enter Git.
 - The active SQLite task ledger is local and gitignored; no delegate is active.
@@ -67,14 +66,11 @@ Inspect guided candidate rankings at field-choice tokens, then freeze an
 independent, source-diverse center-event review pack excluding the six exposed
 centers and their ±30-second neighborhoods. Human review must establish labels
 before another model gate.
-Cursor CLI is not logged in; the app account is visible, but an isolated
-workspace and Grok 4.7 High route have not been verified. No payload was sent.
-Remote publication of this local milestone requires separate authorization.
+Cursor app Grok 4.7 High Fast decoded a synthetic one-frame video through a local FFmpeg command. The Cursor CLI is now authenticated to the owner-confirmed Google account, and `grok-4.7-high` is listed. A synthetic Agent-mode, network-denied CLI probe decoded a blue frame; Ask mode blocked even read-only FFmpeg. Two complete benchmark videos are copied and hash-verified in isolated T7 build space. No benchmark media or prompt was sent to Grok. The prior eight-image code covered only that unused packet; the full-video snapshot and refreshed manifest await their own exact send code.
 
 ## Next commands
 
-Validate the handoff, review the local diff, then use the design protocol to
-prepare the independent review pack without running model inference on it:
+Validate the handoff and local diff. Review the full-video send manifest and obtain its exact code before running Grok in the verified sandboxed Agent mode:
 
 ```sh
 cd ~/Documents/aegis-360
@@ -89,13 +85,11 @@ The approved project data root is T7 `aegis-360-items`. Guided diagnostic
 status and private media remain in its `build/sga4/` tree. Synthetic sensitivity,
 unguided control, first-logit readouts and grammar build products remain in
 separate T7 `build/` trees named by their scripts and experiment record.
-The public-only Cursor review brief is under a private temporary directory;
-no nonpublic input has been disclosed.
+The full-video Grok input copies, hashes, prompt and unsent manifest are under the approved T7 `build/stage-a-full-video-grok-v1/` area. A two-center eight-image diagnostic and local agent assessment are under the approved T7 `outputs/stage-a-cross-review-v1/` area; that narrower packet was not sent. No benchmark media was disclosed to Grok.
 
 ## Active agents
 
-No delegated work or background job should remain when this checkpoint is
-committed. Verify any live local build process before stopping or resuming it.
+No delegated work or background job remains. No Cursor login or synthetic probe process remains active.
 
 ## Safety and claims
 

@@ -4,7 +4,7 @@
 
 The first guided SmolVLM2 Stage A candidate remains **rejected**: two serial
 six-packet known-label runs completed 12/12 and were byte-identical per packet,
-but only 3/6 labels matched. `BinHsu/aegis-360@9736867` is published and its
+but only 3/6 labels matched. `BinHsu/aegis-360@9f93c4a` is published and its
 exact-SHA `validate` CI check passed. The six packets are now diagnostics, not
 an independent holdout.
 
