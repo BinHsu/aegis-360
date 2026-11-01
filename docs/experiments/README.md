@@ -133,6 +133,7 @@ privacy-safe summaries when results exist.
 - `stage-a-palette-composite-2026-11-01.md`: supported single-image side-by-side representation also missed the frozen palette change; no real-media inference followed.
 - `stage-a-next-model-proposal-2026-11-01.md`: historical pinned Qwen3-VL acquisition proposal, superseded by the completed acquisition record.
 - `stage-a-qwen3-vl-acquisition-2026-11-01.md`: owner-coded pinned 16-file Qwen3-VL acquisition, independent hashes, stale-index fallback and bounded offline load pass; no Stage A inference claim.
+- `stage-a-claude-qwen-review-2026-11-01.md`: one owner-coded, tool-free Opus 5.5 cross-review; upstream content IDs and post-load artifact binding closed its strongest evidence gaps before synthetic inference.
 
 ## Required experiment record
 

@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-01T20:05:00+08:00
+Updated: 2026-11-01T19:46:39+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: Qwen acquisition/load records committed locally; verify status before further work.
+Working tree at checkpoint: Claude review, upstream verification and load audit records; verify status before further work.
 
 ## Objective
 
@@ -121,15 +121,18 @@ passed. This is installed capability, not a passing semantic successor. See
 The frozen SmolVLM2 discriminators are complete and rejected. Qwen3-VL is
 installed and load-tested but has not passed a synthetic inference gate.
 Freeze that gate before any Qwen inference on six new real cases; the scoring
-rule must also be frozen. The owner requested a read-only Claude Opus 5.5 1M
-review. Its 26,983-byte inline payload and nine-source manifest are frozen
-under T7 `build/stage-a-claude-qwen-review-v1/`; manifest SHA-256 is
-`f7a18a91923d4e21ae8c665db14e2e3307c9e7938b53fc83a3db74949deb4078`.
-It contains code and hash-only evidence, no weights or media. A fresh send
-code is pending; no Claude payload has been sent.
+rule must also be frozen. The owner-coded Claude Opus 5.5 1M review completed
+one tool-free request on its exact 26,983-byte payload; raw result SHA-256 is
+`6b374f8424bd68113b7c7d16d6f2c580e72bd8e6becb50fab4a45619bb5ac425`.
+Its strongest evidence gaps were checked: all 16 upstream content IDs/sizes
+match, and a post-load audit binds current model/build artifacts. See
+`docs/experiments/stage-a-claude-qwen-review-2026-11-01.md`. No new Claude
+request is authorized or needed for this packet.
 The six-case agent labels are provisional and artifact class remains untested.
 The Qwen acquisition consumed owner code `373` for its pinned public model
 snapshot; that code authorizes no Claude request or other payload.
+The Claude review consumed owner code `195` for its single frozen payload;
+that code authorizes no additional request.
 Cursor CLI is authenticated to the owner-confirmed account. The full-video Agent request consumed code `送 458` and is invalid; the 26-image Ask review consumed `780`; the six-case Ask review consumed `823`. None authorizes a retry or new payload. The extra `183` in the owner's reply had no matching payload and was not used.
 The owner named Claude CLI as an external review route with the same
 Codex-to-external-review balance as Cursor. Claude Code CLI 2.1.316 is logged
@@ -139,7 +142,7 @@ This capability check is not payload authorization.
 
 ## Next commands
 
-Validate the handoff and review the local experiment record. Next action is to receive the exact Claude send code, verify frozen hashes/account/model/tool-free settings, and run one read-only review. In parallel, a local Qwen synthetic gate can be frozen; no push is authorized:
+Validate the handoff and review the local experiment record. Next action is to freeze and run a bounded Qwen synthetic sensitivity gate with immediate model/runtime hashes, network denial and output-write confinement. No push is authorized:
 
 ```sh
 cd ~/Documents/aegis-360
@@ -160,7 +163,7 @@ Prompt v2 frozen asset tree and its two rejected synthetic runs are under T7 `bu
 The invalid two-image run is under T7 `build/stage-a-pair-sensitivity-v1/`; the two-frame output and superseding audit are under T7 `build/stage-a-pair-video-sensitivity-v1/`. Their frozen prompts and binaries are separate T7 `build/` trees named in the experiment record.
 The one-field prompt and two synthetic outputs are under T7 `build/stage-a-palette-probe-v1/` and `build/stage-a-palette-probe-results-v1/`.
 The single-image composite build, frozen prompt and two synthetic outputs are under T7 `build/stage-a-center-pair-composite-adapter-v1/`, `build/stage-a-palette-composite-v1/` and `build/stage-a-palette-composite-results-v1/`.
-The verified Qwen model files are under T7 `models/qwen3-vl-4b-instruct-mlx-4bit/`, and the corrected load probe is under `build/stage-a-qwen-load-probe-v2/`. The Claude review snapshot and send manifest are under `build/stage-a-claude-qwen-review-v1/`; no request has been sent.
+The verified Qwen model files are under T7 `models/qwen3-vl-4b-instruct-mlx-4bit/`, and the corrected load probe is under `build/stage-a-qwen-load-probe-v2/`. The consumed Claude review snapshot and raw result are under `build/stage-a-claude-qwen-review-v1/` and `build/stage-a-claude-qwen-review-v1-result/`. Upstream and post-load audits are under `build/stage-a-qwen-upstream-content-v1/` and `build/stage-a-qwen-load-audit-v1/`.
 
 ## Active agents
 

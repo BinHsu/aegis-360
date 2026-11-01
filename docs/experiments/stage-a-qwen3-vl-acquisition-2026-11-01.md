@@ -20,6 +20,10 @@ claim Apache-2.0, as does the [upstream model card](https://huggingface.co/Qwen/
 The full per-file hash record remains on T7; model files are not committed.
 The repository installed-asset verifier passed for this weights file and all
 four preexisting installed entries.
+An additional pinned-revision HEAD check matched upstream content IDs and
+byte sizes for all 16 files, including SHA-256 for the weights and tokenizer
+Xet files. See `stage-a-claude-qwen-review-2026-11-01.md` for the independent
+review that prompted this check and its bounded result.
 
 The pinned snapshot includes `model.safetensors.index.json`, but its 713
 original shard keys name two absent shard files and have no key overlap with
@@ -32,6 +36,9 @@ corrected v2 build used that library and passed in 6.084 seconds, with exit 0,
 peak sampled RSS 995,065,856 bytes, swap rise 2,025,062,400 bytes, nominal
 peak thermal and no resource stop. Sampled RSS does not measure total unified
 memory, and this load does not prove image/video inference or Stage A accuracy.
+The post-load audit subsequently rehashed all 16 files and matched the built
+probe source, binary, Metal library and pinned loader. It is current identity
+evidence, while an inference runner still needs its own immediate preflight.
 
 Next, freeze an offline Qwen visual-temporal synthetic sensitivity treatment
 before using any fresh real-media cases. The six new sampled-frame labels

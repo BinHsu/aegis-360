@@ -193,8 +193,8 @@ specific directing question. No new video is currently awaiting owner review.
 
 ## Next action
 SmolVLM2 has no passing Stage A successor. Owner code `373` acquired pinned
-Qwen3-VL 4B 4-bit MLX; 16/16 hashes and an offline model load passed. See
-`docs/experiments/stage-a-qwen3-vl-acquisition-2026-11-01.md`. Freeze and pass
-Qwen synthetic inference before six fresh cases. Claude review of nonpublic
-code needs a separate exact-payload code. No outbound review or push has
+Qwen3-VL 4B 4-bit MLX; upstream content IDs, local hashes and offline load
+passed. Owner code `195` covered one tool-free Opus 5.5 review; its key
+evidence gaps were audited. See `docs/experiments/stage-a-claude-qwen-review-2026-11-01.md`.
+Freeze and pass Qwen synthetic inference before six fresh cases. No push has
 occurred; local commits after `9f93c4a` have no CI result.
