@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T05:37:00+08:00
+Updated: 2026-11-02T05:43:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: Qwen cross-view synthetic screen and next holdout preparation; verify status before further work.
+Working tree at checkpoint: fresh cross-view holdout, negative-only Qwen pilot and unsent Grok review manifest; verify status before further work.
 
 ## Objective
 
@@ -104,6 +104,19 @@ narrow prompt failed the same rotation control. This is development evidence;
 no fresh real holdout has been inferred. See
 `docs/experiments/stage-a-qwen-crossview-relation-2026-11-02.md`.
 
+A fresh six-case, three-source sampled-frame holdout was frozen outside all
+exposed center neighborhoods. Its 36 PNGs and two text files passed hash,
+mode and shape audit; all QA sheets and center pairs were locally inspected.
+Local provisional labels are six no-change centers and remain outside the
+model/reviewer snapshot. The cross-view Qwen candidate completed two serial
+12-request offline runs: all six classes matched local provisional labels,
+and all 12 stdout payloads repeated byte-identically. This is negative-only
+feasibility, not Stage A acceptance. A new 38-file Grok 4.7 High request is
+prepared and unsent, manifest SHA-256
+`329eea642f3c18c65ea040d4db817dcd190e71822e0341aaf2ded62951448d85`.
+Cursor CLI account login was restored and verified with payload-free status.
+See the cross-view holdout and Qwen real-pilot experiment records.
+
 ## Repository state
 
 - The Stage A error-localization milestone was published at `BinHsu/aegis-360@9f93c4a`; exact-SHA CI passed.
@@ -175,12 +188,14 @@ no fresh real holdout has been inferred. See
 
 ## Pending
 
-Select and freeze fresh source-diverse center cases outside all exposed
-neighborhoods, prepare local sampled frames, and obtain independent
-cross-review under a concrete new send scope if external Grok is used.
-Freeze Qwen pilot scoring before inference. No real artifact positive or
-human adjudication is established. Stage B remains gated. No push is
-authorized.
+The exact T7 Grok review manifest awaits the owner's fresh send code; the
+prior code for another packet cannot authorize it. Only after that code,
+rehash all 38 files and verify the full Cursor account/model/read-only scope
+immediately before one request; then inspect the final result and label
+agreement. The six-case holdout has no locally observed story or artifact
+positive. Even independent agreement on these negatives cannot open Stage B.
+Prepare a separately frozen positive-class evaluation path afterward.
+No push is authorized.
 
 ## Next commands
 
@@ -188,8 +203,12 @@ From `~/Documents/aegis-360`:
 
 ```sh
 python3 scripts/check_handoff.py
-python3 -m py_compile scripts/*qwen*py
 ```
+
+After the exact new owner code arrives, inspect the T7
+`build/stage-a-crossview-holdout-v1/send-authorization.json` manifest,
+rehash its files and invoke `scripts/run_cursor_readonly_image_review.py`
+with that manifest and code once in an unsandboxed network-capable shell.
 
 ## External artifacts
 

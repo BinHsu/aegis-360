@@ -192,8 +192,9 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-The old narrow Qwen pilot is rejected at 3/6 provisional matches. A separate
-cross-view prompt passed four synthetic controls, including the cyclic view
-permutation that defeated the old prompt and a genuine drawn scene change.
-Prepare a fresh source-diverse sampled-frame holdout before natural-video
-inference; the old six are exposed diagnostics. Stage B remains gated.
+A fresh six-case sampled-frame holdout has 36 audited PNGs. Local provisional
+review labels all six center pairs no-change. The frozen Qwen cross-view
+candidate matched 6/6 in two serial runs; all 12 repeated outputs were byte
+identical. This tests negatives only. A new exact 38-file Grok review request
+is prepared but unsent pending its fresh owner code. The real story-change
+and capture-artifact positive classes remain untested; Stage B stays gated.

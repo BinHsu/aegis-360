@@ -148,6 +148,9 @@ privacy-safe summaries when results exist.
 
 - `stage-a-qwen-crossview-relation-2026-11-02.md`: explicit cross-view landmark matching passed four synthetic controls, including the prior view-order failure; fresh real holdout remains untested.
 
+- `stage-a-crossview-holdout-2026-11-02.md`: six new source-diverse sampled-frame cases, 36-image audit, local provisional all-negative review and prepared unsent Grok manifest.
+- `stage-a-qwen-crossview-real-pilot-2026-11-02.md`: offline Qwen matched all six local provisional no-change cases with 12/12 byte-identical serial repeats; no real positives or independent labels.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,
