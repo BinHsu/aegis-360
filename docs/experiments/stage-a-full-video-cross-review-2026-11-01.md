@@ -1,10 +1,10 @@
 # Full-video Stage A cross-review attempt (2026-11-01)
 
-**Conclusion:** the independent Grok full-video review is invalid and incomplete. The first authorized Cursor CLI request exceeded its frozen local read scope before any visual judgment, so it was stopped without a result. The local review covers both timelines at five-second samples plus two center pairs; it is provisional evidence, not two-reviewer agreement or a model gate.
+**Conclusion:** the first Grok full-video request was invalid, but a separately authorized read-only review of 26 fixed images completed. Local and Grok sampled-frame reviews agree at both checked centers. This is two-reviewer agreement over five-second visual samples and two dense center pairs, not complete frame/audio coverage or a model gate.
 
 ## Question and decision
 
-Can the local reviewer and Cursor Grok 4.7 High independently inspect the full Old Ghost Road and Skiing videos, then agree on supported center events without the owner labeling every packet? The decision unlocked is whether those judgments can form an independent successor review set. This run does not unlock that decision.
+Can the local reviewer and Cursor Grok 4.7 High independently inspect the full Old Ghost Road and Skiing videos, then agree on supported center events without the owner labeling every packet? Direct full-video review failed the tool-scope gate. The owner then authorized a narrower fixed-image request; its two center judgments agree, but the sampled coverage cannot establish all full-video events or an independent model holdout.
 
 ## Frozen request and environment
 
@@ -26,6 +26,14 @@ The local reviewer generated one source frame every five seconds, rendered four 
 
 At Old Ghost Road 43.1 s, the 42.85/43.35 s center pair changes from a rider on an exposed trail to a broad ridge panorama without that rider; the local provisional judgment is `center_supported` / `story_change`. At Skiing 100.0 s, the 99.75/100.25 s center pair shows the same snowy run, lift, trees and mountain with ordinary forward travel; the local provisional judgment is `center_refuted` / `no_semantic_change`. The full-span sheets contextualize these judgments but do not make the five-second sampling complete frame-by-frame inspection. Short events between samples, audio and exact onset timing remain unverified. Neither local judgment is owner ground truth.
 
+## Authorized sampled-frame Grok review
+
+After the invalid video request, the owner supplied `780` for one frozen Ask-mode request to Cursor CLI account `<redacted-account>`, model `grok-4.7-high`. The manifest SHA-256 was `e0441f535aaf6defcfc8deecd75a891dbd549255e8f26b07702b2d1a711c5ab0`. The exact payload was 18 five-second contact sheets (Old Ghost Road 5, Skiing 13), eight center stills, and one prompt, 86,802,056 bytes total, under T7 `build/stage-a-grok-readonly-images-v1/snapshot/`. All 27 file hashes and 0444 modes passed before and after. The request used `--mode ask --sandbox enabled --trust`; its supervisor would stop shell, web, MCP, or outside-snapshot reads. The event stream records 26 distinct images read, 37 tool calls each started/completed, one final `result`, exit 0, and no observed tool-scope violation. Elapsed time was 674.4 s. Raw image payload, prompt and result stay on T7 in `build/stage-a-grok-readonly-images-v1/run-v1/`.
+
+Grok reported all 18 sheets readable: 45 Old Ghost Road samples (0–220 s) and 123 Skiing samples (0–610 s), plus all eight center images. It labeled Old Ghost Road 43.1 s `center_supported` / `story_change`: the 42.85 s view has a close rider on a narrow grey-sky tussock trail, while the 43.35 s view has a bright open ridge without the rider across the four cardinal views; the new state persists at 45, 50 and 58.1 s. It labeled Skiing 100.0 s `center_refuted` / `no_semantic_change`: the 99.75/100.25 s pair retains the same groomed run, lift, peak, building and pole with only forward movement. Both judgments agree with the independent local visual review. The far images were used as context, not as proof of an exact center event.
+
+The review also described visible Old Ghost Road progression through trail, ridge, hut, waterfall/river and bridge, and Skiing progression through varied slopes while the skiing activity continues. These are sampled observations only. Grok explicitly identified intervals where five-second sampling misses transitions, including Old Ghost Road 40–45 s and Skiing 495–500 s. Unsampled short events, exact onset times, audio, and frames after the final samples remain unchecked. Agreement here is not owner ground truth or measured general model accuracy.
+
 ## Next safe step
 
-The initial `送 458` request is consumed. Do not automatically retry the two-video Agent-mode request. A read-only Grok review can potentially use a fixed, checksummed set of full-span image samples and dense center pairs, but that representation omits unsampled frames and is not equivalent to direct full-video inspection. Prepare the exact bounded image manifest and obtain an owner decision on this narrower evidence before any new outbound request. Keep Stage A and Stage B gates closed.
+Both `送 458` and `780` requests are consumed. Do not retry either request automatically. Use the agreed centers as diagnostic evidence, then freeze a source-diverse successor review pack outside the exposed six centers and their ±30-second neighborhoods. Check guided field-choice rankings and obtain independent labels before a new model gate. Keep Stage A and Stage B gates closed.
