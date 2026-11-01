@@ -192,9 +192,9 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-SmolVLM2 has no passing Stage A successor. Owner code `373` acquired pinned
-Qwen3-VL 4B 4-bit MLX; upstream content IDs, local hashes and offline load
-passed. Owner code `195` covered one tool-free Opus 5.5 review; its key
-evidence gaps were audited. See `docs/experiments/stage-a-claude-qwen-review-2026-11-01.md`.
-Freeze and pass Qwen synthetic inference before six fresh cases. No push has
-occurred; local commits after `9f93c4a` have no CI result.
+Qwen3-VL's corrected offline two-image gate passed both frozen synthetic arms:
+`same` on six identical frames and `changed` when the final three frames changed
+palette; see `docs/experiments/stage-a-qwen-palette-pair-2026-11-01.md`.
+Freeze a multi-field semantic candidate, scoring and abstention before six
+provisional real-media cases. This synthetic pass grants no event,
+artifact or Stage B authority. Local commits have no remote CI result.

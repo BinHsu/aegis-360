@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"aegis360.stage-a-palette-probe.v1","type":"object","additionalProperties":false,"required":["palette_relation"],"properties":{"palette_relation":{"type":"string","enum":["same","changed","unclear"]}}}

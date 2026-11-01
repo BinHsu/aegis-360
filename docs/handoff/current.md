@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-01T19:46:39+08:00
+Updated: 2026-11-01T20:04:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: Claude review, upstream verification and load audit records; verify status before further work.
+Working tree at checkpoint: Qwen two-image synthetic gate implementation and record; verify status before further work.
 
 ## Objective
 
@@ -46,6 +46,15 @@ The owner-coded Qwen3-VL 4B 4-bit MLX acquisition completed with 16/16
 independently rehashed files, and a corrected network-denied local load probe
 passed. This is installed capability, not a passing semantic successor. See
 `docs/experiments/stage-a-qwen3-vl-acquisition-2026-11-01.md`.
+
+The next local milestone ran a preregistered Qwen two-image synthetic gate.
+The first static attempt failed on sandboxed atomic trace writing; a separate
+static-only diagnostic exposed the exact file permission error. A distinct v2
+adapter used the already working exclusive file-write routine. It passed
+static `same` and palette-step `changed` once each, with valid trace and
+metrics, nominal thermal and no resource stop. This is visual-change
+sensitivity only; no real-video semantic candidate passed. See
+`docs/experiments/stage-a-qwen-palette-pair-2026-11-01.md`.
 
 ## Repository state
 
@@ -118,36 +127,22 @@ passed. This is installed capability, not a passing semantic successor. See
 
 ## Pending
 
-The frozen SmolVLM2 discriminators are complete and rejected. Qwen3-VL is
-installed and load-tested but has not passed a synthetic inference gate.
-Freeze that gate before any Qwen inference on six new real cases; the scoring
-rule must also be frozen. The owner-coded Claude Opus 5.5 1M review completed
-one tool-free request on its exact 26,983-byte payload; raw result SHA-256 is
-`6b374f8424bd68113b7c7d16d6f2c580e72bd8e6becb50fab4a45619bb5ac425`.
-Its strongest evidence gaps were checked: all 16 upstream content IDs/sizes
-match, and a post-load audit binds current model/build artifacts. See
-`docs/experiments/stage-a-claude-qwen-review-2026-11-01.md`. No new Claude
-request is authorized or needed for this packet.
-The six-case agent labels are provisional and artifact class remains untested.
-The Qwen acquisition consumed owner code `373` for its pinned public model
-snapshot; that code authorizes no Claude request or other payload.
-The Claude review consumed owner code `195` for its single frozen payload;
-that code authorizes no additional request.
-Cursor CLI is authenticated to the owner-confirmed account. The full-video Agent request consumed code `送 458` and is invalid; the 26-image Ask review consumed `780`; the six-case Ask review consumed `823`. None authorizes a retry or new payload. The extra `183` in the owner's reply had no matching payload and was not used.
-The owner named Claude CLI as an external review route with the same
-Codex-to-external-review balance as Cursor. Claude Code CLI 2.1.316 is logged
-into the owner-confirmed account. A payload-free, tool-free probe of exact
-`claude-opus-5-5` returned `READY`; Anthropic's model page states 1M context.
-This capability check is not payload authorization.
+Freeze a Qwen multi-field Stage A semantic schema, packet representation,
+scoring and abstention before running six new provisional real-media cases.
+The six-case agent labels contain no artifact positive and are not owner or
+human ground truth. Stage B remains gated. The owner-coded Claude request
+was consumed for one frozen review; no new external LLM payload is authorized.
+The owner-coded Qwen acquisition is complete; no further acquisition is
+needed for this local gate. No push is authorized.
 
 ## Next commands
 
-Validate the handoff and review the local experiment record. Next action is to freeze and run a bounded Qwen synthetic sensitivity gate with immediate model/runtime hashes, network denial and output-write confinement. No push is authorized:
+From `~/Documents/aegis-360`, validate this handoff and inspect
+the Qwen synthetic record, then freeze the next semantic protocol:
 
 ```sh
-cd ~/Documents/aegis-360
 python3 scripts/check_handoff.py
-git status --short --branch
+python3 -m py_compile scripts/*qwen*py
 ```
 
 ## External artifacts

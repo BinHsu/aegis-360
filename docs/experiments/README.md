@@ -134,6 +134,7 @@ privacy-safe summaries when results exist.
 - `stage-a-next-model-proposal-2026-11-01.md`: historical pinned Qwen3-VL acquisition proposal, superseded by the completed acquisition record.
 - `stage-a-qwen3-vl-acquisition-2026-11-01.md`: owner-coded pinned 16-file Qwen3-VL acquisition, independent hashes, stale-index fallback and bounded offline load pass; no Stage A inference claim.
 - `stage-a-claude-qwen-review-2026-11-01.md`: one owner-coded, tool-free Opus 5.5 cross-review; upstream content IDs and post-load artifact binding closed its strongest evidence gaps before synthetic inference.
+- `stage-a-qwen-palette-pair-2026-11-01.md`: one failed trace-write attempt, localized sandbox error, and corrected Qwen two-image static/palette synthetic sensitivity pass; real semantic accuracy remains untested.
 
 ## Required experiment record
 
