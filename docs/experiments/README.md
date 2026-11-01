@@ -136,6 +136,9 @@ privacy-safe summaries when results exist.
 - `stage-a-claude-qwen-review-2026-11-01.md`: one owner-coded, tool-free Opus 5.5 cross-review; upstream content IDs and post-load artifact binding closed its strongest evidence gaps before synthetic inference.
 - `stage-a-qwen-palette-pair-2026-11-01.md`: one failed trace-write attempt, localized sandbox error, and corrected Qwen two-image static/palette synthetic sensitivity pass; real semantic accuracy remains untested.
 
+- `stage-a-qwen-center-semantic-2026-11-01.md`: first eleven-field two-image treatment rejected after noncanonical abstention on static; palette unexecuted.
+- `stage-a-qwen-center-semantic-v2-2026-11-02.md`: grammar-compatible canonical abstention branches passed format checks, but Qwen abstained on both frozen synthetic inputs; no real-media inference.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,

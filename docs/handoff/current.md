@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-01T20:04:00+08:00
+Updated: 2026-11-02T05:05:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: Qwen two-image synthetic gate implementation and record; verify status before further work.
+Working tree at checkpoint: Qwen eleven-field center-pair treatments and records; verify status before further work.
 
 ## Objective
 
@@ -55,6 +55,16 @@ static `same` and palette-step `changed` once each, with valid trace and
 metrics, nominal thermal and no resource stop. This is visual-change
 sensitivity only; no real-video semantic candidate passed. See
 `docs/experiments/stage-a-qwen-palette-pair-2026-11-01.md`.
+
+The next bounded local milestone tested the existing eleven-field Stage A
+observation through Qwen's two-image path. V1 emitted a noncanonical
+abstention on static; its palette arm was unexecuted. Pinned xgrammar
+explicitly does not support JSON Schema `if`/`then`. A separately frozen
+`oneOf` schema passed a local grammar check and made abstention canonical, but
+Qwen chose it on both static and palette synthetic inputs. Both eleven-field
+treatments are rejected before real-media inference. See the V1 and V2 Qwen
+center-semantic experiment records. The first status token favored `ab` over
+`obs` in raw and masked scores with no active grammar bias.
 
 ## Repository state
 
@@ -127,18 +137,16 @@ sensitivity only; no real-video semantic candidate passed. See
 
 ## Pending
 
-Freeze a Qwen multi-field Stage A semantic schema, packet representation,
-scoring and abstention before running six new provisional real-media cases.
-The six-case agent labels contain no artifact positive and are not owner or
-human ground truth. Stage B remains gated. The owner-coded Claude request
-was consumed for one frozen review; no new external LLM payload is authorized.
-The owner-coded Qwen acquisition is complete; no further acquisition is
-needed for this local gate. No push is authorized.
+Design and freeze independent narrow visual questions plus a deterministic
+Stage A binder, then screen synthetic static, palette and story-positive
+inputs. Do not infer real-media accuracy from these development controls.
+Six fresh real cases retain provisional agent labels only; no artifact
+positive or human adjudication exists. Stage B stays gated. No new external
+LLM request or push is authorized or needed for current local work.
 
 ## Next commands
 
-From `~/Documents/aegis-360`, validate this handoff and inspect
-the Qwen synthetic record, then freeze the next semantic protocol:
+From `~/Documents/aegis-360`:
 
 ```sh
 python3 scripts/check_handoff.py

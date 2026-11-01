@@ -192,9 +192,9 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-Qwen3-VL's corrected offline two-image gate passed both frozen synthetic arms:
-`same` on six identical frames and `changed` when the final three frames changed
-palette; see `docs/experiments/stage-a-qwen-palette-pair-2026-11-01.md`.
-Freeze a multi-field semantic candidate, scoring and abstention before six
-provisional real-media cases. This synthetic pass grants no event,
-artifact or Stage B authority. Local commits have no remote CI result.
+Qwen's one-field two-image palette gate passed, but two frozen eleven-field
+center-pair treatments failed: v1 emitted a noncanonical abstention on static;
+v2 enforced canonical abstention and returned it on both static and palette
+inputs. No real-media inference ran. Design narrow visual questions and a fixed
+binder, then screen static, palette and a synthetic story positive before
+using the six provisional real cases. Stage B remains gated.
