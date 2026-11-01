@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-01T17:00:00+08:00
+Updated: 2026-11-01T17:35:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: two rejected/invalid pair representation diagnostics, validator fix/test and handoff/status edits; verify status before further work.
+Working tree at checkpoint: one-field palette diagnostic and handoff/status edits; verify status before further work.
 
 ## Objective
 
@@ -35,6 +35,10 @@ candidate. Two standalone images violated the pinned processor's one-image
 API. The supported two-frame video returned noncanonical abstention JSON on
 static; the palette case was not run. See
 `docs/experiments/stage-a-pair-representation-2026-11-01.md`.
+The frozen one-field two-frame palette probe returned `same` for both static
+and visibly changed palette inputs. Its static arm passed; its palette arm
+was semantically rejected. See
+`docs/experiments/stage-a-palette-probe-2026-11-01.md`.
 
 ## Repository state
 
@@ -68,6 +72,7 @@ static; the palette case was not run. See
 - Six new center cases exclude the original six and the later cross-reviewed two centers by ±30 seconds. All 36 rendered PNGs passed hash, dimensions, nonflat-pixel and read-only-mode checks; all six QA sheets were visually inspected. The owner-coded Ask-mode Grok request read 36/36 images with 37 completed in-scope tool calls and one successful result; 6/6 center judgments agree with local provisional labels. The exact 38-file send manifest has hash `1e960b066434cdbd65d1b1b17920b8cc897ae0bc7836278f59d9437a8a1fc8c5`. See `docs/experiments/stage-a-successor-review-preparation-2026-11-01.md`.
 - Prompt v2 changed only wording, passed the static predeclared predicate, but failed the palette-step predicate: both one-shot synthetic runs returned the same JSON with `exposure_or_palette_change=absent`. Both also emitted `transition_support=supports` despite same activity/setting. Both runs were operationally valid with 66 trace points, no resource stop and no unexecuted case. See `docs/experiments/stage-a-center-prompt-v2-sensitivity-2026-11-01.md`.
 - Two-standalone-image static invocation exited 3 without JSON; pinned `SmolVLMProcessor.prepare` has `singleImageAllowed` for image count >1, and palette was unexecuted. Separately frozen two-frame video static exited 0 but produced `status=abstain` with noncanonical other fields, rejected by the repo validator; palette was unexecuted. The first runner summary retained a parsed invalid object; a durable T7 audit supersedes it and a regression test now rejects it before classification.
+- The one-field two-frame palette probe ran once per arm with valid JSON and no resource stop. Both emitted byte-identical `{"palette_relation":"same"}` despite different center-frame hashes in the palette arm. Static passed and palette-step failed its frozen expectation. No case was unexecuted.
 
 ## Rejected and limitations
 
@@ -90,21 +95,25 @@ static; the palette case was not run. See
 - Neither center-pair treatment supplies valid semantic evidence; the two-frame
   guided output also shows conditional abstention was not enforced by the
   grammar at generation time, though the repo validator caught it.
+- A simplified one-field schema/prompt also missed the palette change through
+  the two-frame route. Eleven-field output load is not the sole explanation
+  for that failure; processor, representation and model effects remain open.
 - The first owner-authorized full-video Cursor Grok request was stopped after the CLI read global skill files outside its frozen snapshot and issued process-control commands. No final model result exists. Source hashes were unchanged. Its metadata and out-of-scope text may have reached the provider.
 
 ## Pending
 
-Run one minimal, single-field two-frame palette discriminator on the same
-static and palette bundles to separate visual-temporal sensitivity from the
-eleven-field schema/prompt load. Keep it synthetic and frozen before execution.
-Do not infer on the six new real cases until a candidate passes the synthetic
-screen and its scoring rule is frozen.
+The frozen one-field discriminator is complete and rejected. The next Stage A
+successor treatment needs a different verified local visual-temporal route or
+separately vetted model, frozen before testing. Do not infer on the six new
+real cases until a candidate passes the synthetic screen and its scoring
+rule is frozen. A new network model acquisition needs an explicit owner action
+under the repository offline/data rule; no such acquisition is queued.
 The six-case agent labels are provisional and artifact class remains untested.
 Cursor CLI is authenticated to the owner-confirmed account. The full-video Agent request consumed code `送 458` and is invalid; the 26-image Ask review consumed `780`; the six-case Ask review consumed `823`. None authorizes a retry or new payload. The extra `183` in the owner's reply had no matching payload and was not used.
 
 ## Next commands
 
-Validate the handoff and review the local experiment record. Next technical action is a bounded one-field static/palette diagnostic on the existing two-frame backend; no new outbound request is authorized:
+Validate the handoff and review the local experiment record. Next technical action is to inspect available installed local visual-temporal routes, without a network acquisition or new outbound request:
 
 ```sh
 cd ~/Documents/aegis-360
@@ -123,6 +132,7 @@ The diagnostic adapter copy, offline build, raw traces and synthetic run records
 The six-case snapshot, hidden key, local provisional labels, QA sheets, consumed send manifest and raw/recovered Grok result are under T7 `build/stage-a-successor-review-v1/`.
 Prompt v2 frozen asset tree and its two rejected synthetic runs are under T7 `build/stage-a-prompt-v2/` and `build/stage-a-prompt-v2-sensitivity/`.
 The invalid two-image run is under T7 `build/stage-a-pair-sensitivity-v1/`; the two-frame output and superseding audit are under T7 `build/stage-a-pair-video-sensitivity-v1/`. Their frozen prompts and binaries are separate T7 `build/` trees named in the experiment record.
+The one-field prompt and two synthetic outputs are under T7 `build/stage-a-palette-probe-v1/` and `build/stage-a-palette-probe-results-v1/`.
 
 ## Active agents
 
