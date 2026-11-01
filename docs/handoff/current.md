@@ -119,6 +119,11 @@ scoring rule is frozen. This new network acquisition needs an explicit owner
 action under the repository offline/data rule. No download is queued.
 The six-case agent labels are provisional and artifact class remains untested.
 Cursor CLI is authenticated to the owner-confirmed account. The full-video Agent request consumed code `送 458` and is invalid; the 26-image Ask review consumed `780`; the six-case Ask review consumed `823`. None authorizes a retry or new payload. The extra `183` in the owner's reply had no matching payload and was not used.
+The owner also named Claude CLI as an external review route, with the same
+Codex-to-external-review balance as Cursor, and specified Claude Opus 5.5
+with 1M context. Claude Code CLI 2.1.316 is installed locally; exact model
+and context availability have not been verified. This preference is not a
+new payload authorization.
 
 ## Next commands
 
