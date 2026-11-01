@@ -30,6 +30,16 @@ ADAPTER = ROOT / 'build/stage-a-guided-choice-trace-v1/runtime/stage-a-guided-ad
 SOURCES = {'static': 'stage-a-guided-sensitivity-static-v1',
            'palette_step': 'stage-a-guided-sensitivity-palette-v1'}
 PROMPT_MANIFEST = REPO / 'docs/experiments/stage-a-prompt-v2-manifest.json'
+REQUIRE_TRANSITION_CONTRADICTS = False
+
+
+def parse_validated_observation(raw: bytes) -> tuple[dict | None, str | None, str | None]:
+    try:
+        candidate = _decode_raw(raw)
+        validate_raw_observation(candidate)
+        return candidate, derive_event_class(candidate), None
+    except ValueError as error:
+        return None, None, str(error)
 
 
 def main() -> int:
@@ -104,13 +114,9 @@ def main() -> int:
     raw = (output / 'stdout.bin').read_bytes()
     observation = None
     event_class = None
+    validation_error = None
     if code == 0 and not stop_reason and raw and not (output / 'stderr.bin').read_bytes():
-        try:
-            observation = _decode_raw(raw)
-            validate_raw_observation(observation)
-            event_class = derive_event_class(observation)
-        except ValueError:
-            pass
+        observation, event_class, validation_error = parse_validated_observation(raw)
     operational = bool(observation and (output / 'choice-trace.json').is_file()
                        and (output / 'stage-a-guided-metrics.json').is_file())
     expected = (observation is not None
@@ -119,11 +125,14 @@ def main() -> int:
                 and observation['viewpoint_change'] == 'absent'
                 and observation['foreground_rearrangement'] == 'absent'
                 and observation['capture_or_projection_artifact'] == 'absent'
+                and (not REQUIRE_TRANSITION_CONTRADICTS
+                     or observation['transition_support'] == 'contradicts')
                 and observation['exposure_or_palette_change'] == (
                     'absent' if variant == 'static' else 'present'))
     result = {'state': 'sensitivity_pass' if operational and expected else
               'semantic_reject' if operational else 'operational_fail',
               'variant': variant, 'observation': observation, 'event_class': event_class,
+              'validation_error': validation_error,
               'exit_code': code, 'stop_reason': stop_reason,
               'request_sha256': hashlib.sha256(payload).hexdigest(),
               'output_sha256': hashlib.sha256(raw).hexdigest(),

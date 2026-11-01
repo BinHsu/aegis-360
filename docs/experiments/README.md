@@ -128,6 +128,7 @@ privacy-safe summaries when results exist.
 - `stage-a-guided-choice-trace-2026-11-01.md`: bounded synthetic legal-token ranking trace that localizes the guided v3 repeated false-artifact choice to model scoring under the frozen prompt.
 - `stage-a-successor-review-preparation-2026-11-01.md`: six-case blinded sampled-frame packet, frozen Grok send scope, verified 6/6 local/Grok agreement and supervisor EOF recovery; no model inference result yet.
 - `stage-a-center-prompt-v2-sensitivity-2026-11-01.md`: frozen center-focused prompt on static/palette synthetic inputs; static artifact error corrected, palette sensitivity still failed, so treatment rejected before real media.
+- `stage-a-pair-representation-2026-11-01.md`: unsupported two-image API and invalid two-frame abstention on frozen static input; one palette case unexecuted per attempt, no real-media inference.
 
 ## Required experiment record
 

@@ -176,3 +176,42 @@ unsettled test is a center-only image representation using rows 3 and 4,
 while preserving the same weights and schema. This must be frozen and checked
 on synthetic inputs before reading the six new real-media labels into model
 development.
+
+### Frozen two-image center-pair diagnostic
+
+One new representation candidate uses only row 3 (immediately before) and
+row 4 (immediately after) from each existing six-row packet, passed as two
+ordered images in one user message. It keeps the same PNG pixels for those
+rows, weights, eleven-field schema, guided decoder and class derivation. The
+paired prompt is `../../prompts/sparse-story-stage-a-pair-v1/prompt.txt`
+(SHA-256 `637ce56741bee52b0c9300f8e07a6810e0ef95d83ab1ee0bcefe2b3dd332593b`).
+This is a center-event diagnostic only; broad progression from far images is
+outside its input by design.
+
+Freeze the adapter and prompt before inference. Run exactly one static and one
+palette-step synthetic check from the previously frozen six-image bundles,
+using only their rows 3/4. Predeclared useful behavior for both: valid JSON,
+same activity and setting, `transition_support=contradicts`, and absent
+viewpoint, foreground and capture artifact. Static exposure must be absent;
+palette-step exposure must be present. Apply the same bounded local resource
+stops and report unexecuted cases. Failure rejects this pair treatment before
+real media; passing only permits a frozen real-media pilot, not Stage A passage.
+
+The two-standalone-image candidate was invalid on its first `static` invocation:
+the pinned SmolVLM2 processor accepts one image or one video, not two images.
+The adapter exited 3 without JSON, and `palette_step` was not run. This is a
+representation API boundary, not a model judgment. The failure and its
+unexecuted case remain in the experiment record.
+
+### Frozen two-frame video recovery
+
+The supported replacement carries the same row-3/4 PNG pixels as a two-frame
+local video at ordinal timestamps 0 and 1, target frame count 2. It changes
+only that media binding and the prompt's word “images” to “frames”; weights,
+schema, guided loop and class derivation remain pinned. The replacement prompt
+is `../../prompts/sparse-story-stage-a-pair-video-v1/prompt.txt` (SHA-256
+`8e2652ef498d3900c8f6be036ce7751b481ce12ab68505bf7b1e0d17500ca8a0`).
+Run one static and one palette-step synthetic invocation, with the same
+predeclared value predicates and resource stops above. An operational failure
+halts this version without automatic retry; a semantic failure rejects it
+before fresh real media. Record any unexecuted case.

@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-01T13:19:00+08:00
+Updated: 2026-11-01T17:00:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: rejected prompt-v2 synthetic treatment, experiment and handoff/status edits; verify status before further work.
+Working tree at checkpoint: two rejected/invalid pair representation diagnostics, validator fix/test and handoff/status edits; verify status before further work.
 
 ## Objective
 
@@ -30,6 +30,11 @@ six sampled center judgments agree with the local provisional review.
 The frozen center-focused prompt v2 then ran on both original synthetic inputs.
 Static no longer claimed an artifact, but palette-step produced identical JSON
 and missed exposure change, so prompt v2 is rejected before real media.
+The next two center-pair representations did not reach a usable semantic
+candidate. Two standalone images violated the pinned processor's one-image
+API. The supported two-frame video returned noncanonical abstention JSON on
+static; the palette case was not run. See
+`docs/experiments/stage-a-pair-representation-2026-11-01.md`.
 
 ## Repository state
 
@@ -62,6 +67,7 @@ and missed exposure change, so prompt v2 is rejected before real media.
 - A separately authorized read-only Cursor Grok 4.7 High review read all 18 five-second contact sheets and eight center images, then agreed with both local center judgments. It completed with exit 0, one result, 26 distinct images read, no observed out-of-scope tool call, and all frozen file hashes intact. This is sampled-frame agreement, not complete video/audio review.
 - Six new center cases exclude the original six and the later cross-reviewed two centers by ±30 seconds. All 36 rendered PNGs passed hash, dimensions, nonflat-pixel and read-only-mode checks; all six QA sheets were visually inspected. The owner-coded Ask-mode Grok request read 36/36 images with 37 completed in-scope tool calls and one successful result; 6/6 center judgments agree with local provisional labels. The exact 38-file send manifest has hash `1e960b066434cdbd65d1b1b17920b8cc897ae0bc7836278f59d9437a8a1fc8c5`. See `docs/experiments/stage-a-successor-review-preparation-2026-11-01.md`.
 - Prompt v2 changed only wording, passed the static predeclared predicate, but failed the palette-step predicate: both one-shot synthetic runs returned the same JSON with `exposure_or_palette_change=absent`. Both also emitted `transition_support=supports` despite same activity/setting. Both runs were operationally valid with 66 trace points, no resource stop and no unexecuted case. See `docs/experiments/stage-a-center-prompt-v2-sensitivity-2026-11-01.md`.
+- Two-standalone-image static invocation exited 3 without JSON; pinned `SmolVLMProcessor.prepare` has `singleImageAllowed` for image count >1, and palette was unexecuted. Separately frozen two-frame video static exited 0 but produced `status=abstain` with noncanonical other fields, rejected by the repo validator; palette was unexecuted. The first runner summary retained a parsed invalid object; a durable T7 audit supersedes it and a regression test now rejects it before classification.
 
 ## Rejected and limitations
 
@@ -81,19 +87,24 @@ and missed exposure change, so prompt v2 is rejected before real media.
 - Prompt wording alone did not recover synthetic temporal sensitivity and is
   rejected as a successor treatment. The observed internal transition-support
   contradiction is separate from the predeclared palette failure.
+- Neither center-pair treatment supplies valid semantic evidence; the two-frame
+  guided output also shows conditional abstention was not enforced by the
+  grammar at generation time, though the repo validator caught it.
 - The first owner-authorized full-video Cursor Grok request was stopped after the CLI read global skill files outside its frozen snapshot and issued process-control commands. No final model result exists. Source hashes were unchanged. Its metadata and out-of-scope text may have reached the provider.
 
 ## Pending
 
-Freeze one center-only row-3/4 image representation, keeping weights and
-schema fixed, then run the same static/palette synthetic discriminators.
-Only if it passes should a real-media treatment and scoring rule be frozen.
+Run one minimal, single-field two-frame palette discriminator on the same
+static and palette bundles to separate visual-temporal sensitivity from the
+eleven-field schema/prompt load. Keep it synthetic and frozen before execution.
+Do not infer on the six new real cases until a candidate passes the synthetic
+screen and its scoring rule is frozen.
 The six-case agent labels are provisional and artifact class remains untested.
 Cursor CLI is authenticated to the owner-confirmed account. The full-video Agent request consumed code `送 458` and is invalid; the 26-image Ask review consumed `780`; the six-case Ask review consumed `823`. None authorizes a retry or new payload. The extra `183` in the owner's reply had no matching payload and was not used.
 
 ## Next commands
 
-Validate the handoff and review the local experiment record. Next technical action is a bounded center-pair representation diagnostic on the frozen synthetic bundles; no new outbound request is authorized:
+Validate the handoff and review the local experiment record. Next technical action is a bounded one-field static/palette diagnostic on the existing two-frame backend; no new outbound request is authorized:
 
 ```sh
 cd ~/Documents/aegis-360
@@ -111,6 +122,7 @@ The frozen full-video input, consumed send manifest and incomplete raw Cursor ev
 The diagnostic adapter copy, offline build, raw traces and synthetic run records are under T7 `build/stage-a-guided-choice-trace-v1/`; no media or weights enter Git.
 The six-case snapshot, hidden key, local provisional labels, QA sheets, consumed send manifest and raw/recovered Grok result are under T7 `build/stage-a-successor-review-v1/`.
 Prompt v2 frozen asset tree and its two rejected synthetic runs are under T7 `build/stage-a-prompt-v2/` and `build/stage-a-prompt-v2-sensitivity/`.
+The invalid two-image run is under T7 `build/stage-a-pair-sensitivity-v1/`; the two-frame output and superseding audit are under T7 `build/stage-a-pair-video-sensitivity-v1/`. Their frozen prompts and binaries are separate T7 `build/` trees named in the experiment record.
 
 ## Active agents
 
