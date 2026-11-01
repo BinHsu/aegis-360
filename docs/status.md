@@ -22,7 +22,7 @@ trace reproduced the prior output byte for byte; it does not measure
 real-media accuracy. See
 `docs/experiments/stage-a-guided-error-localization-2026-10-31.md` and
 `docs/experiments/stage-a-guided-choice-trace-2026-11-01.md` and
-`docs/design/stage-a-error-successor-2026-10-31.md`. Stage B remains gated.
+`docs/design/stage-a-error-successor-2026-10-31.md`. The frozen center-focused prompt v2 corrected the static false-artifact claim but produced the same JSON on static and palette-step inputs; it missed the palette change and is rejected before real-media inference. See `docs/experiments/stage-a-center-prompt-v2-sensitivity-2026-11-01.md`. Stage B remains gated.
 
 A 2026-11-01 local whole-span five-second visual sweep covers both videos. The first owner-approved Cursor Grok full-video request was stopped after tool reads exceeded its frozen input scope. A separately authorized read-only Grok review of the fixed 18 contact sheets and eight center images completed and agrees with the local judgments at Old Ghost Road 43.1 s (`story_change`) and Skiing 100.0 s (`no_semantic_change`). A newer six-case, three-source blinded sampled-frame review also completed with 6/6 local/Grok center-class agreement: one supported story change and five refuted center changes. This is agent agreement over sampled frames, not human ground truth, full-frame/audio coverage or a model accuracy gate. No artifact positive or successor inference result exists. Stage A and Stage B remain closed. See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md` and `docs/experiments/stage-a-successor-review-preparation-2026-11-01.md`.
 

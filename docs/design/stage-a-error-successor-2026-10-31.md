@@ -145,3 +145,34 @@ six byte-identical static images. See
 `../experiments/stage-a-guided-choice-trace-2026-11-01.md`. This closes the
 grammar-exclusion branch of diagnosis, but leaves prompt wording, temporal
 representation and weight behavior to distinguish before selecting a successor.
+
+### Frozen center-focused prompt v2 diagnostic
+
+The next single candidate changes only the prompt text. It keeps the same
+eleven-field schema, tokenizer, model weights, guided loop, six-row image
+representation and class derivation. The new prompt is
+`../../prompts/sparse-story-stage-a-v2/prompt.txt` (SHA-256
+`a5a18278fa9b65e3884f2cfb8999bec467e56a2d158c559bf466fecc23659a8a`).
+It tells the observer to decide activity/setting at the immediate row-3/4
+center pair, use far rows as context only, and mark capture artifact only for
+visible image corruption at the center. These changes target the measured
+false-artifact preference and the old prompt's broad early/late relation.
+
+Before any fresh real-media inference, run this exact prompt once on each
+frozen synthetic `static` and `palette_step` bundle with the same bounded
+network-denied local model runner. Predeclared useful behavior: `static`
+reports same activity/setting and absent viewpoint, foreground, exposure and
+artifact; `palette_step` reports same activity/setting, exposure present and
+artifact absent. Both must yield valid closed JSON and operational metrics.
+If either fails, reject this treatment without adjusting it on the six new
+review cases. Passing these controls would only admit a frozen bounded
+real-media evaluation, not prove Stage A accuracy.
+
+Prompt v2 failed the predeclared palette-step predicate on 2026-11-01 despite
+an operationally valid run; both outputs were identical. It is rejected for
+successor inference. See
+`../experiments/stage-a-center-prompt-v2-sensitivity-2026-11-01.md`. The next
+unsettled test is a center-only image representation using rows 3 and 4,
+while preserving the same weights and schema. This must be frozen and checked
+on synthetic inputs before reading the six new real-media labels into model
+development.
