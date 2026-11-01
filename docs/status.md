@@ -192,9 +192,9 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-The frozen narrow Qwen pilot completed 12/12 first-series requests and
-matched only 3/6 provisional local/Grok center classes. Cases 01, 04 and 06
-were false story changes; the candidate is rejected, and its 12-request
-repeat was not run. No real artifact positive exists. Empty one-field traces give no token ranking. Investigate viewpoint-motion
-confounding on independent development controls, then freeze a new treatment
-and fresh real holdout. Stage B remains gated.
+The Qwen narrow real pilot is rejected at 3/6 provisional matches. A new
+synthetic control permuted the same four landmark tiles and also elicited
+false `changed`, supporting a view-order confound. Freeze an explicit
+cross-view landmark-matching treatment and test the rotation control plus a
+separate genuine scene change before any fresh real holdout. The exposed six
+cases cannot serve as that holdout. Stage B remains gated.

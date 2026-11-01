@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T05:23:00+08:00
+Updated: 2026-11-02T05:30:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: completed rejected Qwen narrow real pilot and audit; verify status before further work.
+Working tree at checkpoint: Qwen view-order diagnostic and rejected pilot; verify status before further work.
 
 ## Objective
 
@@ -91,6 +91,12 @@ positive was tested. The one-field trace sidecars contain empty `choices`
 arrays, so they do not support token-rank claims. See
 `docs/experiments/stage-a-qwen-narrow-real-pilot-2026-11-02.md`.
 
+An independent synthetic rotation control kept the same four landmark
+tiles and cyclically permuted their positions. The frozen narrow Qwen
+relation prompt returned `changed`, failing the `same` expectation. This
+supports a view-order confound but is not a causal proof for each natural
+false positive. See `docs/experiments/stage-a-qwen-rotation-control-2026-11-02.md`.
+
 ## Repository state
 
 - The Stage A error-localization milestone was published at `BinHsu/aegis-360@9f93c4a`; exact-SHA CI passed.
@@ -162,13 +168,13 @@ arrays, so they do not support token-rank claims. See
 
 ## Pending
 
-Do not tune the rejected prompts on the now-exposed six cases. Investigate
-viewpoint-motion confounding with independent synthetic or already-exposed
-development evidence. Freeze a new treatment and fresh source-diverse real
-holdout before another acceptance attempt. The local/Grok labels are
-provisional; no real artifact positive or independent human adjudication
-exists. Stage B remains gated. No new external LLM request or push is
-authorized or needed for current local diagnostic work.
+Freeze a separate prompt that explicitly matches landmarks across unordered
+views, then screen the synthetic rotation control and a genuine scene-change
+control. If that treatment survives, prepare a fresh source-diverse real
+holdout; the now-exposed six cases are diagnostics only. The local/Grok labels
+are provisional, with no real artifact positive or independent human
+adjudication. Stage B remains gated. No external LLM request or push is
+currently authorized.
 
 ## Next commands
 

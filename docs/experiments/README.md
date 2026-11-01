@@ -144,6 +144,8 @@ privacy-safe summaries when results exist.
 - `stage-a-qwen-artifact-2026-11-02.md`: narrow artifact question passed three cartoon negative controls and an inspected artificial missing-stripe positive; real stitch artifacts remain untested.
 - `stage-a-qwen-narrow-real-pilot-2026-11-02.md`: preregistered six-case provisional real pilot, deterministic two-question binder and separate human-label boundary; execution pending.
 
+- `stage-a-qwen-rotation-control-2026-11-02.md`: identical four-landmark tiles in cyclic view order elicited false `changed` from the rejected narrow relation prompt.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,
