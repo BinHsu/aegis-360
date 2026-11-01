@@ -136,3 +136,12 @@ Record token IDs, decoded token fragments, raw and masked scores, the applied
 bias zone, and whether fast-forward forced any surrounding tokens. Do not
 log raw frames, full logits, credentials or private packet output. A ranking
 trace can locate selection behavior, but it is not an accuracy gate.
+
+The 2026-11-01 trace completed on both frozen synthetic bundles. The checked
+first value-token alternatives were legal, raw and masked scores matched, and
+no bias was active. Both runs reproduced the old JSON byte for byte. The
+model's conditional scores favored `present` for capture artifact even on
+six byte-identical static images. See
+`../experiments/stage-a-guided-choice-trace-2026-11-01.md`. This closes the
+grammar-exclusion branch of diagnosis, but leaves prompt wording, temporal
+representation and weight behavior to distinguish before selecting a successor.

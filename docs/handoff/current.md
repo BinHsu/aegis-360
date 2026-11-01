@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-01T11:28:00+08:00
+Updated: 2026-11-01T11:49:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: sampled-frame Grok result and handoff/status edits; verify status before further work.
+Working tree at checkpoint: local choice-trace scripts, experiment and handoff/status edits; verify status before further work.
 
 ## Objective
 
@@ -17,12 +17,12 @@ prepares an independent successor gate. Global planning owns view choice (ADR
 ## Last completed milestone
 
 The last published milestone is the guided v3 diagnosis at `BinHsu/aegis-360@9f93c4a` with exact-SHA
-green `validate` CI. Two serial six-packet runs completed 12/12, were
-byte-identical per packet, and got 3/6 labels right. A 2026-10-31 visual audit
-localized the Old Ghost 205.6-second center error to observation, the Old Ghost
-132.4-second error to a likely false artifact claim, and the Skiing 200-second
-comparison to unresolved label/time scale. See
-`docs/experiments/stage-a-guided-error-localization-2026-10-31.md`.
+green `validate` CI. A newer local milestone completed a bounded guided
+field-choice trace on the frozen static and palette-step synthetic inputs.
+Both diagnostic outputs matched the rejected v3 output byte for byte; at
+the checked first value tokens, legal alternatives remained available and
+the model's raw scores favored the emitted wrong values with no active bias.
+See `docs/experiments/stage-a-guided-choice-trace-2026-11-01.md`.
 
 ## Repository state
 
@@ -46,8 +46,10 @@ comparison to unresolved label/time scale. See
   but different 49,280-logit hashes. The image change affects model computation
   before guided decoding; top token ID was the same.
 - The exact tokenizer/schema probe accepted complete `same`, `changed` and
-  `artifact=present` objects through EOS. Alternate values are reachable;
-  guided field-choice rankings remain unmeasured.
+  `artifact=present` objects through EOS. A local diagnostic measured first
+  value-token rankings on both frozen synthetic inputs: 66 bounded trace
+  points each, old output byte-identical, legal alternatives visible, raw
+  and masked scores equal for legal candidates, bias zone `none`.
 
 - Local whole-span visual sampling now covers Old Ghost Road at 45 five-second points and Skiing at 123 points, four cardinal views each. Center-pair review provisionally labels Old Ghost 43.1 s `story_change` and Skiing 100.0 s `no_semantic_change`. See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md`.
 - A separately authorized read-only Cursor Grok 4.7 High review read all 18 five-second contact sheets and eight center images, then agreed with both local center judgments. It completed with exit 0, one result, 26 distinct images read, no observed out-of-scope tool call, and all frozen file hashes intact. This is sampled-frame agreement, not complete video/audio review.
@@ -59,22 +61,23 @@ comparison to unresolved label/time scale. See
 - The Skiing 200-second human evidence described a coarse progression, not an
   exact center boundary. Its center class needs independent time-scale review.
 - Synthetic static/palette failure does not prove the weights ignore images.
-  Differing first logits do not prove changed enum values win under masking.
+  The choice trace localizes model scoring under the frozen prompt and sequence;
+  it does not separate prompt, temporal representation and weight effects.
 - No new independent real-media holdout, viewer preference or Stage B gate has
   passed. Sampled RSS is not unified-memory total.
 - The first owner-authorized full-video Cursor Grok request was stopped after the CLI read global skill files outside its frozen snapshot and issued process-control commands. No final model result exists. Source hashes were unchanged. Its metadata and out-of-scope text may have reached the provider.
 
 ## Pending
 
-Inspect guided candidate rankings at field-choice tokens, then freeze an
-independent, source-diverse center-event review pack excluding the six exposed
+Freeze an independent, source-diverse center-event review pack excluding the six exposed
 centers and their ±30-second neighborhoods. Human review must establish labels
-before another model gate.
+before another model gate. Define a successor treatment only after distinguishing
+prompt wording and temporal representation from weight behavior.
 Cursor CLI is authenticated to the owner-confirmed account. A synthetic Agent-mode video probe decoded correctly; Ask mode cannot run FFmpeg but can visually read PNGs. The full-video Agent request consumed code `送 458` and is invalid. The separately authorized Ask-mode 26-image review consumed code `780` and completed. Neither code authorizes a retry or new payload. Unsampled frames remain outside this review.
 
 ## Next commands
 
-Validate the handoff and review the local experiment record. Next technical work is guided field-choice ranking and an independent successor review pack; no outbound request is authorized by the consumed codes:
+Validate the handoff and review the local experiment record. Next technical work is an independent successor review pack and frozen treatment; no outbound request is authorized by the consumed codes:
 
 ```sh
 cd ~/Documents/aegis-360
@@ -89,6 +92,7 @@ status and private media remain in its `build/sga4/` tree. Synthetic sensitivity
 unguided control, first-logit readouts and grammar build products remain in
 separate T7 `build/` trees named by their scripts and experiment record.
 The frozen full-video input, consumed send manifest and incomplete raw Cursor event stream are under T7 `build/stage-a-full-video-grok-v1/`. Local five-second contact sheets and their hash manifests are under T7 `outputs/stage-a-full-review-contact-v1/`; two-center pairs and local assessment are under T7 `outputs/stage-a-cross-review-v1/`. The completed sampled-frame Grok request, manifest and raw event stream are under T7 `build/stage-a-grok-readonly-images-v1/`.
+The diagnostic adapter copy, offline build, raw traces and synthetic run records are under T7 `build/stage-a-guided-choice-trace-v1/`; no media or weights enter Git.
 
 ## Active agents
 

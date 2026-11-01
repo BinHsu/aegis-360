@@ -124,7 +124,8 @@ privacy-safe summaries when results exist.
 - `real-erp-multiview-motion-2026-07-26.md`: analysis-only Old Ghost Road
   25–30 second spherical source-motion evidence at bounded sampling rates.
 
-- `stage-a-full-video-cross-review-2026-11-01.md`: local whole-span visual samples and the invalid stopped Cursor full-video review attempt.
+- `stage-a-full-video-cross-review-2026-11-01.md`: local and Grok agreement on sampled whole-span visual evidence and two center pairs; direct full-video review remained invalid.
+- `stage-a-guided-choice-trace-2026-11-01.md`: bounded synthetic legal-token ranking trace that localizes the guided v3 repeated false-artifact choice to model scoring under the frozen prompt.
 
 ## Required experiment record
 
