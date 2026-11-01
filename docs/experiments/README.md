@@ -126,7 +126,7 @@ privacy-safe summaries when results exist.
 
 - `stage-a-full-video-cross-review-2026-11-01.md`: local and Grok agreement on sampled whole-span visual evidence and two center pairs; direct full-video review remained invalid.
 - `stage-a-guided-choice-trace-2026-11-01.md`: bounded synthetic legal-token ranking trace that localizes the guided v3 repeated false-artifact choice to model scoring under the frozen prompt.
-- `stage-a-successor-review-preparation-2026-11-01.md`: six-case blinded local sampled-frame packet, source/exclusion protocol, QA and frozen prospective Grok send scope; no inference result yet.
+- `stage-a-successor-review-preparation-2026-11-01.md`: six-case blinded sampled-frame packet, frozen Grok send scope, verified 6/6 local/Grok agreement and supervisor EOF recovery; no model inference result yet.
 
 ## Required experiment record
 

@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-01T11:57:00+08:00
+Updated: 2026-11-01T13:14:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: six-case successor review preparation script, experiment and handoff/status edits; verify status before further work.
+Working tree at checkpoint: completed six-case Grok result, supervisor EOF fix/test and handoff/status edits; verify status before further work.
 
 ## Objective
 
@@ -25,7 +25,8 @@ the model's raw scores favored the emitted wrong values with no active bias.
 See `docs/experiments/stage-a-guided-choice-trace-2026-11-01.md`.
 The next local milestone prepared six anonymized center review cases, two per
 Bellpuig, Old Ghost Road and Skiing, and froze a 38-file read-only reviewer
-snapshot with attribution on T7. The Grok request is prepared but unsent.
+snapshot with attribution on T7. The owner-coded Grok request completed; all
+six sampled center judgments agree with the local provisional review.
 
 ## Repository state
 
@@ -56,7 +57,7 @@ snapshot with attribution on T7. The Grok request is prepared but unsent.
 
 - Local whole-span visual sampling now covers Old Ghost Road at 45 five-second points and Skiing at 123 points, four cardinal views each. Center-pair review provisionally labels Old Ghost 43.1 s `story_change` and Skiing 100.0 s `no_semantic_change`. See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md`.
 - A separately authorized read-only Cursor Grok 4.7 High review read all 18 five-second contact sheets and eight center images, then agreed with both local center judgments. It completed with exit 0, one result, 26 distinct images read, no observed out-of-scope tool call, and all frozen file hashes intact. This is sampled-frame agreement, not complete video/audio review.
-- Six new center cases exclude the original six and the later cross-reviewed two centers by ±30 seconds. All 36 rendered PNGs passed hash, dimensions, nonflat-pixel and read-only-mode checks; all six QA sheets were visually inspected. The exact 38-file prospective send manifest has hash `1e960b066434cdbd65d1b1b17920b8cc897ae0bc7836278f59d9437a8a1fc8c5`. See `docs/experiments/stage-a-successor-review-preparation-2026-11-01.md`.
+- Six new center cases exclude the original six and the later cross-reviewed two centers by ±30 seconds. All 36 rendered PNGs passed hash, dimensions, nonflat-pixel and read-only-mode checks; all six QA sheets were visually inspected. The owner-coded Ask-mode Grok request read 36/36 images with 37 completed in-scope tool calls and one successful result; 6/6 center judgments agree with local provisional labels. The exact 38-file send manifest has hash `1e960b066434cdbd65d1b1b17920b8cc897ae0bc7836278f59d9437a8a1fc8c5`. See `docs/experiments/stage-a-successor-review-preparation-2026-11-01.md`.
 
 ## Rejected and limitations
 
@@ -69,21 +70,23 @@ snapshot with attribution on T7. The Grok request is prepared but unsent.
   it does not separate prompt, temporal representation and weight effects.
 - No new independent real-media holdout, viewer preference or Stage B gate has
   passed. Sampled RSS is not unified-memory total.
+- The six-case agent review found no artifact positive and is not human or
+  owner ground truth. The local supervisor had an EOF loop after Grok's final
+  result; its exact PID was stopped, the event stream was verified, and a
+  synthetic regression test now checks normal EOF closure. No request retried.
 - The first owner-authorized full-video Cursor Grok request was stopped after the CLI read global skill files outside its frozen snapshot and issued process-control commands. No final model result exists. Source hashes were unchanged. Its metadata and out-of-scope text may have reached the provider.
 
 ## Pending
 
-The six-case reviewer packet is frozen and unsent; await its exact new send code
-from the owner before Cursor Grok review. Compare its labels with the local
-provisional assessment, adjudicate actual disagreements, and keep agent
-agreement separate from human ground truth. Define a successor treatment only
-after distinguishing prompt wording and temporal representation from weight
-behavior; freeze treatment and scoring before model inference.
-Cursor CLI is authenticated to the owner-confirmed account. A synthetic Agent-mode video probe decoded correctly; Ask mode cannot run FFmpeg but can visually read PNGs. The full-video Agent request consumed code `送 458` and is invalid. The separately authorized Ask-mode 26-image review consumed code `780` and completed. Neither code authorizes a retry or new payload. Unsampled frames remain outside this review.
+Define a successor treatment that tests prompt wording and temporal
+representation against the frozen synthetic diagnostics, then freeze the
+treatment and scoring before model inference on new cases. The six-case
+agent labels are provisional and the artifact class remains untested.
+Cursor CLI is authenticated to the owner-confirmed account. The full-video Agent request consumed code `送 458` and is invalid; the 26-image Ask review consumed `780`; the six-case Ask review consumed `823`. None authorizes a retry or new payload. The extra `183` in the owner's reply had no matching payload and was not used.
 
 ## Next commands
 
-Validate the handoff and review the local experiment record. Next external action, only after the owner replies with the fresh code bound to the frozen 38-file manifest: rehash the snapshot, recheck account/model/read-only tool scope, then launch one Ask-mode request and compare the returned six judgments to the local assessment. Do not reuse codes 458 or 780:
+Validate the handoff and review the local experiment record. Next technical action is to write a frozen successor treatment and its synthetic discriminators; no new outbound request is authorized:
 
 ```sh
 cd ~/Documents/aegis-360
@@ -99,7 +102,7 @@ unguided control, first-logit readouts and grammar build products remain in
 separate T7 `build/` trees named by their scripts and experiment record.
 The frozen full-video input, consumed send manifest and incomplete raw Cursor event stream are under T7 `build/stage-a-full-video-grok-v1/`. Local five-second contact sheets and their hash manifests are under T7 `outputs/stage-a-full-review-contact-v1/`; two-center pairs and local assessment are under T7 `outputs/stage-a-cross-review-v1/`. The completed sampled-frame Grok request, manifest and raw event stream are under T7 `build/stage-a-grok-readonly-images-v1/`.
 The diagnostic adapter copy, offline build, raw traces and synthetic run records are under T7 `build/stage-a-guided-choice-trace-v1/`; no media or weights enter Git.
-The new six-case snapshot, hidden key, local provisional labels, QA sheets and unsent send manifest are under T7 `build/stage-a-successor-review-v1/`; only `snapshot/` is an approved potential input.
+The six-case snapshot, hidden key, local provisional labels, QA sheets, consumed send manifest and raw/recovered Grok result are under T7 `build/stage-a-successor-review-v1/`.
 
 ## Active agents
 
