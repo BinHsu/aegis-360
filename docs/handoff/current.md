@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T05:07:00+08:00
+Updated: 2026-11-02T05:12:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: narrow Qwen center-relation screen and record; verify status before further work.
+Working tree at checkpoint: narrow artifact gate, binder and preregistered real pilot; verify status before further work.
 
 ## Objective
 
@@ -72,6 +72,14 @@ and an inspected simple drawn indoor-to-mountain scene change `changed`.
 All had valid traces/metrics, nominal thermal state and no resource stop.
 This does not establish natural-video event accuracy or artifact detection.
 See `docs/experiments/stage-a-qwen-center-relation-2026-11-02.md`.
+
+A separate one-field artifact question passed three synthetic negatives
+(static, palette and clean scene change) and an inspected artificial
+missing-stripe positive, once each with valid trace/metrics. A deterministic
+two-question binder passed its nine-outcome matrix and invalid-payload tests.
+The six-case provisional real pilot is now preregistered with exact center
+input conversion, class rule and pass/reject criteria before any model
+inference. See the Qwen artifact and narrow real-pilot records.
 
 ## Repository state
 
@@ -144,12 +152,13 @@ See `docs/experiments/stage-a-qwen-center-relation-2026-11-02.md`.
 
 ## Pending
 
-Freeze a separate one-field capture/projection artifact question, synthetic
-positive and negative controls, then a deterministic binder with the passing
-center-relation result. Only then run a provisional six-case real-media
-pilot, with agent agreement clearly separate from human ground truth.
-Stage B remains gated. No new external LLM request or push is authorized or
-needed for current local work.
+Prepare the six frozen 640×360 center pairs as 960×540 T7 copies, verify
+hashes and inspect representative frames, then run the two narrow Qwen
+questions for each case under the preregistered offline limits. Compare to
+provisional local/Grok labels; run the second serial repeat only if the first
+pass matches all six. No natural artifact positive or independent human label
+is available; Stage B remains gated. No new external LLM request or push is
+authorized or needed for current local work.
 
 ## Next commands
 
@@ -157,7 +166,7 @@ From `~/Documents/aegis-360`:
 
 ```sh
 python3 scripts/check_handoff.py
-python3 -m py_compile scripts/*qwen*py
+python3 scripts/prepare_stage_a_qwen_narrow_pilot.py
 ```
 
 ## External artifacts

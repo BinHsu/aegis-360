@@ -192,9 +192,9 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-Qwen's eleven-field center-pair treatments are rejected, but a separate
-one-field center-relation question passed static, palette-only and drawn
-indoor-to-mountain controls. This is synthetic feasibility only; no new real
-case was inferred. Freeze a separate capture-artifact question and controls,
-then a deterministic binder before the provisional six-case pilot. Stage B
-remains gated.
+Qwen's two narrow one-field questions passed synthetic controls: relation
+`same/same/changed` for static/palette/scene and artifact
+`absent/absent/absent/present` for static/palette/scene/damage. The fixed binder passed its nine-outcome matrix and invalid-payload tests.
+A preregistered six-case real pilot has provisional agent labels and no
+artifact positive. Prepare resized center pairs, run bounded offline
+inference, then compare without prompt tuning. Stage B remains gated.

@@ -141,6 +141,9 @@ privacy-safe summaries when results exist.
 
 - `stage-a-qwen-center-relation-2026-11-02.md`: narrow two-image center-relation question passed static, palette-only and simple drawn scene-change controls; artifact and natural-video accuracy remain untested.
 
+- `stage-a-qwen-artifact-2026-11-02.md`: narrow artifact question passed three cartoon negative controls and an inspected artificial missing-stripe positive; real stitch artifacts remain untested.
+- `stage-a-qwen-narrow-real-pilot-2026-11-02.md`: preregistered six-case provisional real pilot, deterministic two-question binder and separate human-label boundary; execution pending.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,

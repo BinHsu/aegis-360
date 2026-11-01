@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["capture_artifact"],"properties":{"capture_artifact":{"type":"string","enum":["present","absent","unclear"]}}}
