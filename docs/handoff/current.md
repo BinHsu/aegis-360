@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T05:30:00+08:00
+Updated: 2026-11-02T05:37:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: Qwen view-order diagnostic and rejected pilot; verify status before further work.
+Working tree at checkpoint: Qwen cross-view synthetic screen and next holdout preparation; verify status before further work.
 
 ## Objective
 
@@ -97,6 +97,13 @@ relation prompt returned `changed`, failing the `same` expectation. This
 supports a view-order confound but is not a causal proof for each natural
 false positive. See `docs/experiments/stage-a-qwen-rotation-control-2026-11-02.md`.
 
+A separately frozen cross-view landmark-matching prompt passed four
+synthetic controls: static `same`, palette `same`, cyclic view permutation
+`same`, and drawn indoor-to-mountain scene change `changed`. The former
+narrow prompt failed the same rotation control. This is development evidence;
+no fresh real holdout has been inferred. See
+`docs/experiments/stage-a-qwen-crossview-relation-2026-11-02.md`.
+
 ## Repository state
 
 - The Stage A error-localization milestone was published at `BinHsu/aegis-360@9f93c4a`; exact-SHA CI passed.
@@ -168,13 +175,12 @@ false positive. See `docs/experiments/stage-a-qwen-rotation-control-2026-11-02.m
 
 ## Pending
 
-Freeze a separate prompt that explicitly matches landmarks across unordered
-views, then screen the synthetic rotation control and a genuine scene-change
-control. If that treatment survives, prepare a fresh source-diverse real
-holdout; the now-exposed six cases are diagnostics only. The local/Grok labels
-are provisional, with no real artifact positive or independent human
-adjudication. Stage B remains gated. No external LLM request or push is
-currently authorized.
+Select and freeze fresh source-diverse center cases outside all exposed
+neighborhoods, prepare local sampled frames, and obtain independent
+cross-review under a concrete new send scope if external Grok is used.
+Freeze Qwen pilot scoring before inference. No real artifact positive or
+human adjudication is established. Stage B remains gated. No push is
+authorized.
 
 ## Next commands
 
@@ -182,7 +188,7 @@ From `~/Documents/aegis-360`:
 
 ```sh
 python3 scripts/check_handoff.py
-PYTHONPATH=src python3 -m unittest tests.test_stage_a_qwen_narrow_binder -v
+python3 -m py_compile scripts/*qwen*py
 ```
 
 ## External artifacts

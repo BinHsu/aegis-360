@@ -146,6 +146,8 @@ privacy-safe summaries when results exist.
 
 - `stage-a-qwen-rotation-control-2026-11-02.md`: identical four-landmark tiles in cyclic view order elicited false `changed` from the rejected narrow relation prompt.
 
+- `stage-a-qwen-crossview-relation-2026-11-02.md`: explicit cross-view landmark matching passed four synthetic controls, including the prior view-order failure; fresh real holdout remains untested.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,

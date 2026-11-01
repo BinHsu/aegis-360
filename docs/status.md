@@ -192,9 +192,8 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-The Qwen narrow real pilot is rejected at 3/6 provisional matches. A new
-synthetic control permuted the same four landmark tiles and also elicited
-false `changed`, supporting a view-order confound. Freeze an explicit
-cross-view landmark-matching treatment and test the rotation control plus a
-separate genuine scene change before any fresh real holdout. The exposed six
-cases cannot serve as that holdout. Stage B remains gated.
+The old narrow Qwen pilot is rejected at 3/6 provisional matches. A separate
+cross-view prompt passed four synthetic controls, including the cyclic view
+permutation that defeated the old prompt and a genuine drawn scene change.
+Prepare a fresh source-diverse sampled-frame holdout before natural-video
+inference; the old six are exposed diagnostics. Stage B remains gated.
