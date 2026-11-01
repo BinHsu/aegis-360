@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T05:12:00+08:00
+Updated: 2026-11-02T05:23:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: narrow artifact gate, binder and preregistered real pilot; verify status before further work.
+Working tree at checkpoint: completed rejected Qwen narrow real pilot and audit; verify status before further work.
 
 ## Objective
 
@@ -81,6 +81,16 @@ The six-case provisional real pilot is now preregistered with exact center
 input conversion, class rule and pass/reject criteria before any model
 inference. See the Qwen artifact and narrow real-pilot records.
 
+The first serial real-pilot series completed 12/12 offline Qwen requests.
+The independent audit rehashed outputs, checked metrics and input lineage,
+and applied the frozen binder: 3/6 matches against provisional local/Grok
+center judgments. Cases 01, 04 and 06 were false `story_change`; case 03
+matched the one proposed change. The candidate is rejected and its
+12-request second repeat was unexecuted by protocol. No real artifact
+positive was tested. The one-field trace sidecars contain empty `choices`
+arrays, so they do not support token-rank claims. See
+`docs/experiments/stage-a-qwen-narrow-real-pilot-2026-11-02.md`.
+
 ## Repository state
 
 - The Stage A error-localization milestone was published at `BinHsu/aegis-360@9f93c4a`; exact-SHA CI passed.
@@ -152,13 +162,13 @@ inference. See the Qwen artifact and narrow real-pilot records.
 
 ## Pending
 
-Prepare the six frozen 640×360 center pairs as 960×540 T7 copies, verify
-hashes and inspect representative frames, then run the two narrow Qwen
-questions for each case under the preregistered offline limits. Compare to
-provisional local/Grok labels; run the second serial repeat only if the first
-pass matches all six. No natural artifact positive or independent human label
-is available; Stage B remains gated. No new external LLM request or push is
-authorized or needed for current local work.
+Do not tune the rejected prompts on the now-exposed six cases. Investigate
+viewpoint-motion confounding with independent synthetic or already-exposed
+development evidence. Freeze a new treatment and fresh source-diverse real
+holdout before another acceptance attempt. The local/Grok labels are
+provisional; no real artifact positive or independent human adjudication
+exists. Stage B remains gated. No new external LLM request or push is
+authorized or needed for current local diagnostic work.
 
 ## Next commands
 
@@ -166,7 +176,7 @@ From `~/Documents/aegis-360`:
 
 ```sh
 python3 scripts/check_handoff.py
-python3 scripts/prepare_stage_a_qwen_narrow_pilot.py
+PYTHONPATH=src python3 -m unittest tests.test_stage_a_qwen_narrow_binder -v
 ```
 
 ## External artifacts

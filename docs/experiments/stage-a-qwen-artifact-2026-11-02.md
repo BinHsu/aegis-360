@@ -41,3 +41,7 @@ The prompt manifest SHA-256 was
 T7 records are under `build/stage-a-qwen-artifact-results-v1/`.
 This establishes only a cartoon image-damage discriminator. There is no
 real stitch-error positive or natural-video artifact accuracy result.
+
+Later audit: these one-field choice-trace sidecars contain zero `choices`
+entries. The recorded structural sidecar check passed, but no token rankings
+were measured. The JSON classifications above are unchanged.

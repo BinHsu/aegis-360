@@ -47,6 +47,10 @@ it cannot calibrate a natural-video event boundary. The narrow relation
 question may advance to an independent artifact question and nuisance checks,
 then a frozen binder and provisional real-media pilot. It is not yet Stage A.
 
+Later audit: these one-field choice-trace sidecars contain zero `choices`
+entries. The recorded structural sidecar check passed, but no token rankings
+were measured. The JSON classifications above are unchanged.
+
 ## Preregistered positive extension
 
 After both existing negative controls, create a separate 960×540 synthetic

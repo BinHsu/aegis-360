@@ -192,9 +192,9 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-Qwen's two narrow one-field questions passed synthetic controls: relation
-`same/same/changed` for static/palette/scene and artifact
-`absent/absent/absent/present` for static/palette/scene/damage. The fixed binder passed its nine-outcome matrix and invalid-payload tests.
-A preregistered six-case real pilot has provisional agent labels and no
-artifact positive. Prepare resized center pairs, run bounded offline
-inference, then compare without prompt tuning. Stage B remains gated.
+The frozen narrow Qwen pilot completed 12/12 first-series requests and
+matched only 3/6 provisional local/Grok center classes. Cases 01, 04 and 06
+were false story changes; the candidate is rejected, and its 12-request
+repeat was not run. No real artifact positive exists. Empty one-field traces give no token ranking. Investigate viewpoint-motion
+confounding on independent development controls, then freeze a new treatment
+and fresh real holdout. Stage B remains gated.

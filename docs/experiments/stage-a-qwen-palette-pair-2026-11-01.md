@@ -106,3 +106,7 @@ two-image Qwen inference path. It does not establish story/event labels,
 artifact detection, real-video accuracy or Stage B eligibility. The next
 candidate must freeze its multi-field schema, packet representation, scoring
 and abstention rule before any of the six new provisional real-media cases.
+
+Later audit: the one-field choice-trace sidecars contain zero `choices`
+entries. Their structural sidecar check passed, but no token rankings were
+measured. The emitted JSON and bounded sensitivity classifications stand.
