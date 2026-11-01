@@ -192,8 +192,9 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-SmolVLM2 has no passing Stage A successor. The pinned Qwen3-VL proposal in
-`docs/experiments/stage-a-next-model-proposal-2026-11-01.md` awaits explicit
-network acquisition action. Freeze and pass the synthetic gate before testing
-six fresh cases. No download, outbound request or push is authorized by this
-status; local commits after `9f93c4a` have no CI result.
+SmolVLM2 has no passing Stage A successor. Owner code `373` acquired pinned
+Qwen3-VL 4B 4-bit MLX; 16/16 hashes and an offline model load passed. See
+`docs/experiments/stage-a-qwen3-vl-acquisition-2026-11-01.md`. Freeze and pass
+Qwen synthetic inference before six fresh cases. Claude review of nonpublic
+code needs a separate exact-payload code. No outbound review or push has
+occurred; local commits after `9f93c4a` have no CI result.

@@ -131,7 +131,8 @@ privacy-safe summaries when results exist.
 - `stage-a-pair-representation-2026-11-01.md`: unsupported two-image API and invalid two-frame abstention on frozen static input; one palette case unexecuted per attempt, no real-media inference.
 - `stage-a-palette-probe-2026-11-01.md`: frozen one-field two-frame synthetic probe; static passed, changed palette was missed, and this representation was rejected before real-media inference.
 - `stage-a-palette-composite-2026-11-01.md`: supported single-image side-by-side representation also missed the frozen palette change; no real-media inference followed.
-- `stage-a-next-model-proposal-2026-11-01.md`: pinned, license-checked 4-bit Qwen3-VL proposal for a separately authorized T7 acquisition; no download or runtime claim.
+- `stage-a-next-model-proposal-2026-11-01.md`: historical pinned Qwen3-VL acquisition proposal, superseded by the completed acquisition record.
+- `stage-a-qwen3-vl-acquisition-2026-11-01.md`: owner-coded pinned 16-file Qwen3-VL acquisition, independent hashes, stale-index fallback and bounded offline load pass; no Stage A inference claim.
 
 ## Required experiment record
 

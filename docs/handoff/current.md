@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-01T18:50:00+08:00
+Updated: 2026-11-01T19:45:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: single-composite diagnostic, next-model proposal and handoff/status edits; verify status before further work.
+Working tree at checkpoint: Qwen acquisition, load-probe source and current-state records; verify status before further work.
 
 ## Objective
 
@@ -42,6 +42,10 @@ was semantically rejected. See
 The supported single-image side-by-side route also returned `same` for static
 and changed-palette inputs and was rejected before real-media inference. See
 `docs/experiments/stage-a-palette-composite-2026-11-01.md`.
+The owner-coded Qwen3-VL 4B 4-bit MLX acquisition completed with 16/16
+independently rehashed files, and a corrected network-denied local load probe
+passed. This is installed capability, not a passing semantic successor. See
+`docs/experiments/stage-a-qwen3-vl-acquisition-2026-11-01.md`.
 
 ## Repository state
 
@@ -77,6 +81,7 @@ and changed-palette inputs and was rejected before real-media inference. See
 - Two-standalone-image static invocation exited 3 without JSON; pinned `SmolVLMProcessor.prepare` has `singleImageAllowed` for image count >1, and palette was unexecuted. Separately frozen two-frame video static exited 0 but produced `status=abstain` with noncanonical other fields, rejected by the repo validator; palette was unexecuted. The first runner summary retained a parsed invalid object; a durable T7 audit supersedes it and a regression test now rejects it before classification.
 - The one-field two-frame palette probe ran once per arm with valid JSON and no resource stop. Both emitted byte-identical `{"palette_relation":"same"}` despite different center-frame hashes in the palette arm. Static passed and palette-step failed its frozen expectation. No case was unexecuted.
 - The offline single-image composite adapter built from pinned local dependencies and ran once per synthetic arm. Both valid outputs were byte-identical `{"palette_relation":"same"}`; static passed, palette-step failed. Neither arm had a resource stop, and no case was unexecuted.
+- The pinned public Qwen snapshot downloaded 16/16 files under its 4-GiB cap, totaling 3,109,739,508 B. Independent rehash and installed-manifest verification passed. Its stale shard index names absent original files, but pinned `Load.swift` falls back to the single converted weights file. The corrected offline load passed in 6.084 s; sampled peak RSS 995,065,856 B and swap rise 2,025,062,400 B.
 
 ## Rejected and limitations
 
@@ -106,28 +111,30 @@ and changed-palette inputs and was rejected before real-media inference. See
   change. No runtime image capture proves exactly how its pixels appeared
   after model preprocessing; this treatment is rejected without generalizing
   to all visual comparisons.
+- Qwen model load does not prove visual-temporal inference or semantic accuracy.
+  The first load probe lacked its pinned Metal library and failed before load;
+  that failure remains on T7, separate from the passing corrected v2 run.
 - The first owner-authorized full-video Cursor Grok request was stopped after the CLI read global skill files outside its frozen snapshot and issued process-control commands. No final model result exists. Source hashes were unchanged. Its metadata and out-of-scope text may have reached the provider.
 
 ## Pending
 
-The frozen one-field video and single-image discriminators are complete and
-rejected. A pinned Qwen3-VL 4B 4-bit MLX candidate is documented in
-`docs/experiments/stage-a-next-model-proposal-2026-11-01.md` with a 16-file,
-4-GiB-cap public acquisition manifest; it is not installed. Do not infer on
-the six new real cases until a candidate passes the synthetic screen and its
-scoring rule is frozen. This new network acquisition needs an explicit owner
-action under the repository offline/data rule. No download is queued.
+The frozen SmolVLM2 discriminators are complete and rejected. Qwen3-VL is
+installed and load-tested but has not passed a synthetic inference gate.
+Freeze that gate before any Qwen inference on six new real cases; the scoring
+rule must also be frozen. The owner requested a read-only Claude Opus 5.5 1M
+review; prepare an exact isolated hash-only/code snapshot and fresh send code
+before sending nonpublic repository material. No Claude payload has been sent.
 The six-case agent labels are provisional and artifact class remains untested.
 Cursor CLI is authenticated to the owner-confirmed account. The full-video Agent request consumed code `送 458` and is invalid; the 26-image Ask review consumed `780`; the six-case Ask review consumed `823`. None authorizes a retry or new payload. The extra `183` in the owner's reply had no matching payload and was not used.
-The owner also named Claude CLI as an external review route, with the same
-Codex-to-external-review balance as Cursor, and specified Claude Opus 5.5
-with 1M context. Claude Code CLI 2.1.316 is installed locally; exact model
-and context availability have not been verified. This preference is not a
-new payload authorization.
+The owner named Claude CLI as an external review route with the same
+Codex-to-external-review balance as Cursor. Claude Code CLI 2.1.316 is logged
+into the owner-confirmed account. A payload-free, tool-free probe of exact
+`claude-opus-5-5` returned `READY`; Anthropic's model page states 1M context.
+This capability check is not payload authorization.
 
 ## Next commands
 
-Validate the handoff and review the local experiment record. Next action is owner decision on the exact pinned Qwen3-VL acquisition proposal; no download, outbound request or push is currently authorized:
+Validate the handoff and review the local experiment record. Next local action is to freeze the Qwen synthetic gate and the exact Claude read-only review payload; no new outbound request or push is currently authorized:
 
 ```sh
 cd ~/Documents/aegis-360

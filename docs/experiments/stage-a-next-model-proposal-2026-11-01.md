@@ -1,5 +1,10 @@
 # Stage A next local model proposal (2026-11-01)
 
+**Superseded:** owner code `373` authorized the exact acquisition. All 16
+files were installed and verified on T7, and a bounded offline model load
+passed. See `stage-a-qwen3-vl-acquisition-2026-11-01.md` for actual results.
+The following text preserves the pre-acquisition proposal and its scope.
+
 No successor is eligible after the frozen SmolVLM2 synthetic diagnostics. A
 proposed next backend is `lmstudio-community/Qwen3-VL-4B-Instruct-MLX-4bit`
 at revision `552af30c9952c44f1e1a27c7c5810ded58e892bc`. The source page
