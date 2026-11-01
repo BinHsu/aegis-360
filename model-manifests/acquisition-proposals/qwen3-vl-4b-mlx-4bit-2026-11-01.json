@@ -1,0 +1,30 @@
+{
+  "schema_version": "aegis360.model-acquisition-proposal.v1",
+  "source_repository": "lmstudio-community/Qwen3-VL-4B-Instruct-MLX-4bit",
+  "source_revision": "552af30c9952c44f1e1a27c7c5810ded58e892bc",
+  "source_base_url": "https://huggingface.co/lmstudio-community/Qwen3-VL-4B-Instruct-MLX-4bit/resolve/552af30c9952c44f1e1a27c7c5810ded58e892bc/",
+  "destination_root": "/Volumes/T7/aegis-360-items/models/qwen3-vl-4b-instruct-mlx-4bit",
+  "files": [
+    ".gitattributes",
+    "README.md",
+    "added_tokens.json",
+    "chat_template.jinja",
+    "chat_template.json",
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "model.safetensors",
+    "model.safetensors.index.json",
+    "preprocessor_config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "video_preprocessor_config.json",
+    "vocab.json"
+  ],
+  "download_scope": "public model files only; anonymous HTTPS; no repository content sent",
+  "max_total_download_bytes": 4294967296,
+  "cost": "no paid provider or cloud resource requested",
+  "post_download": "measure SHA-256 and byte size of every file, verify license/config compatibility, then run bounded offline synthetic gate",
+  "recovery": "retain partial files under the approved T7 project root for inspection; never overwrite an existing verified model"
+}

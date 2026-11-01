@@ -130,6 +130,8 @@ privacy-safe summaries when results exist.
 - `stage-a-center-prompt-v2-sensitivity-2026-11-01.md`: frozen center-focused prompt on static/palette synthetic inputs; static artifact error corrected, palette sensitivity still failed, so treatment rejected before real media.
 - `stage-a-pair-representation-2026-11-01.md`: unsupported two-image API and invalid two-frame abstention on frozen static input; one palette case unexecuted per attempt, no real-media inference.
 - `stage-a-palette-probe-2026-11-01.md`: frozen one-field two-frame synthetic probe; static passed, changed palette was missed, and this representation was rejected before real-media inference.
+- `stage-a-palette-composite-2026-11-01.md`: supported single-image side-by-side representation also missed the frozen palette change; no real-media inference followed.
+- `stage-a-next-model-proposal-2026-11-01.md`: pinned, license-checked 4-bit Qwen3-VL proposal for a separately authorized T7 acquisition; no download or runtime claim.
 
 ## Required experiment record
 

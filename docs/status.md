@@ -22,7 +22,7 @@ trace reproduced the prior output byte for byte; it does not measure
 real-media accuracy. See
 `docs/experiments/stage-a-guided-error-localization-2026-10-31.md` and
 `docs/experiments/stage-a-guided-choice-trace-2026-11-01.md` and
-`docs/design/stage-a-error-successor-2026-10-31.md`. The frozen center-focused prompt v2 corrected the static false-artifact claim but missed the palette change and is rejected. Two subsequent center-pair representations also failed before real-media inference: the pinned processor refused two standalone images, and a supported two-frame video produced a noncanonical abstention on static input; palette tests were unexecuted. A further one-field two-frame palette probe returned byte-identical `same` JSON on static and changed-palette inputs, rejecting that route too. See `docs/experiments/stage-a-center-prompt-v2-sensitivity-2026-11-01.md`, `docs/experiments/stage-a-pair-representation-2026-11-01.md` and `docs/experiments/stage-a-palette-probe-2026-11-01.md`. Stage B remains gated.
+`docs/design/stage-a-error-successor-2026-10-31.md`. The frozen center-focused prompt v2 corrected the static false-artifact claim but missed the palette change and is rejected. Two subsequent center-pair representations also failed before real-media inference: the pinned processor refused two standalone images, and a supported two-frame video produced a noncanonical abstention on static input; palette tests were unexecuted. A one-field two-frame probe and a supported single-image composite each returned byte-identical `same` JSON on static and changed-palette inputs. See `docs/experiments/stage-a-center-prompt-v2-sensitivity-2026-11-01.md`, `docs/experiments/stage-a-pair-representation-2026-11-01.md`, `docs/experiments/stage-a-palette-probe-2026-11-01.md` and `docs/experiments/stage-a-palette-composite-2026-11-01.md`. Stage B remains gated.
 
 A 2026-11-01 local whole-span five-second visual sweep covers both videos. The first owner-approved Cursor Grok full-video request was stopped after tool reads exceeded its frozen input scope. A separately authorized read-only Grok review of the fixed 18 contact sheets and eight center images completed and agrees with the local judgments at Old Ghost Road 43.1 s (`story_change`) and Skiing 100.0 s (`no_semantic_change`). A newer six-case, three-source blinded sampled-frame review also completed with 6/6 local/Grok center-class agreement: one supported story change and five refuted center changes. This is agent agreement over sampled frames, not human ground truth, full-frame/audio coverage or a model accuracy gate. No artifact positive or successor inference result exists. Stage A and Stage B remain closed. See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md` and `docs/experiments/stage-a-successor-review-preparation-2026-11-01.md`.
 
@@ -192,8 +192,8 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-Inspect installed local visual-temporal routes or prepare a separately vetted
-model choice. Freeze a successor before the synthetic gate, then test the six
-fresh review cases only if that gate passes. No new model acquisition, outbound
-request or push is authorized by this status. Local commits after `9f93c4a`
-have no CI result.
+SmolVLM2 has no passing Stage A successor. The pinned Qwen3-VL proposal in
+`docs/experiments/stage-a-next-model-proposal-2026-11-01.md` awaits explicit
+network acquisition action. Freeze and pass the synthetic gate before testing
+six fresh cases. No download, outbound request or push is authorized by this
+status; local commits after `9f93c4a` have no CI result.
