@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T05:43:00+08:00
+Updated: 2026-11-02T06:00:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: fresh cross-view holdout, negative-only Qwen pilot and unsent Grok review manifest; verify status before further work.
+Working tree at checkpoint: Grok/Claude independent review records and Claude read-only runner; verify status before further work.
 
 ## Objective
 
@@ -117,6 +117,20 @@ prepared and unsent, manifest SHA-256
 Cursor CLI account login was restored and verified with payload-free status.
 See the cross-view holdout and Qwen real-pilot experiment records.
 
+The owner explicitly authorized Cursor and Claude for this Stage A review.
+The one Grok 4.7 High request read all 36 images and returned six center
+no-change judgments, all matching the frozen local and Qwen classes. Its
+event stream had 46 started and completed read/glob calls, one success
+result and no observed scope violation. Claude Opus 5.5 1M first failed
+authentication before image reads; login was refreshed, and a corrected
+minimal-environment third run read all 36 images through restricted read-only
+tools. Claude agreed on five centers and abstained on case 04 because the
+nearby motocross rider's position changes. A bounded local 16-frame motion
+strip shows continuous riding but does not resolve whether an overtake event
+occurred. Keep case 04 disputed, not a forced consensus. The snapshot
+rehashes unchanged. See
+`docs/experiments/stage-a-crossview-independent-review-2026-11-02.md`.
+
 ## Repository state
 
 - The Stage A error-localization milestone was published at `BinHsu/aegis-360@9f93c4a`; exact-SHA CI passed.
@@ -188,14 +202,12 @@ See the cross-view holdout and Qwen real-pilot experiment records.
 
 ## Pending
 
-The exact T7 Grok review manifest awaits the owner's fresh send code; the
-prior code for another packet cannot authorize it. Only after that code,
-rehash all 38 files and verify the full Cursor account/model/read-only scope
-immediately before one request; then inspect the final result and label
-agreement. The six-case holdout has no locally observed story or artifact
-positive. Even independent agreement on these negatives cannot open Stage B.
-Prepare a separately frozen positive-class evaluation path afterward.
-No push is authorized.
+The Grok and Claude requests are complete. Five centers have local/Qwen/Grok/
+Claude no-change agreement; case 04 is disputed by Claude abstention. The
+six-case holdout has no locally observed story or artifact positive. Freeze
+a separately selected positive-class evaluation path, with class coverage
+and independent center labels, before Stage A acceptance. Do not tune on
+the exposed holdout. Stage B remains gated. No push is authorized.
 
 ## Next commands
 
@@ -205,10 +217,9 @@ From `~/Documents/aegis-360`:
 python3 scripts/check_handoff.py
 ```
 
-After the exact new owner code arrives, inspect the T7
-`build/stage-a-crossview-holdout-v1/send-authorization.json` manifest,
-rehash its files and invoke `scripts/run_cursor_readonly_image_review.py`
-with that manifest and code once in an unsandboxed network-capable shell.
+Inspect the cross-view independent-review record, then identify candidate
+positive centers outside all exposed neighborhoods. Freeze the selection and
+evaluation rule before rendering or inference.
 
 ## External artifacts
 

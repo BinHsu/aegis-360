@@ -60,7 +60,9 @@ choice entries and do not support token-ranking claims.
 This is a reproducible **negative-only provisional pilot**, not Stage A
 acceptance. No real story-change or capture-artifact positive was tested,
 and the six local labels have not had independent Grok or human review.
-The next review must be sent only under a fresh exact-payload code. Input
+The later independent Grok review agreed on all six negatives; Claude agreed
+on five and abstained on case 04. See
+`stage-a-crossview-independent-review-2026-11-02.md`. Input
 bundles and raw results remain under T7
 `build/stage-a-qwen-crossview-pilot-input-v1/` and
 `build/stage-a-qwen-crossview-pilot-results-v1/`.

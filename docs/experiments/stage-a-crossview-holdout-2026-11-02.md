@@ -57,8 +57,10 @@ files (36 PNGs plus prompt and attribution), 18,155,202 B, account
 `<redacted-account>`, model route `grok-4.7-high`, Ask-mode read-only tool
 scope and no retry. Canonical manifest SHA-256 is
 `329eea642f3c18c65ea040d4db817dcd190e71822e0341aaf2ded62951448d85`.
-The full manifest remains on T7 in `build/stage-a-crossview-holdout-v1/`;
-its owner send code is pending. Cursor CLI account login was restored through
+The full manifest remains on T7 in `build/stage-a-crossview-holdout-v1/`.
+The owner then explicitly authorized Cursor and Claude for this review;
+both independent results are recorded in
+`stage-a-crossview-independent-review-2026-11-02.md`. Cursor CLI account login was restored through
 the normal Google-signed-in browser flow and verified by an unsandboxed
 payload-free `cursor-agent status` check. An earlier sandboxed status check
 reported not logged in because it lacked access to the CLI's stored token.

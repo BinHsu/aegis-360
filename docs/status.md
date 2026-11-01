@@ -147,12 +147,8 @@ packets with 6:2 story/no-change classes, but minimum story score
 monotonic story-change ranker and grants no boundary, camera or render authority.
 
 The sparse story schema, binder, role-neutral projection and closed media-tree
-gate have executable coverage. The Stage A real-media inputs are published on
-T7, and a one-packet model smoke failed; no Stage A or B semantic evidence exists.
-
-The audited runner has bounded capture and retained asset proof. Host isolation
-and the 37 synthetic cases pass, but no public invocation authority or valid
-semantic result exists.
+gate have executable coverage. The audited runner has bounded capture and
+retained asset proof; public invocation authority remains closed.
 The native launcher uses a bounded length-prefixed pipe and locally hashes
 the exact policy bytes before `sandbox-exec -p`; the unchanged synthetic matrix
 passed this transport on the host. The OS backend proof is explicitly limited to
@@ -192,9 +188,13 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-A fresh six-case sampled-frame holdout has 36 audited PNGs. Local provisional
-review labels all six center pairs no-change. The frozen Qwen cross-view
-candidate matched 6/6 in two serial runs; all 12 repeated outputs were byte
-identical. This tests negatives only. A new exact 38-file Grok review request
-is prepared but unsent pending its fresh owner code. The real story-change
-and capture-artifact positive classes remain untested; Stage B stays gated.
+A fresh six-case sampled-frame holdout has 36 audited PNGs. The frozen Qwen
+cross-view candidate matched six local provisional no-change labels in two
+serial runs; all 12 repeated outputs were byte-identical. Grok independently
+agreed on six no-change centers. Claude Opus 5.5 agreed on five and abstained
+on case 04 because a nearby motocross rider's relative position changes.
+A bounded 16-frame local strip shows continuous riding but does not settle
+whether this is an overtake event. Keep that center disputed. The real
+story-change and capture-artifact positive classes remain untested; freeze a
+positive-class evaluation path before reconsidering Stage A. Stage B stays
+gated. See `docs/experiments/stage-a-crossview-independent-review-2026-11-02.md`.
