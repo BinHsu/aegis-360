@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["center_relation"],"properties":{"center_relation":{"type":"string","enum":["same","changed","unclear"]}}}

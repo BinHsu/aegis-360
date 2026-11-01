@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T05:05:00+08:00
+Updated: 2026-11-02T05:07:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: Qwen eleven-field center-pair treatments and records; verify status before further work.
+Working tree at checkpoint: narrow Qwen center-relation screen and record; verify status before further work.
 
 ## Objective
 
@@ -65,6 +65,13 @@ Qwen chose it on both static and palette synthetic inputs. Both eleven-field
 treatments are rejected before real-media inference. See the V1 and V2 Qwen
 center-semantic experiment records. The first status token favored `ab` over
 `obs` in raw and masked scores with no active grammar bias.
+
+A new one-field Qwen center-relation development screen then passed all
+three frozen one-shot controls: identical images `same`, palette-only `same`,
+and an inspected simple drawn indoor-to-mountain scene change `changed`.
+All had valid traces/metrics, nominal thermal state and no resource stop.
+This does not establish natural-video event accuracy or artifact detection.
+See `docs/experiments/stage-a-qwen-center-relation-2026-11-02.md`.
 
 ## Repository state
 
@@ -137,12 +144,12 @@ center-semantic experiment records. The first status token favored `ab` over
 
 ## Pending
 
-Design and freeze independent narrow visual questions plus a deterministic
-Stage A binder, then screen synthetic static, palette and story-positive
-inputs. Do not infer real-media accuracy from these development controls.
-Six fresh real cases retain provisional agent labels only; no artifact
-positive or human adjudication exists. Stage B stays gated. No new external
-LLM request or push is authorized or needed for current local work.
+Freeze a separate one-field capture/projection artifact question, synthetic
+positive and negative controls, then a deterministic binder with the passing
+center-relation result. Only then run a provisional six-case real-media
+pilot, with agent agreement clearly separate from human ground truth.
+Stage B remains gated. No new external LLM request or push is authorized or
+needed for current local work.
 
 ## Next commands
 

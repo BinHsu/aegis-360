@@ -139,6 +139,8 @@ privacy-safe summaries when results exist.
 - `stage-a-qwen-center-semantic-2026-11-01.md`: first eleven-field two-image treatment rejected after noncanonical abstention on static; palette unexecuted.
 - `stage-a-qwen-center-semantic-v2-2026-11-02.md`: grammar-compatible canonical abstention branches passed format checks, but Qwen abstained on both frozen synthetic inputs; no real-media inference.
 
+- `stage-a-qwen-center-relation-2026-11-02.md`: narrow two-image center-relation question passed static, palette-only and simple drawn scene-change controls; artifact and natural-video accuracy remain untested.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,

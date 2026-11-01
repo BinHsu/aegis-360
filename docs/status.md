@@ -192,9 +192,9 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-Qwen's one-field two-image palette gate passed, but two frozen eleven-field
-center-pair treatments failed: v1 emitted a noncanonical abstention on static;
-v2 enforced canonical abstention and returned it on both static and palette
-inputs. No real-media inference ran. Design narrow visual questions and a fixed
-binder, then screen static, palette and a synthetic story positive before
-using the six provisional real cases. Stage B remains gated.
+Qwen's eleven-field center-pair treatments are rejected, but a separate
+one-field center-relation question passed static, palette-only and drawn
+indoor-to-mountain controls. This is synthetic feasibility only; no new real
+case was inferred. Freeze a separate capture-artifact question and controls,
+then a deterministic binder before the provisional six-case pilot. Stage B
+remains gated.
