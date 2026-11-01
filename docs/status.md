@@ -19,6 +19,8 @@ prompt semantics remain unresolved. See
 `docs/experiments/stage-a-guided-error-localization-2026-10-31.md` and
 `docs/design/stage-a-error-successor-2026-10-31.md`. Stage B remains gated.
 
+A 2026-11-01 local whole-span five-second visual sweep covers both videos, but the first owner-approved Cursor Grok full-video request was stopped after tool reads exceeded its frozen input scope. It produced no independent visual result. The Stage A successor gate remains closed. See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md`.
+
 ## Accepted evidence
 
 - Public benchmark provenance and licensing are recorded; media, models,

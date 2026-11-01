@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-01T06:15:00+08:00
+Updated: 2026-11-01T11:12:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: clean before this handoff edit; verify status before further work.
+Working tree at checkpoint: new experiment record and handoff/status edits; verify status before further work.
 
 ## Objective
 
@@ -16,7 +16,7 @@ prepares an independent successor gate. Global planning owns view choice (ADR
 
 ## Last completed milestone
 
-The guided v3 diagnosis is published at `BinHsu/aegis-360@9f93c4a` with exact-SHA
+The last published milestone is the guided v3 diagnosis at `BinHsu/aegis-360@9f93c4a` with exact-SHA
 green `validate` CI. Two serial six-packet runs completed 12/12, were
 byte-identical per packet, and got 3/6 labels right. A 2026-10-31 visual audit
 localized the Old Ghost 205.6-second center error to observation, the Old Ghost
@@ -49,6 +49,8 @@ comparison to unresolved label/time scale. See
   `artifact=present` objects through EOS. Alternate values are reachable;
   guided field-choice rankings remain unmeasured.
 
+- Local whole-span visual sampling now covers Old Ghost Road at 45 five-second points and Skiing at 123 points, four cardinal views each. Center-pair review provisionally labels Old Ghost 43.1 s `story_change` and Skiing 100.0 s `no_semantic_change`. See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md`.
+
 ## Rejected and limitations
 
 - Guided v3 is semantically rejected despite valid JSON and byte-level repeats.
@@ -59,6 +61,7 @@ comparison to unresolved label/time scale. See
   Differing first logits do not prove changed enum values win under masking.
 - No new independent real-media holdout, viewer preference or Stage B gate has
   passed. Sampled RSS is not unified-memory total.
+- The first owner-authorized full-video Cursor Grok request was stopped after the CLI read global skill files outside its frozen snapshot and issued process-control commands. No final model result exists. Source hashes were unchanged. Its metadata and out-of-scope text may have reached the provider.
 
 ## Pending
 
@@ -66,17 +69,16 @@ Inspect guided candidate rankings at field-choice tokens, then freeze an
 independent, source-diverse center-event review pack excluding the six exposed
 centers and their ±30-second neighborhoods. Human review must establish labels
 before another model gate.
-Cursor app Grok 4.7 High Fast decoded a synthetic one-frame video through a local FFmpeg command. The Cursor CLI is now authenticated to the owner-confirmed Google account, and `grok-4.7-high` is listed. A synthetic Agent-mode, network-denied CLI probe decoded a blue frame; Ask mode blocked even read-only FFmpeg. Two complete benchmark videos are copied and hash-verified in isolated T7 build space. No benchmark media or prompt was sent to Grok. The prior eight-image code covered only that unused packet; the full-video snapshot and refreshed manifest await their own exact send code.
+Cursor CLI is authenticated to the owner-confirmed account. A synthetic Agent-mode video probe decoded correctly; Ask mode cannot run FFmpeg but can visually read a PNG. The full-video Agent request consumed code `送 458` and is invalid; do not retry it automatically. A read-only 26-image packet is frozen and unsent under T7 `build/stage-a-grok-readonly-images-v1/`: 18 full-span five-second contact sheets, eight center images, one prompt. It omits unsampled frames. Obtain an owner decision and exact new send code before outbound work.
 
 ## Next commands
 
-Validate the handoff and local diff. Review the full-video send manifest and obtain its exact code before running Grok in the verified sandboxed Agent mode:
+Validate the handoff and review the local experiment record. Await owner decision on a fixed image-sample substitute; the prior full-video code is consumed:
 
 ```sh
 cd ~/Documents/aegis-360
 python3 scripts/check_handoff.py
 git status --short --branch
-python3 -m unittest discover -s tests -v
 ```
 
 ## External artifacts
@@ -85,11 +87,11 @@ The approved project data root is T7 `aegis-360-items`. Guided diagnostic
 status and private media remain in its `build/sga4/` tree. Synthetic sensitivity,
 unguided control, first-logit readouts and grammar build products remain in
 separate T7 `build/` trees named by their scripts and experiment record.
-The full-video Grok input copies, hashes, prompt and unsent manifest are under the approved T7 `build/stage-a-full-video-grok-v1/` area. A two-center eight-image diagnostic and local agent assessment are under the approved T7 `outputs/stage-a-cross-review-v1/` area; that narrower packet was not sent. No benchmark media was disclosed to Grok.
+The frozen full-video input, consumed send manifest and incomplete raw Cursor event stream are under T7 `build/stage-a-full-video-grok-v1/`. Local five-second contact sheets and their hash manifests are under T7 `outputs/stage-a-full-review-contact-v1/`; two-center pairs and provisional assessment are under T7 `outputs/stage-a-cross-review-v1/`. No Grok visual judgment was produced.
 
 ## Active agents
 
-No delegated work or background job remains. No Cursor login or synthetic probe process remains active.
+No delegated work or background job remains. The exact Cursor review process was interrupted, and no matching CLI child remained at the ownership check. The local contact-sheet FFmpeg job completed.
 
 ## Safety and claims
 

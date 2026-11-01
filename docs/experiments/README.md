@@ -124,6 +124,8 @@ privacy-safe summaries when results exist.
 - `real-erp-multiview-motion-2026-07-26.md`: analysis-only Old Ghost Road
   25–30 second spherical source-motion evidence at bounded sampling rates.
 
+- `stage-a-full-video-cross-review-2026-11-01.md`: local whole-span visual samples and the invalid stopped Cursor full-video review attempt.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,
