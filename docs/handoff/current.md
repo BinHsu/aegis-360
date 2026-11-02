@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T06:00:00+08:00
+Updated: 2026-11-02T19:35:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: Grok/Claude independent review records and Claude read-only runner; verify status before further work.
+Working tree at checkpoint: exposed story-positive diagnostic and artifact suitability screen; verify status before further work.
 
 ## Objective
 
@@ -111,8 +111,8 @@ Local provisional labels are six no-change centers and remain outside the
 model/reviewer snapshot. The cross-view Qwen candidate completed two serial
 12-request offline runs: all six classes matched local provisional labels,
 and all 12 stdout payloads repeated byte-identically. This is negative-only
-feasibility, not Stage A acceptance. A new 38-file Grok 4.7 High request is
-prepared and unsent, manifest SHA-256
+feasibility, not Stage A acceptance. The 38-file Grok 4.7 High request used
+manifest SHA-256
 `329eea642f3c18c65ea040d4db817dcd190e71822e0341aaf2ded62951448d85`.
 Cursor CLI account login was restored and verified with payload-free status.
 See the cross-view holdout and Qwen real-pilot experiment records.
@@ -130,6 +130,15 @@ strip shows continuous riding but does not resolve whether an overtake event
 occurred. Keep case 04 disputed, not a forced consensus. The snapshot
 rehashes unchanged. See
 `docs/experiments/stage-a-crossview-independent-review-2026-11-02.md`.
+
+The frozen cross-view relation prompt returned valid `changed` on the
+previously cross-reviewed Old Ghost Road hut-to-deck story positive. This
+is one exposed development diagnostic, not acceptance. The known Skiing
+327.25-second artifact pair was rendered for the frozen artifact prompt;
+severe damage is already present in the before image, so it cannot test
+whether after introduces damage. The preregistered suitability gate failed
+and no artifact model request ran. See the exposed story and artifact
+experiment records.
 
 ## Repository state
 
@@ -158,14 +167,8 @@ rehashes unchanged. See
   points each, old output byte-identical, legal alternatives visible, raw
   and masked scores equal for legal candidates, bias zone `none`.
 
-- Local whole-span visual sampling now covers Old Ghost Road at 45 five-second points and Skiing at 123 points, four cardinal views each. Center-pair review provisionally labels Old Ghost 43.1 s `story_change` and Skiing 100.0 s `no_semantic_change`. See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md`.
-- A separately authorized read-only Cursor Grok 4.7 High review read all 18 five-second contact sheets and eight center images, then agreed with both local center judgments. It completed with exit 0, one result, 26 distinct images read, no observed out-of-scope tool call, and all frozen file hashes intact. This is sampled-frame agreement, not complete video/audio review.
-- Six new center cases exclude the original six and the later cross-reviewed two centers by ±30 seconds. All 36 rendered PNGs passed hash, dimensions, nonflat-pixel and read-only-mode checks; all six QA sheets were visually inspected. The owner-coded Ask-mode Grok request read 36/36 images with 37 completed in-scope tool calls and one successful result; 6/6 center judgments agree with local provisional labels. The exact 38-file send manifest has hash `1e960b066434cdbd65d1b1b17920b8cc897ae0bc7836278f59d9437a8a1fc8c5`. See `docs/experiments/stage-a-successor-review-preparation-2026-11-01.md`.
-- Prompt v2 changed only wording, passed the static predeclared predicate, but failed the palette-step predicate: both one-shot synthetic runs returned the same JSON with `exposure_or_palette_change=absent`. Both also emitted `transition_support=supports` despite same activity/setting. Both runs were operationally valid with 66 trace points, no resource stop and no unexecuted case. See `docs/experiments/stage-a-center-prompt-v2-sensitivity-2026-11-01.md`.
-- Two-standalone-image static invocation exited 3 without JSON; pinned `SmolVLMProcessor.prepare` has `singleImageAllowed` for image count >1, and palette was unexecuted. Separately frozen two-frame video static exited 0 but produced `status=abstain` with noncanonical other fields, rejected by the repo validator; palette was unexecuted. The first runner summary retained a parsed invalid object; a durable T7 audit supersedes it and a regression test now rejects it before classification.
-- The one-field two-frame palette probe ran once per arm with valid JSON and no resource stop. Both emitted byte-identical `{"palette_relation":"same"}` despite different center-frame hashes in the palette arm. Static passed and palette-step failed its frozen expectation. No case was unexecuted.
-- The offline single-image composite adapter built from pinned local dependencies and ran once per synthetic arm. Both valid outputs were byte-identical `{"palette_relation":"same"}`; static passed, palette-step failed. Neither arm had a resource stop, and no case was unexecuted.
-- The pinned public Qwen snapshot downloaded 16/16 files under its 4-GiB cap, totaling 3,109,739,508 B. Independent rehash and installed-manifest verification passed. Its stale shard index names absent original files, but pinned `Load.swift` falls back to the single converted weights file. The corrected offline load passed in 6.084 s; sampled peak RSS 995,065,856 B and swap rise 2,025,062,400 B.
+Earlier SmolVLM failures, cross-reviews and Qwen load proofs remain in their
+experiment records. They are development history, not the present gate.
 
 ## Rejected and limitations
 
@@ -176,7 +179,7 @@ rehashes unchanged. See
 - Synthetic static/palette failure does not prove the weights ignore images.
   The choice trace localizes model scoring under the frozen prompt and sequence;
   it does not separate prompt, temporal representation and weight effects.
-- No new independent real-media holdout, viewer preference or Stage B gate has
+- No fresh positive-class holdout, viewer preference or Stage B gate has
   passed. Sampled RSS is not unified-memory total.
 - The six-case agent review found no artifact positive and is not human or
   owner ground truth. The local supervisor had an EOF loop after Grok's final
@@ -202,12 +205,11 @@ rehashes unchanged. See
 
 ## Pending
 
-The Grok and Claude requests are complete. Five centers have local/Qwen/Grok/
-Claude no-change agreement; case 04 is disputed by Claude abstention. The
-six-case holdout has no locally observed story or artifact positive. Freeze
-a separately selected positive-class evaluation path, with class coverage
-and independent center labels, before Stage A acceptance. Do not tune on
-the exposed holdout. Stage B remains gated. No push is authorized.
+Five centers have local/Qwen/Grok/Claude no-change agreement; case 04 is
+disputed. The exposed story positive passed; the known artifact pair was
+unsuitable. Freeze fresh positive-class evaluation and either a true damage
+onset or a separately screened presence question. Stage B remains gated.
+Do not tune on exposed cases. No push is authorized.
 
 ## Next commands
 

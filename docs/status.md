@@ -188,13 +188,12 @@ specific directing question. No new video is currently awaiting owner review.
   stdout repeats pass host gates.
 
 ## Next action
-A fresh six-case sampled-frame holdout has 36 audited PNGs. The frozen Qwen
-cross-view candidate matched six local provisional no-change labels in two
-serial runs; all 12 repeated outputs were byte-identical. Grok independently
-agreed on six no-change centers. Claude Opus 5.5 agreed on five and abstained
-on case 04 because a nearby motocross rider's relative position changes.
-A bounded 16-frame local strip shows continuous riding but does not settle
-whether this is an overtake event. Keep that center disputed. The real
-story-change and capture-artifact positive classes remain untested; freeze a
-positive-class evaluation path before reconsidering Stage A. Stage B stays
-gated. See `docs/experiments/stage-a-crossview-independent-review-2026-11-02.md`.
+
+The frozen Qwen cross-view candidate matched six local no-change labels in
+two byte-identical serial runs. Grok agreed on six; Claude agreed on five and
+abstained on the possible case-04 overtake. One exposed story positive returned
+`changed`. The known Skiing artifact already had damage before center and was
+unsuitable for the frozen introduced-damage question, so no artifact Qwen
+inference ran. Freeze fresh positive-class evaluation and resolve the artifact
+question before Stage A acceptance. Stage B remains gated. See the cross-view
+independent, exposed story and exposed artifact experiment records.
