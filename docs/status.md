@@ -19,10 +19,9 @@ prompt semantics remain unresolved. A 2026-11-01 bounded synthetic choice
 trace found that the wrong field values already lead in the model's raw
 scores at legal first value tokens, with no active decoding bias. The
 trace reproduced the prior output byte for byte; it does not measure
-real-media accuracy. See
-`docs/experiments/stage-a-guided-error-localization-2026-10-31.md` and
-`docs/experiments/stage-a-guided-choice-trace-2026-11-01.md` and
-`docs/design/stage-a-error-successor-2026-10-31.md`. The frozen center-focused prompt v2 corrected the static false-artifact claim but missed the palette change and is rejected. Two subsequent center-pair representations also failed before real-media inference: the pinned processor refused two standalone images, and a supported two-frame video produced a noncanonical abstention on static input; palette tests were unexecuted. A one-field two-frame probe and a supported single-image composite each returned byte-identical `same` JSON on static and changed-palette inputs. See `docs/experiments/stage-a-center-prompt-v2-sensitivity-2026-11-01.md`, `docs/experiments/stage-a-pair-representation-2026-11-01.md`, `docs/experiments/stage-a-palette-probe-2026-11-01.md` and `docs/experiments/stage-a-palette-composite-2026-11-01.md`. Stage B remains gated.
+real-media accuracy. Later center-pair treatments failed synthetic checks.
+See `docs/experiments/stage-a-guided-choice-trace-2026-11-01.md`.
+Stage B remains gated.
 
 A 2026-11-01 local whole-span five-second visual sweep covers both videos. The first owner-approved Cursor Grok full-video request was stopped after tool reads exceeded its frozen input scope. A separately authorized read-only Grok review of the fixed 18 contact sheets and eight center images completed and agrees with the local judgments at Old Ghost Road 43.1 s (`story_change`) and Skiing 100.0 s (`no_semantic_change`). A newer six-case, three-source blinded sampled-frame review also completed with 6/6 local/Grok center-class agreement: one supported story change and five refuted center changes. This is agent agreement over sampled frames, not human ground truth, full-frame/audio coverage or a model accuracy gate. No artifact positive or successor inference result exists. Stage A and Stage B remain closed. See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md` and `docs/experiments/stage-a-successor-review-preparation-2026-11-01.md`.
 
@@ -191,9 +190,11 @@ specific directing question. No new video is currently awaiting owner review.
 
 The frozen Qwen relation prompt matched six local no-change labels twice and
 one exposed story positive; Grok agreed on six negatives, Claude on five with
-one abstention. The original introduced-damage artifact question could not
-test the known Skiing artifact. A separately frozen presence question passed
-four synthetic controls, that exposed real positive and six exposed real
-negatives, all one-shot. Freeze fresh independently labeled positives before
-Stage A acceptance. Stage B remains gated. See the cross-view and
-artifact-presence experiment records.
+one abstention. A separately frozen artifact-presence question passed four
+synthetic controls, one exposed real positive and six exposed real negatives.
+The predeclared fresh-positive scan of eligible Skiing, Gaudeamus and Hundra
+footage yielded nine centers: six local negatives and three unassessable title
+fades, zero positive classes. No Qwen inference was run on those nine. Obtain
+new eligible footage or a separately frozen selection strategy and independent
+positive labels before Stage A acceptance. Stage B remains gated. See
+`docs/experiments/stage-a-fresh-positive-search-2026-11-02.md`.
