@@ -153,6 +153,7 @@ privacy-safe summaries when results exist.
 - `stage-a-crossview-independent-review-2026-11-02.md`: Grok corroborated six negative centers; Claude corroborated five and abstained on a possible motocross overtake; positives remain untested.
 - `stage-a-qwen-crossview-exposed-story-2026-11-02.md`: the frozen cross-view Qwen prompt detected one previously labeled real story positive, a development diagnostic only.
 - `stage-a-qwen-crossview-exposed-artifact-2026-11-02.md`: the known Skiing artifact is already damaged before its center and cannot test the frozen introduced-damage question.
+- `stage-a-qwen-artifact-presence-2026-11-02.md`: a separately frozen presence question passed four synthetic, one exposed real positive and six exposed real-negative arms; fresh positive evidence remains absent.
 
 ## Required experiment record
 

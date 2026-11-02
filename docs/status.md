@@ -189,11 +189,11 @@ specific directing question. No new video is currently awaiting owner review.
 
 ## Next action
 
-The frozen Qwen cross-view candidate matched six local no-change labels in
-two byte-identical serial runs. Grok agreed on six; Claude agreed on five and
-abstained on the possible case-04 overtake. One exposed story positive returned
-`changed`. The known Skiing artifact already had damage before center and was
-unsuitable for the frozen introduced-damage question, so no artifact Qwen
-inference ran. Freeze fresh positive-class evaluation and resolve the artifact
-question before Stage A acceptance. Stage B remains gated. See the cross-view
-independent, exposed story and exposed artifact experiment records.
+The frozen Qwen relation prompt matched six local no-change labels twice and
+one exposed story positive; Grok agreed on six negatives, Claude on five with
+one abstention. The original introduced-damage artifact question could not
+test the known Skiing artifact. A separately frozen presence question passed
+four synthetic controls, that exposed real positive and six exposed real
+negatives, all one-shot. Freeze fresh independently labeled positives before
+Stage A acceptance. Stage B remains gated. See the cross-view and
+artifact-presence experiment records.

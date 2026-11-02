@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T19:35:00+08:00
+Updated: 2026-11-02T19:48:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: `main` push of baseline completed; exact-SHA GitHub `validate` CI passed (run 41245055592).
-Working tree at checkpoint: exposed story-positive diagnostic and artifact suitability screen; verify status before further work.
+Working tree at checkpoint: separately frozen artifact-presence prompt and 11-arm diagnostic; verify status before further work.
 
 ## Objective
 
@@ -131,14 +131,16 @@ occurred. Keep case 04 disputed, not a forced consensus. The snapshot
 rehashes unchanged. See
 `docs/experiments/stage-a-crossview-independent-review-2026-11-02.md`.
 
-The frozen cross-view relation prompt returned valid `changed` on the
-previously cross-reviewed Old Ghost Road hut-to-deck story positive. This
-is one exposed development diagnostic, not acceptance. The known Skiing
-327.25-second artifact pair was rendered for the frozen artifact prompt;
-severe damage is already present in the before image, so it cannot test
-whether after introduces damage. The preregistered suitability gate failed
-and no artifact model request ran. See the exposed story and artifact
-experiment records.
+The frozen relation prompt returned valid `changed` on the exposed Old Ghost
+Road hut-to-deck story positive. The known Skiing artifact was already
+damaged before center, making the old introduced-damage question unsuitable.
+A separately frozen artifact-presence prompt passed four synthetic controls,
+one exposed real Skiing positive and six exposed real negatives, all one-shot
+with strict JSON, metrics, traces and no resource stop. The independent
+11-arm aggregate audit SHA-256 is
+`532237fc7d79662110ce1a79cdb43fa80e6a2001c79a8c57d4e10cf2aa65bd4a`.
+These are development diagnostics; no fresh positive has passed. See the
+exposed story, exposed artifact and artifact-presence experiment records.
 
 ## Repository state
 
@@ -205,11 +207,10 @@ experiment records. They are development history, not the present gate.
 
 ## Pending
 
-Five centers have local/Qwen/Grok/Claude no-change agreement; case 04 is
-disputed. The exposed story positive passed; the known artifact pair was
-unsuitable. Freeze fresh positive-class evaluation and either a true damage
-onset or a separately screened presence question. Stage B remains gated.
-Do not tune on exposed cases. No push is authorized.
+Five centers have local/Qwen/Grok/Claude no-change agreement; case 04 remains
+disputed. Both questions passed exposed positives; no fresh positive holdout
+exists. Freeze source-diverse centers outside exposed neighborhoods and obtain
+independent labels before inference. Stage B stays gated; no push is authorized.
 
 ## Next commands
 
@@ -219,9 +220,8 @@ From `~/Documents/aegis-360`:
 python3 scripts/check_handoff.py
 ```
 
-Inspect the cross-view independent-review record, then identify candidate
-positive centers outside all exposed neighborhoods. Freeze the selection and
-evaluation rule before rendering or inference.
+Identify candidate positive centers outside exposed neighborhoods; freeze
+selection and evaluation rules before inference.
 
 ## External artifacts
 
