@@ -189,8 +189,9 @@ synthetic controls, one exposed real positive and six exposed real negatives.
 The predeclared scan of Skiing, Gaudeamus and Hundra yielded six local
 negatives and three unassessable title fades. A new CC BY 3.0 Škraltica
 360 source passed manual ERP validation; its frozen histogram scan yielded
-five more local negatives. No Qwen inference was run on these 14 centers.
-Find footage with a discrete transition or freeze a separate event-aware
-strategy, then obtain independent positive labels before Stage A acceptance.
-Stage B remains gated. See
-`docs/experiments/stage-a-skraltica-positive-search-2026-11-06.md`.
+five more local negatives. A licensed LCS-15 360 ship-launch source now has
+one frozen provisional 42.0-second `story_change` center, but independent
+review is pending Cursor CLI login. No Qwen inference was run on these
+new centers. Confirm the LCS-15 center with Grok 4.7 High before any
+Stage A acceptance inference. Stage B remains gated. See
+`docs/experiments/stage-a-lcs15-event-search-2026-11-06.md`.

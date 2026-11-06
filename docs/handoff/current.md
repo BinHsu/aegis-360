@@ -5,7 +5,7 @@ Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: baseline `main` push passed exact-SHA GitHub `validate` CI (run 41245055592); newer Stage A commits are local only.
-Working tree at checkpoint: new Škraltica source search and this checkpoint pending local commit; verify status.
+Working tree at checkpoint: LCS-15 event search and this checkpoint pending local commit; verify status.
 
 ## Objective
 
@@ -47,6 +47,19 @@ no-change centers, no positive. The frozen protocol therefore made no
 Cursor Grok or Qwen request. See
 `docs/experiments/stage-a-skraltica-positive-search-2026-11-06.md`.
 
+The next licensed LCS-15 source matched Commons byte count and SHA-1,
+passed three-time manual ERP review, and yielded one frozen provisional
+ship-launch center at 42.0 seconds from bounded whole-span and fine
+contact sheets. Its four-image snapshot passed hash/mode/shape audit.
+Two other predeclared event types were skipped because their exact
+centers were not visually resolved. Local `story_change` is provisional;
+the first instant of launch may precede center. Cursor CLI is currently
+logged out, so no Grok or Qwen call has run on this packet. The exact
+six-file Cursor request is frozen with canonical SHA-256
+`47666511c5c7fccec8c9a2d3e4673364bdedc5eba5f88f61885b11466c4afae7`.
+Its runner refused the account preflight before sending data. See
+`docs/experiments/stage-a-lcs15-event-search-2026-11-06.md`.
+
 ## Repository state
 
 - Published baseline: `BinHsu/aegis-360@9f93c4a`, exact-SHA CI green.
@@ -71,6 +84,9 @@ Cursor Grok or Qwen request. See
 - Škraltica scan: five locally reviewed centers, all negative; 22 frozen
   snapshot files passed hash and image audit. Manifest SHA-256:
   `2831afb665cb64ae99700511d8708f7bf2dfdc584629096d9e5563f46de8ee4d`.
+- LCS-15 original: 122,876,221 bytes, Commons SHA-1 matched; four-image
+  snapshot manifest SHA-256:
+  `efd9154d4c1d6388108af63d7778b0b01b67da60a33d1368cd0005ac28672f3d`.
 
 ## Rejected
 
@@ -85,9 +101,13 @@ Cursor Grok or Qwen request. See
 
 ## Pending
 
-Find eligible footage with a documented discrete transition or freeze a
-separate event-aware positive-selection strategy;
-obtain independent center labels before any Stage A acceptance inference.
+Complete Cursor CLI Google login on `<redacted-account>`, verify
+`cursor-agent status`, then run the verified
+`scripts/run_cursor_lcs15_readonly_review.py` with the frozen
+T7 `build/stage-a-lcs15-event-search-v1/cursor-request-manifest.json`
+for one read-only Grok 4.7 High review. Resolve the center class before
+any Qwen inference. If independent review abstains or refutes, seek
+another fresh positive rather than force consensus.
 Stage B remains gated. No remote push is authorized by the current task.
 
 ## Next commands
@@ -96,11 +116,18 @@ From the repository checkout:
 
 ```sh
 python3 scripts/check_handoff.py
-python3 -m py_compile scripts/search_stage_a_skraltica_centers.py scripts/render_stage_a_skraltica_candidates.py
+python3 -m py_compile scripts/render_stage_a_lcs15_event_packet.py scripts/prepare_stage_a_lcs15_grok_request.py scripts/run_cursor_lcs15_readonly_review.py
 git diff --check
+cursor-agent status
 ```
 
-Then inspect `git status --short` and commit the search milestone locally.
+After the owner finishes Cursor login and `status` reports
+`<redacted-account>`, run from the checkout with `AEGIS_DATA_DIR`
+set to the approved T7 project root:
+
+```sh
+python3 scripts/run_cursor_lcs15_readonly_review.py "$AEGIS_DATA_DIR/build/stage-a-lcs15-event-search-v1/cursor-request-manifest.json"
+```
 
 ## External artifacts
 
@@ -109,7 +136,9 @@ source/time keys, 36 PNGs, QA sheets and manifest are in its
 `build/stage-a-fresh-positive-search-v1/` tree. Exact artifact paths
 and hashes are in the experiment record. Škraltica original and derived
 pixels are under T7 `media/stage-a-fresh-source-v1/` and
-`build/stage-a-skraltica-positive-search-v1/`. No media belongs in Git.
+`build/stage-a-skraltica-positive-search-v1/`. LCS-15 original and
+four-image review snapshot are under T7 `media/stage-a-lcs15-event-search-v1/`
+and `build/stage-a-lcs15-event-search-v1/`. No media belongs in Git.
 
 ## Active agents
 

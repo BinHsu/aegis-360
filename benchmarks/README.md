@@ -61,6 +61,9 @@ download these files automatically.
 - Škraltica 360 — CC BY 3.0. Supplemental Stage A center search source,
   manually validated as ERP; five selected centers were local negatives,
   so it has no positive-class acceptance role.
+- 360 Video of LCS-15 Christening and Launch — CC BY 3.0. Supplemental
+  eventful Stage A source; one local provisional launch center awaits
+  independent review before model inference.
 
 The reference-machine acquisition was verified on 2026-07-23. The manifest
 records the original download URLs, exact byte sizes, SHA-256 values, and
