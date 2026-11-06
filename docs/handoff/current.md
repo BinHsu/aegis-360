@@ -1,6 +1,6 @@
 # Current handoff
 
-Updated: 2026-11-06T18:00:00+08:00
+Updated: 2026-11-06T18:35:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
@@ -53,11 +53,16 @@ ship-launch center at 42.0 seconds from bounded whole-span and fine
 contact sheets. Its four-image snapshot passed hash/mode/shape audit.
 Two other predeclared event types were skipped because their exact
 centers were not visually resolved. Local `story_change` is provisional;
-the first instant of launch may precede center. Cursor CLI is currently
-logged out, so no Grok or Qwen call has run on this packet. The exact
+the first instant of launch may precede center. Cursor CLI login now
+confirms `<redacted-account>`. One Grok request launched, but the
+runner stopped it on an in-snapshot grep outside its read/glob-only
+scope, before any image read or semantic result. No Qwen call has run.
+The exact
 six-file Cursor request is frozen with canonical SHA-256
 `47666511c5c7fccec8c9a2d3e4673364bdedc5eba5f88f61885b11466c4afae7`.
-Its runner refused the account preflight before sending data. See
+Both runs are invalid, not labels: v2 read all four PNGs, then
+requested a Python shell command that the guard stopped before
+execution. See
 `docs/experiments/stage-a-lcs15-event-search-2026-11-06.md`.
 
 ## Repository state
@@ -101,13 +106,12 @@ Its runner refused the account preflight before sending data. See
 
 ## Pending
 
-Complete Cursor CLI Google login on `<redacted-account>`, verify
-`cursor-agent status`, then run the verified
-`scripts/run_cursor_lcs15_readonly_review.py` with the frozen
-T7 `build/stage-a-lcs15-event-search-v1/cursor-request-manifest.json`
-for one read-only Grok 4.7 High review. Resolve the center class before
-any Qwen inference. If independent review abstains or refutes, seek
-another fresh positive rather than force consensus.
+The v2 request is also consumed. Keep the shell boundary intact.
+Prepare a fresh bounded image-only review route that does not require
+Grok to call a shell, then obtain a valid independent label.
+Resolve the center class before any Qwen inference. If independent
+review abstains or refutes, seek another fresh positive rather than
+force consensus.
 Stage B remains gated. No remote push is authorized by the current task.
 
 ## Next commands
@@ -121,13 +125,8 @@ git diff --check
 cursor-agent status
 ```
 
-After the owner finishes Cursor login and `status` reports
-`<redacted-account>`, run from the checkout with `AEGIS_DATA_DIR`
-set to the approved T7 project root:
-
-```sh
-python3 scripts/run_cursor_lcs15_readonly_review.py "$AEGIS_DATA_DIR/build/stage-a-lcs15-event-search-v1/cursor-request-manifest.json"
-```
+Do not rerun either Cursor request; both single-attempt batches were
+consumed. Prepare and audit a new image-only route before the next call.
 
 ## External artifacts
 

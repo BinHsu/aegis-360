@@ -83,13 +83,29 @@ The exact Cursor read-only request manifest binds six files, prompt,
 account `<redacted-account>`, route `grok-4.7-high`, one-request
 batch and read/glob-only scope. Its canonical SHA-256 is
 `47666511c5c7fccec8c9a2d3e4673364bdedc5eba5f88f61885b11466c4afae7`.
-The runner passed syntax verification and refused to launch at the
-account-status preflight, before creating a run directory or sending
-any payload. Cursor CLI version 2026.10.22 reports `Not logged in`.
-Two browser sign-in attempts timed out. The selected Chrome backend
-listed tabs but could not navigate a controlled tab. The owner was
-asked to complete the Google account choice; no confirmation had
-arrived at this checkpoint. No Grok or Qwen inference has run on this
-packet. The next gate is independent read-only Grok 4.7 High review
-of this unchanged snapshot; the provisional local label alone grants
-no Stage A acceptance.
+The first runner preflight was blocked by CLI logout. The owner then
+completed Google login, and `cursor-agent status` confirmed
+`<redacted-account>`. One frozen Grok request launched. Its event
+stream showed a glob confined to the snapshot followed by a grep
+confined to the snapshot. The frozen runner allowed read and glob only,
+so it stopped the child on the grep request before any image read.
+Run status: `invalid`, exit 143, `disallowed_tool_call`, 0/4 images
+read, no result. The event stream and status are in the T7
+`build/stage-a-lcs15-event-search-v1/cursor-run-v1/` directory. This
+is a tooling-scope failure, not a semantic judgment. No Qwen inference
+has run on this packet. A revised bounded request may allow grep inside
+the same isolated snapshot; its manifest and runner must be frozen and
+audited before launch. The provisional local label alone grants no
+Stage A acceptance.
+
+A v2 request kept the same six files and prompt, allowing read, glob,
+and grep only within the snapshot; canonical request SHA-256:
+`4cbf3232fd2d8e5e4871507b07bfc239ad1718c95dc977e4ab641efe8cd01533`.
+It read all four PNGs. Grok then requested a Python shell command to
+compute pixel differences. The guard stopped the child before that
+command executed: `invalid`, exit 143, `disallowed_tool_call`, 4/4
+images read, no success result. Its event stream and status are in
+the T7 `build/stage-a-lcs15-event-search-v1/cursor-run-v2/` directory.
+Neither attempt produced a valid independent semantic label. The
+shell request was outside the reviewed request scope, so it was not
+silently broadened. No Qwen inference has run on this center.
