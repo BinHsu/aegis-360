@@ -109,3 +109,13 @@ the T7 `build/stage-a-lcs15-event-search-v1/cursor-run-v2/` directory.
 Neither attempt produced a valid independent semantic label. The
 shell request was outside the reviewed request scope, so it was not
 silently broadened. No Qwen inference has run on this center.
+
+Subsequent direct-image ACP review used the same four PNGs without
+agent file or shell tools. It passed synthetic and previously labeled
+real positive/negative route controls, then returned `refuted` for a
+discrete event at this center. Personal reinspection of the center
+pair agrees: the wider launch movement is visible, but its onset is
+not isolated at 42.0 seconds. This supersedes the provisional local
+`story_change` label for this center. See
+`stage-a-cursor-acp-direct-image-review-2026-11-06.md` for the frozen
+requests, controls, audit and limitations. No Qwen inference ran.

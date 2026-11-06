@@ -189,11 +189,11 @@ synthetic controls, one exposed real positive and six exposed real negatives.
 The predeclared scan of Skiing, Gaudeamus and Hundra yielded six local
 negatives and three unassessable title fades. A new CC BY 3.0 Škraltica
 360 source passed manual ERP validation; its frozen histogram scan yielded
-five more local negatives. A licensed LCS-15 360 ship-launch source now has
-one frozen provisional 42.0-second `story_change` center. Cursor CLI
-login succeeded. Grok's first run stopped on in-snapshot grep; the
-second read all four images but stopped before a Python shell command.
-Both are invalid, with no independent label. No Qwen inference ran on
-these centers. Prepare an image-only review route before any
-Stage A acceptance inference. Stage B remains gated. See
-`docs/experiments/stage-a-lcs15-event-search-2026-11-06.md`.
+five more local negatives. The licensed LCS-15 launch center at 42.0
+seconds was provisionally positive locally, but a controlled direct-image
+Grok review refuted a discrete center event; personal reinspection
+agrees. The same route passed two synthetic and two previously labeled
+real controls without tool calls. The provisional label is superseded,
+and no Qwen inference ran on that center. Find a fresh, visually
+isolated positive before Stage A acceptance. Stage B remains gated.
+See `docs/experiments/stage-a-cursor-acp-direct-image-review-2026-11-06.md`.

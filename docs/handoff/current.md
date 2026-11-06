@@ -1,6 +1,6 @@
 # Current handoff
 
-Updated: 2026-11-06T18:35:00+08:00
+Updated: 2026-11-06T21:00:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
@@ -52,18 +52,19 @@ passed three-time manual ERP review, and yielded one frozen provisional
 ship-launch center at 42.0 seconds from bounded whole-span and fine
 contact sheets. Its four-image snapshot passed hash/mode/shape audit.
 Two other predeclared event types were skipped because their exact
-centers were not visually resolved. Local `story_change` is provisional;
-the first instant of launch may precede center. Cursor CLI login now
-confirms `<redacted-account>`. One Grok request launched, but the
-runner stopped it on an in-snapshot grep outside its read/glob-only
-scope, before any image read or semantic result. No Qwen call has run.
-The exact
-six-file Cursor request is frozen with canonical SHA-256
-`47666511c5c7fccec8c9a2d3e4673364bdedc5eba5f88f61885b11466c4afae7`.
-Both runs are invalid, not labels: v2 read all four PNGs, then
-requested a Python shell command that the guard stopped before
-execution. See
-`docs/experiments/stage-a-lcs15-event-search-2026-11-06.md`.
+centers were not visually resolved. Two file-reading Cursor reviews
+were stopped on out-of-scope grep and shell requests, with no verdict.
+The official Cursor Python SDK required a separate API key. The
+logged-in CLI's ACP interface accepted four direct image blocks in
+`ask` mode with no client file or terminal capability. That route
+passed two synthetic controls, a previously reviewed real negative,
+and an exposed real positive. It returned `refuted` for a discrete
+LCS-15 event at 42.0 seconds. Personal reinspection agrees: the
+ship moves over the wider interval, but the center onset is not
+isolated. The earlier provisional local positive is superseded.
+All five inputs, response schemas and no-tool completions passed a
+separate audit. No Qwen call has run on this center. See
+`docs/experiments/stage-a-cursor-acp-direct-image-review-2026-11-06.md`.
 
 ## Repository state
 
@@ -92,6 +93,9 @@ execution. See
 - LCS-15 original: 122,876,221 bytes, Commons SHA-1 matched; four-image
   snapshot manifest SHA-256:
   `efd9154d4c1d6388108af63d7778b0b01b67da60a33d1368cd0005ac28672f3d`.
+- Cursor ACP direct-image route: five of five bounded requests complete,
+  no tool calls, expected synthetic and previously reviewed real controls,
+  LCS-15 center `refuted`.
 
 ## Rejected
 
@@ -101,17 +105,17 @@ execution. See
 - The new luma rank selected viewpoint motion and graphic fades, not fresh
   semantic or capture-artifact positives. Do not adaptively replace the nine
   centers inside this frozen search.
+- LCS-15 t=42.0 is rejected as a fresh positive. The ±5-second context
+  cannot establish a discrete onset in the ±0.25-second center pair.
 - Agent sampled-frame agreement is not human ground truth or full video/audio
   review. Sampled RSS is not total unified-memory usage.
 
 ## Pending
 
-The v2 request is also consumed. Keep the shell boundary intact.
-Prepare a fresh bounded image-only review route that does not require
-Grok to call a shell, then obtain a valid independent label.
-Resolve the center class before any Qwen inference. If independent
-review abstains or refutes, seek another fresh positive rather than
-force consensus.
+Seek another predeclared fresh positive with a visually isolated
+center event; the current LCS-15 center must not be used as a positive
+Qwen acceptance case. Reuse the audited ACP direct-image route for
+independent review of a newly frozen packet. No Claude for now.
 Stage B remains gated. No remote push is authorized by the current task.
 
 ## Next commands
@@ -120,13 +124,14 @@ From the repository checkout:
 
 ```sh
 python3 scripts/check_handoff.py
-python3 -m py_compile scripts/render_stage_a_lcs15_event_packet.py scripts/prepare_stage_a_lcs15_grok_request.py scripts/run_cursor_lcs15_readonly_review.py
+python3 scripts/audit_cursor_acp_direct_images.py
+python3 -m py_compile scripts/run_cursor_acp_direct_images.py scripts/prepare_cursor_acp_image_controls.py scripts/prepare_cursor_acp_real_controls.py
 git diff --check
 cursor-agent status
 ```
 
-Do not rerun either Cursor request; both single-attempt batches were
-consumed. Prepare and audit a new image-only route before the next call.
+Do not rerun any consumed Cursor request. New visual packets need
+new frozen manifests and a predeclared center rule.
 
 ## External artifacts
 
@@ -138,6 +143,9 @@ pixels are under T7 `media/stage-a-fresh-source-v1/` and
 `build/stage-a-skraltica-positive-search-v1/`. LCS-15 original and
 four-image review snapshot are under T7 `media/stage-a-lcs15-event-search-v1/`
 and `build/stage-a-lcs15-event-search-v1/`. No media belongs in Git.
+Direct-image ACP controls, manifests and raw results are under T7
+`build/stage-a-cursor-acp-direct-images-v2/` and
+`build/stage-a-cursor-acp-real-controls-v1/`.
 
 ## Active agents
 
