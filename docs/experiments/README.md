@@ -155,6 +155,7 @@ privacy-safe summaries when results exist.
 - `stage-a-qwen-crossview-exposed-artifact-2026-11-02.md`: the known Skiing artifact is already damaged before its center and cannot test the frozen introduced-damage question.
 - `stage-a-qwen-artifact-presence-2026-11-02.md`: a separately frozen presence question passed four synthetic, one exposed real positive and six exposed real-negative arms; fresh positive evidence remains absent.
 - `stage-a-fresh-positive-search-2026-11-02.md`: predeclared 2-fps scan of eligible Skiing and two supplemental 360 sources yielded nine reviewed centers, six negatives and three unassessable title fades; no fresh positive or Qwen inference.
+- `stage-a-skraltica-positive-search-2026-11-06.md`: licensed 2:1 ERP source validated and scanned with a frozen rotation-tolerant histogram rank; five reviewed centers were all local negatives, so no Grok or Qwen inference followed.
 
 ## Required experiment record
 

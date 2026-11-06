@@ -8,22 +8,16 @@ but only 3/6 labels matched. `BinHsu/aegis-360@9f93c4a` is published and its
 exact-SHA `validate` CI check passed. The six packets are now diagnostics, not
 an independent holdout.
 
-A 2026-10-31 error audit found a clear model observation miss at the Old Ghost
-205.6-second bridge boundary, a likely false artifact claim at its 132.4-second
-no-change center, and a label/time-scale mismatch at Skiing 200 seconds. On
-two frozen synthetic inputs, guided outputs collapsed to identical false
-artifact observations, including six byte-identical frames. Unguided outputs
-differed and raw first-token logits differed under the same prompt tokens.
-Thus pixels affect the model computation; the guided value selection and
-prompt semantics remain unresolved. A 2026-11-01 bounded synthetic choice
-trace found that the wrong field values already lead in the model's raw
-scores at legal first value tokens, with no active decoding bias. The
-trace reproduced the prior output byte for byte; it does not measure
-real-media accuracy. Later center-pair treatments failed synthetic checks.
-See `docs/experiments/stage-a-guided-choice-trace-2026-11-01.md`.
-Stage B remains gated.
+A bounded synthetic choice trace found that wrong guided values already lead
+in model scores at legal tokens, without active decoder bias. This localizes
+the rejected candidate but does not establish real-media accuracy. See
+`docs/experiments/stage-a-guided-choice-trace-2026-11-01.md`.
 
-A 2026-11-01 local whole-span five-second visual sweep covers both videos. The first owner-approved Cursor Grok full-video request was stopped after tool reads exceeded its frozen input scope. A separately authorized read-only Grok review of the fixed 18 contact sheets and eight center images completed and agrees with the local judgments at Old Ghost Road 43.1 s (`story_change`) and Skiing 100.0 s (`no_semantic_change`). A newer six-case, three-source blinded sampled-frame review also completed with 6/6 local/Grok center-class agreement: one supported story change and five refuted center changes. This is agent agreement over sampled frames, not human ground truth, full-frame/audio coverage or a model accuracy gate. No artifact positive or successor inference result exists. Stage A and Stage B remain closed. See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md` and `docs/experiments/stage-a-successor-review-preparation-2026-11-01.md`.
+A 2026-11-01 local five-second visual sweep and bounded Grok reviews established
+sampled-frame judgments, not full video/audio or human ground truth. Later
+Qwen prompts detected one exposed story and one exposed artifact positive;
+fresh positive-class acceptance is still absent. Stage A and B remain gated.
+See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md`.
 
 ## Accepted evidence
 
@@ -192,9 +186,11 @@ The frozen Qwen relation prompt matched six local no-change labels twice and
 one exposed story positive; Grok agreed on six negatives, Claude on five with
 one abstention. A separately frozen artifact-presence question passed four
 synthetic controls, one exposed real positive and six exposed real negatives.
-The predeclared fresh-positive scan of eligible Skiing, Gaudeamus and Hundra
-footage yielded nine centers: six local negatives and three unassessable title
-fades, zero positive classes. No Qwen inference was run on those nine. Obtain
-new eligible footage or a separately frozen selection strategy and independent
-positive labels before Stage A acceptance. Stage B remains gated. See
-`docs/experiments/stage-a-fresh-positive-search-2026-11-02.md`.
+The predeclared scan of Skiing, Gaudeamus and Hundra yielded six local
+negatives and three unassessable title fades. A new CC BY 3.0 Škraltica
+360 source passed manual ERP validation; its frozen histogram scan yielded
+five more local negatives. No Qwen inference was run on these 14 centers.
+Find footage with a discrete transition or freeze a separate event-aware
+strategy, then obtain independent positive labels before Stage A acceptance.
+Stage B remains gated. See
+`docs/experiments/stage-a-skraltica-positive-search-2026-11-06.md`.

@@ -58,6 +58,9 @@ download these files automatically.
   cross-scene reaction evidence with a moving adult procession and stationary
   spectators; candidate window `[217.5,226.5)` seconds. Incidental minors in
   the crowd are not eligible subjects.
+- Škraltica 360 — CC BY 3.0. Supplemental Stage A center search source,
+  manually validated as ERP; five selected centers were local negatives,
+  so it has no positive-class acceptance role.
 
 The reference-machine acquisition was verified on 2026-07-23. The manifest
 records the original download URLs, exact byte sizes, SHA-256 values, and

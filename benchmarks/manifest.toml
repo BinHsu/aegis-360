@@ -112,3 +112,25 @@ projection_validation = "verified-manual — exact 2:1 equirectangular source; C
 audio_rights_review = "pending — preserve for local analysis but separately review before public derivative publication"
 content_rights_review = "adult procession is the intended subject; incidental minors occur in the public crowd and must not become selected subjects"
 derivative_obligation = "Distribute adapted media under CC BY-SA 4.0 or a compatible license; credit Jan Ainali, link source and license, identify changes and impose no effective legal or technical restrictions."
+
+[[asset]]
+id = "skraltica_360_stage_a"
+title = "Škraltica 360"
+source_page = "https://commons.wikimedia.org/wiki/File:%C5%A0kraltica_360.webm"
+creator = "Bojan Pintar"
+license_spdx = "CC-BY-3.0"
+license_url = "https://creativecommons.org/licenses/by/3.0/"
+attribution = "Škraltica 360 by Bojan Pintar, CC BY 3.0; reprojected/modified by aegis-360."
+verified_date = "2026-11-06"
+reported_duration_seconds = 113.765
+reported_width = 3840
+reported_height = 1920
+benchmark_role = "Supplemental Stage A fresh-positive search diagnostic; selected center candidates were all local negatives and do not enter Stage A acceptance."
+duration_ladder_eligible = false
+direct_url = "https://upload.wikimedia.org/wikipedia/commons/8/80/%C5%A0kraltica_360.webm"
+sha256 = "f77f441120c7f81af1e7d01630c606e474bc84ff5e1ef6deb5c5535371e555fb"
+byte_size = 304140347
+media_probe = "WebM; VP8 3840x1920 SAR 1:1; Vorbis audio; duration 113.765 s"
+projection_validation = "verified-manual — Commons 360 classification plus 5, 55 and 105 second ERP and four-heading v360 inspection; no authoritative container projection tag"
+audio_rights_review = "pending — local silent sampled-frame analysis only; review before public derivative publication"
+content_rights_review = "mountaineer appears in public source; review personality and location issues before public derivative publication"

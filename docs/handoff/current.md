@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-11-02T22:00:00+08:00
+Updated: 2026-11-06T18:00:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 9f93c4a8c3371cdb9a79a58275a759e6f21b6b8c
 Remote status: baseline `main` push passed exact-SHA GitHub `validate` CI (run 41245055592); newer Stage A commits are local only.
-Working tree at checkpoint: fresh-positive search and this checkpoint pending local commit; verify status.
+Working tree at checkpoint: new Škraltica source search and this checkpoint pending local commit; verify status.
 
 ## Objective
 
@@ -39,6 +39,14 @@ unassessable title fades, no positive. Snapshot manifest SHA-256:
 No Qwen or external model reviewed these nine. See
 `docs/experiments/stage-a-fresh-positive-search-2026-11-02.md`.
 
+The 2026-11-06 continuation acquired the CC BY 3.0 Škraltica 360 source
+into T7, verified its hash and manually validated ERP at three times.
+A frozen rotation-tolerant histogram scan selected five centers.
+All 20 PNGs passed manifest audit. Local before/after review found five
+no-change centers, no positive. The frozen protocol therefore made no
+Cursor Grok or Qwen request. See
+`docs/experiments/stage-a-skraltica-positive-search-2026-11-06.md`.
+
 ## Repository state
 
 - Published baseline: `BinHsu/aegis-360@9f93c4a`, exact-SHA CI green.
@@ -60,6 +68,9 @@ No Qwen or external model reviewed these nine. See
 - Fresh scan: nine reviewed centers, zero supported positives. Private
   assessment SHA-256:
   `9c7b2fa19ff84e2ca54db7b5fc71b1765e1b091664ca07e043c58b6760cf4285`.
+- Škraltica scan: five locally reviewed centers, all negative; 22 frozen
+  snapshot files passed hash and image audit. Manifest SHA-256:
+  `2831afb665cb64ae99700511d8708f7bf2dfdc584629096d9e5563f46de8ee4d`.
 
 ## Rejected
 
@@ -74,7 +85,8 @@ No Qwen or external model reviewed these nine. See
 
 ## Pending
 
-Find eligible source footage or freeze a separate positive-selection strategy;
+Find eligible footage with a documented discrete transition or freeze a
+separate event-aware positive-selection strategy;
 obtain independent center labels before any Stage A acceptance inference.
 Stage B remains gated. No remote push is authorized by the current task.
 
@@ -84,7 +96,7 @@ From the repository checkout:
 
 ```sh
 python3 scripts/check_handoff.py
-python3 -m py_compile scripts/search_stage_a_fresh_positive_centers.py scripts/render_stage_a_fresh_positive_candidates.py
+python3 -m py_compile scripts/search_stage_a_skraltica_centers.py scripts/render_stage_a_skraltica_candidates.py
 git diff --check
 ```
 
@@ -95,12 +107,14 @@ Then inspect `git status --short` and commit the search milestone locally.
 The approved external project root is T7 `aegis-360-items`. Private
 source/time keys, 36 PNGs, QA sheets and manifest are in its
 `build/stage-a-fresh-positive-search-v1/` tree. Exact artifact paths
-and hashes are in the experiment record. No media belongs in Git.
+and hashes are in the experiment record. Škraltica original and derived
+pixels are under T7 `media/stage-a-fresh-source-v1/` and
+`build/stage-a-skraltica-positive-search-v1/`. No media belongs in Git.
 
 ## Active agents
 
-No delegated agent or background job remains. Cursor and Claude reviews
-finished. The owner authorized those reviews for this Stage A work.
+No delegated agent or background job remains. The owner prefers Cursor Grok
+4.7 High for future independent reviews and requested no Claude for now.
 
 ## Safety and claims
 
