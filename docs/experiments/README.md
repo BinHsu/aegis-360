@@ -161,6 +161,8 @@ privacy-safe summaries when results exist.
 - `stage-a-rs25-fresh-positive-2026-11-06.md`: a fresh camera cut within the same engine-test activity; the unchanged Qwen `same` result does not test semantic-positive recall.
 - `stage-a-goes-fresh-semantic-positive-2026-11-08.md`: two fresh GOES-S place/activity changes independently supported by Grok and detected twice each by the offline Qwen relation prompt; source-diverse acceptance remains open.
 
+- `stage-a-label-consistency-2026-11-09.md`: one Claude methods and five Grok visual reviews; preserves two GOES-S positives, removes unsupported RS-25 correctness claim, and rejects a context-substitution label.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,

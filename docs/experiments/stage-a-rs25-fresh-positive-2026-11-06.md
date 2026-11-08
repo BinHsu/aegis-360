@@ -89,3 +89,12 @@ cuts, so the two agents answered different constructs. This source
 cannot close Qwen positive recall for the current prompt. The next
 fresh source must contain a cut between places or activities, and
 its independent review question must use Qwen's exact target.
+
+## Interpretation superseded on 2026-11-09
+
+The claim above that same activity establishes a correct `same` answer is
+too strong because the frozen question also names place. A uniform review
+finds RS-25 case 02 ambiguous between one test site and distinct functional
+zones. Its two observed Qwen outputs remain unchanged, but the case is
+neither a scored correct negative nor a scored missed positive. See
+`stage-a-label-consistency-2026-11-09.md`.

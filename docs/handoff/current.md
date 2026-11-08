@@ -1,6 +1,6 @@
 # Current handoff
 
-Updated: 2026-11-08T21:26:00+08:00
+Updated: 2026-11-09T09:00:00+08:00
 Repository: aegis-360
 Branch: main
 Baseline commit: 33f478c
@@ -13,9 +13,18 @@ Build an offline 360 auto-director. Current Stage A tests local Qwen3-VL 4B cros
 
 ## Last completed milestone
 
-A predeclared new-source GOES-S search resolved the open fresh-positive question for the exact relation construct. The NASA Commons original matched reported size/SHA-1; local SHA-256 is `7abd99f5dc406e0edd5e2855e5d32e43896b33fe990981694b87e321be5e99da`. Manual cardinal samples made its non-2:1 panoramic layout credible. The full bounded 184-frame proxy timeline and frozen 10-fps scene scan found only three eligible peaks: title fade 6.6, tower-to-transporter 56.0, and transporter-to-launchpad 80.9 seconds. Local labels were frozen before independent review. Grok 4.7 High via logged-in Cursor ACP direct images returned `changed` for the latter two, with no tool calls. The unchanged offline Qwen relation prompt returned strict `changed` twice on both six-row packets, with identical repeat bytes, valid traces and metrics, no skipped invocations. `python3 scripts/audit_stage_a_goes_positive.py` passed. See `docs/experiments/stage-a-goes-fresh-semantic-positive-2026-11-08.md`.
+2026-11-09 consistency audit: one Claude methods review plus five Grok
+no-tools image requests completed. GOES-S positives remain supported.
+RS-25 relocation is ambiguous; another Grok `same` is rejected because
+its center is obscured and its rationale substitutes late context.
+Audit passed; see `docs/experiments/stage-a-label-consistency-2026-11-09.md`.
+The ordered continuation is in local ledger `stage-a-validation-nov09`.
 
-The preceding RS-25 search found a camera cut within the same engine-test activity. Qwen returned `same` twice; that is consistent with the frozen prompt, which asks for a different underlying place or activity. The initially suspected semantic miss was withdrawn. Its first undersized image packet failed before semantic inference. See `docs/experiments/stage-a-rs25-fresh-positive-2026-11-06.md`.
+
+A predeclared new-source GOES-S search resolved the open fresh-positive question for the exact relation construct. The NASA Commons original matched reported size/SHA-1; local SHA-256 is `7abd99f5dc406e0edd5e2855e5d32e43896b33fe990981694b87e321be5e99da`. Manual cardinal samples made its non-2:1 panoramic layout credible. The full bounded 184-frame proxy timeline and frozen 10-fps scene scan found only three eligible peaks: title fade 6.6, tower-to-transporter 56.0, and transporter-to-launchpad 80.9 seconds. Local labels were frozen before independent review. Grok 4.7 High via logged-in Cursor ACP direct images returned `changed` for the latter two, with no tool calls. The unchanged offline Qwen relation prompt returned strict `changed` twice on both six-row packets, with identical repeat bytes, valid traces and metrics, no skipped invocations. `python3 scripts/audit_stage_a_label_consistency.py
+python3 scripts/audit_stage_a_goes_positive.py` passed. See `docs/experiments/stage-a-goes-fresh-semantic-positive-2026-11-08.md`.
+
+The preceding RS-25 search found a camera cut within the same engine-test activity. Qwen returned `same` twice. The 2026-11-09 uniform-label audit finds the semantic-place definition ambiguous; neither a correct negative nor a missed positive can be scored. The earlier claim of a demonstrably correct `same` interpretation is withdrawn. Its first undersized image packet failed before semantic inference. See `docs/experiments/stage-a-rs25-fresh-positive-2026-11-06.md`.
 
 ## Repository state
 
@@ -29,14 +38,14 @@ The preceding RS-25 search found a camera cut within the same engine-test activi
 - GOES-S local assessment SHA-256 `c929bfff3d54ad36a983b08b3eb37e9bd5af6910fd4cfc1344b2900fb13f3ebe`.
 - Earlier relation: four synthetic controls passed; six fresh provisional no-change centers matched twice; Grok agreed on six. Claude agreed on five and abstained on one. One exposed story positive passed.
 - Earlier artifact-presence: four synthetic controls, one exposed real positive and six exposed negatives passed. Fresh artifact-positive acceptance has not run.
-- RS-25 same-activity cut: two valid Qwen `same` runs; this is not a semantic-positive test.
+- RS-25 cut: two valid Qwen `same` runs; semantic label ambiguous, excluded from accuracy.
 
 ## Rejected
 
 - Guided SmolVLM2 Stage A treatment matched 3/6 known labels and remains rejected.
 - Earlier narrow Qwen relation prompt failed cyclic view order; current cross-view prompt supersedes it.
 - LCS-15 t=42.0 provisional discrete launch positive was refuted by no-tools Grok and personal review.
-- RS-25 t=97.2 as a Qwen semantic-positive/miss claim is rejected because the activity stays the same.
+- RS-25 t=97.2 cannot establish a Qwen hit or miss without a consistent semantic-place label.
 
 ## Pending
 
@@ -47,6 +56,7 @@ Fresh GOES-S positives are two correlated editorial cuts from one source, not po
 From the repository root:
 
 ```sh
+python3 scripts/audit_stage_a_label_consistency.py
 python3 scripts/audit_stage_a_goes_positive.py
 python3 scripts/audit_stage_a_rs25_positive.py
 python3 scripts/check_handoff.py
@@ -63,7 +73,7 @@ Approved external artifact root is configured as `AEGIS_DATA_DIR` on T7. GOES-S 
 
 ## Active agents
 
-No delegated agent or background job remains. Owner prefers Cursor Grok 4.7 High for independent review and requested no Claude for now.
+No delegated agent or background job remains. Five Grok diagnostic reviews and one Claude methods review completed. Owner prefers Cursor Grok 4.7 High as primary; Claude is authorized for harder reviews or approximately one Claude call per five Cursor calls.
 
 ## Safety and claims
 

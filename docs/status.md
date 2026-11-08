@@ -186,8 +186,9 @@ A predeclared GOES-S source search produced two fresh place/activity
 changes at 56.0 and 80.9 seconds. Local and no-tools Grok review
 agreed on both; the unchanged offline Qwen relation prompt returned
 `changed` twice per case with byte-identical repeats and complete
-traces. The RS-25 camera cut was a same-activity case, so its `same`
-output was not a positive miss. See the GOES-S and RS-25 experiment
+traces. A uniform 2026-11-09 review retains both GOES-S positives but finds the
+RS-25 semantic-place label ambiguous; its `same` output is unscored.
+One Grok label relying on late context was rejected after personal review. See the GOES-S and RS-25 experiment
 records. This establishes a bounded fresh real-positive diagnostic for
 relation, but not source-diverse recall, natural onset, artifact-positive
 generalization, or Stage A acceptance. Freeze a source-diverse
