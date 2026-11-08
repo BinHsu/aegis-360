@@ -16,7 +16,7 @@ the rejected candidate but does not establish real-media accuracy. See
 A 2026-11-01 local five-second visual sweep and bounded Grok reviews established
 sampled-frame judgments, not full video/audio or human ground truth. Later
 Qwen prompts detected one exposed story and one exposed artifact positive;
-fresh positive-class acceptance is still absent. Stage A and B remain gated.
+two fresh GOES-S semantic positives now pass; broader Stage A acceptance and Stage B remain gated.
 See `docs/experiments/stage-a-full-video-cross-review-2026-11-01.md`.
 
 ## Accepted evidence
@@ -182,18 +182,14 @@ specific directing question. No new video is currently awaiting owner review.
 
 ## Next action
 
-The frozen Qwen relation prompt matched six local no-change labels twice and
-one exposed story positive; Grok agreed on six negatives, Claude on five with
-one abstention. A separately frozen artifact-presence question passed four
-synthetic controls, one exposed real positive and six exposed real negatives.
-The predeclared scan of Skiing, Gaudeamus and Hundra yielded six local
-negatives and three unassessable title fades. A new CC BY 3.0 Škraltica
-360 source passed manual ERP validation; its frozen histogram scan yielded
-five more local negatives. The licensed LCS-15 launch center at 42.0
-seconds was provisionally positive locally, but a controlled direct-image
-Grok review refuted a discrete center event; personal reinspection
-agrees. The same route passed two synthetic and two previously labeled
-real controls without tool calls. The provisional label is superseded,
-and no Qwen inference ran on that center. Find a fresh, visually
-isolated positive before Stage A acceptance. Stage B remains gated.
-See `docs/experiments/stage-a-cursor-acp-direct-image-review-2026-11-06.md`.
+A predeclared GOES-S source search produced two fresh place/activity
+changes at 56.0 and 80.9 seconds. Local and no-tools Grok review
+agreed on both; the unchanged offline Qwen relation prompt returned
+`changed` twice per case with byte-identical repeats and complete
+traces. The RS-25 camera cut was a same-activity case, so its `same`
+output was not a positive miss. See the GOES-S and RS-25 experiment
+records. This establishes a bounded fresh real-positive diagnostic for
+relation, but not source-diverse recall, natural onset, artifact-positive
+generalization, or Stage A acceptance. Freeze a source-diverse
+positive/negative holdout and a separate fresh artifact-positive probe.
+Stage B remains gated.

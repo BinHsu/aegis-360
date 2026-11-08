@@ -158,6 +158,9 @@ privacy-safe summaries when results exist.
 - `stage-a-skraltica-positive-search-2026-11-06.md`: licensed 2:1 ERP source validated and scanned with a frozen rotation-tolerant histogram rank; five reviewed centers were all local negatives, so no Grok or Qwen inference followed.
 - `stage-a-lcs15-event-search-2026-11-06.md`: licensed 2:1 ERP launch source, whole-span contact review, one frozen provisional hull-motion positive; independent Grok review waits for Cursor CLI login.
 
+- `stage-a-rs25-fresh-positive-2026-11-06.md`: a fresh camera cut within the same engine-test activity; the unchanged Qwen `same` result does not test semantic-positive recall.
+- `stage-a-goes-fresh-semantic-positive-2026-11-08.md`: two fresh GOES-S place/activity changes independently supported by Grok and detected twice each by the offline Qwen relation prompt; source-diverse acceptance remains open.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,
