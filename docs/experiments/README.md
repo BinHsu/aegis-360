@@ -163,6 +163,8 @@ privacy-safe summaries when results exist.
 
 - `stage-a-label-consistency-2026-11-09.md`: one Claude methods and five Grok visual reviews; preserves two GOES-S positives, removes unsupported RS-25 correctness claim, and rejects a context-substitution label.
 
+- `stage-a-two-source-holdout-2026-11-09.md`: five independently labeled NBL/Anitkabir pairs, 20 valid calls, one repeated relation mismatch and a blind Claude site-versus-room ambiguity review; product granularity decision required.
+
 ## Required experiment record
 
 Every run records question, decision unlocked, commit, configuration, hardware,

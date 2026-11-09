@@ -182,15 +182,13 @@ specific directing question. No new video is currently awaiting owner review.
 
 ## Next action
 
-A predeclared GOES-S source search produced two fresh place/activity
-changes at 56.0 and 80.9 seconds. Local and no-tools Grok review
-agreed on both; the unchanged offline Qwen relation prompt returned
-`changed` twice per case with byte-identical repeats and complete
-traces. A uniform 2026-11-09 review retains both GOES-S positives but finds the
-RS-25 semantic-place label ambiguous; its `same` output is unscored.
-One Grok label relying on late context was rejected after personal review. See the GOES-S and RS-25 experiment
-records. This establishes a bounded fresh real-positive diagnostic for
-relation, but not source-diverse recall, natural onset, artifact-positive
-generalization, or Stage A acceptance. Freeze a source-diverse
-positive/negative holdout and a separate fresh artifact-positive probe.
-Stage B remains gated.
+The new NBL/Anitkabir holdout completed 20 operationally valid invocations,
+with identical repeats. Relation matched 4/5 frozen labels; artifact presence
+matched all five negative cases. The exterior-to-interior pair elicited same
+from Qwen twice despite local/Grok changed labels. Blind Claude qualitative
+review chose site-level same and identified semantic granularity ambiguity.
+Input binding was verified. Keep the failed frozen gate and do not relabel it.
+Owner must choose visual-scene versus broader visit/activity granularity
+before another rubric/prompt/holdout. Recommended: distinct visual scenes may
+share a story chapter. Stage B remains gated; no jobs are active. See
+`docs/experiments/stage-a-two-source-holdout-2026-11-09.md`.
