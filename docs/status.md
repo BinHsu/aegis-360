@@ -182,13 +182,13 @@ specific directing question. No new video is currently awaiting owner review.
 
 ## Next action
 
-Claude's code-486 review supports separate visual-scene evidence within the
-existing chapter hierarchy; no owner-only semantic choice remains. The isolated
-visual-scene-v1 development screen passed 10/10 expected calls, including the
-exposed exterior/interior case twice and four natural negatives. The original
-failed holdout score is preserved. System swap rose during two synthetic calls;
-resource acceptance remains unverified. See
-`docs/experiments/stage-a-visual-scene-v1-2026-11-11.md`.
-Four new within-source pairs are prepared and locally labeled; independent
-Grok review requires authorization for its exact new outbound batch. No review
-or Qwen replication is running. Stage A acceptance and Stage B remain gated.
+Claude's code-486 review supports visual-scene evidence separate from chapter
+boundaries. The isolated development screen passed 10/10 expected calls.
+Code-152 Grok review now agrees on four new within-source pairs; unchanged
+Qwen matches all four twice (8/8 calls), with byte-identical repeats. See
+`docs/experiments/stage-a-visual-scene-replication-v1-2026-11-11.md`.
+The original failed holdout remains unchanged. This bounded replication passes;
+unseen-source generalization, fresh artifact positives and sustained memory
+acceptance remain open. System swap rose during two calls from an already
+nonzero baseline; other six observed zero rise. Stage A acceptance and Stage B
+remain gated. No jobs are active and no additional outbound batch is authorized.

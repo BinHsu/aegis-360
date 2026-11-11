@@ -12,8 +12,8 @@ privacy-safe summaries when results exist.
 
 - `stage-a-visual-scene-v1-2026-11-11.md`: completed Claude granularity review,
   isolated 10-call development screen and unresolved system-swap caveat.
-- `stage-a-visual-scene-replication-v1-2026-11-11.md`: four prepared new pairs
-  from familiar sources; independent review and Qwen replication unexecuted.
+- `stage-a-visual-scene-replication-v1-2026-11-11.md`: four new pairs
+  from familiar sources; independent review agrees 4/4, Qwen matches 8/8 calls.
 
 - `analysis-proxy-60s-protocol.md`: lossless 960x480/10-fps FFV1 bundle
   contract, bounded direct-source pixel equivalence, full Skiing acquisition,
