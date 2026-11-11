@@ -1,97 +1,103 @@
 # Current handoff
 
-Updated: 2026-11-10T05:08:28+08:00
+Updated: 2026-11-11T10:50:06+08:00
 Repository: aegis-360
 Branch: main
-Baseline commit: 33f478c
-Remote status: latest confirmed remote baseline is `BinHsu/aegis-360@9f93c4a`, exact-SHA `validate` CI green; subsequent Stage A commits remain local.
-Working tree at checkpoint: clean after this local milestone commit; verify with `git status --short`.
+Baseline commit: 184d6df
+Remote status: last recorded remote baseline BinHsu/aegis-360@9f93c4a had green validate CI; not refreshed this milestone; no push authorized.
+Working tree at checkpoint: local visual-scene experiment scripts and records changed; verify Git status before continuing.
 
 ## Objective
 
-Build an offline 360 auto-director. Current Stage A tests local Qwen3-VL 4B cross-view center relation and artifact presence on independently reviewed real cases. Stage B remains gated.
+Validate local Stage A visual evidence for the offline 360 auto-director.
+Preserve chronology and most footage. Stage B remains gated.
 
 ## Last completed milestone
 
-The new NBL/Anitkabir holdout completed 20/20 offline invocations on five
-eligible pairs with identical repeats. Relation matched 4/5 frozen labels;
-artifact presence matched 5/5 negatives, with no fresh artifact positive.
-Qwen returned same twice for the exterior-to-interior positive. Input hashes
-and row selection were verified. A blind Claude qualitative adjudication
-identifies a site-versus-room semantic ambiguity, not a proven model fault.
-The frozen relation gate remains failed; no post-hoc relabeling is allowed.
-See `docs/experiments/stage-a-two-source-holdout-2026-11-09.md`.
+Code 486 authorized one text-only Claude Opus 5.5 judgment. It completed
+with no tools or error and recommends distinct visual scenes within a common
+story chapter. ADR 0010/0011 support separate evidence; no production chapter,
+planner, camera or render behavior was changed. The prior owner-choice blocker
+is superseded. See `docs/experiments/stage-a-visual-scene-v1-2026-11-11.md`.
 
-
-2026-11-09 consistency audit: one Claude methods review plus five Grok
-no-tools image requests completed. GOES-S positives remain supported.
-RS-25 relocation is ambiguous; another Grok `same` is rejected because
-its center is obscured and its rationale substitutes late context.
-Audit passed; see `docs/experiments/stage-a-label-consistency-2026-11-09.md`.
-The ordered continuation is in local ledger `stage-a-validation-nov09`.
-
-
-A predeclared new-source GOES-S search resolved the open fresh-positive question for the exact relation construct. The NASA Commons original matched reported size/SHA-1; local SHA-256 is `7abd99f5dc406e0edd5e2855e5d32e43896b33fe990981694b87e321be5e99da`. Manual cardinal samples made its non-2:1 panoramic layout credible. The full bounded 184-frame proxy timeline and frozen 10-fps scene scan found only three eligible peaks: title fade 6.6, tower-to-transporter 56.0, and transporter-to-launchpad 80.9 seconds. Local labels were frozen before independent review. Grok 4.7 High via logged-in Cursor ACP direct images returned `changed` for the latter two, with no tool calls. The unchanged offline Qwen relation prompt returned strict `changed` twice on both six-row packets, with identical repeat bytes, valid traces and metrics, no skipped invocations. `python3 scripts/audit_stage_a_two_source_qwen.py
-python3 scripts/audit_stage_a_label_consistency.py
-python3 scripts/audit_stage_a_goes_positive.py` passed. See `docs/experiments/stage-a-goes-fresh-semantic-positive-2026-11-08.md`.
-
-The preceding RS-25 search found a camera cut within the same engine-test activity. Qwen returned `same` twice. The 2026-11-09 uniform-label audit finds the semantic-place definition ambiguous; neither a correct negative nor a missed positive can be scored. The earlier claim of a demonstrably correct `same` interpretation is withdrawn. Its first undersized image packet failed before semantic inference. See `docs/experiments/stage-a-rs25-fresh-positive-2026-11-06.md`.
+The isolated visual-scene-v1 screen passed all 10 calls: four synthetic,
+five exposed real cases and one repeat of exterior/interior. All four natural
+negatives stayed same; exterior/interior became changed twice, identical bytes.
+This is development evidence only. Original holdout labels/results remain
+unchanged (relation 4/5 cases, artifact 5/5 negatives, each repeated).
 
 ## Repository state
 
-- Latest remote baseline `BinHsu/aegis-360@9f93c4a` is CI green. Local Stage A milestones through this milestone commit are not pushed.
-- T7 holds source videos, images, model assets, and raw outputs. Git holds source, scripts, checksums and aggregate experiment evidence.
-- No Claude was used in this milestone. Cursor account `<redacted-account>` supplied the Grok ACP route. The route was selected and observed; upstream model identity is not independently attested.
+Local changes are scoped to experimental prompts, wrappers, audit and records.
+Source footage/pixels/runtime/model remain on T7. No remote publication.
+The new reviewer batch is prepared locally, not submitted.
 
 ## Verified
 
-- Two fresh GOES-S semantic positives: local/Grok `changed`, Qwen `changed` in four of four operationally valid calls with byte-identical within-case repeats. Snapshot manifest SHA-256 `2fbc345e0e8ffee47eafbb4a46d9911da76f963b29d14a928e7e2e2261689a27`.
-- GOES-S local assessment SHA-256 `c929bfff3d54ad36a983b08b3eb37e9bd5af6910fd4cfc1344b2900fb13f3ebe`.
-- Earlier relation: four synthetic controls passed; six fresh provisional no-change centers matched twice; Grok agreed on six. Claude agreed on five and abstained on one. One exposed story positive passed.
-- Earlier artifact-presence: four synthetic controls, one exposed real positive and six exposed negatives passed. Fresh artifact-positive acceptance has not run.
-- RS-25 cut: two valid Qwen `same` runs; semantic label ambiguous, excluded from accuracy.
+- Visual-scene audit: 10 expected observations, zero unexecuted, strict schema,
+  image/request/output/prompt binding and repeat equality.
+- Original two-source audit remains 18/20 matched invocations; old gate failed.
+- Existing auto-directed slice tests: two passed, zero skipped.
+- Eight central replication images inspected personally; local labels frozen.
+- Four new pairs use familiar sources; they are not an unseen-source holdout.
 
 ## Rejected
 
-- Guided SmolVLM2 Stage A treatment matched 3/6 known labels and remains rejected.
-- Earlier narrow Qwen relation prompt failed cyclic view order; current cross-view prompt supersedes it.
-- LCS-15 t=42.0 provisional discrete launch positive was refuted by no-tools Grok and personal review.
-- RS-25 t=97.2 cannot establish a Qwen hit or miss without a consistent semantic-place label.
+The earlier SmolVLM2 candidate remains rejected. RS-25 same-site relocation
+remains semantically ambiguous, not a scored Qwen hit/miss. Original
+NBL/Anitkabir labels are not retrospectively changed to rescue its failed gate.
+Claude's untested hysteresis/yaw/weight suggestions are not adopted.
 
 ## Pending
 
-Owner decision: define the relation target at visual scene (exterior/interior)
-or broader visit/activity granularity. Recommended: different visual scenes
-can remain one story chapter. Freeze an explicit rubric and new prompt only
-after this product decision; current results become development evidence.
-No further model tuning should proceed with the ambiguous target. Stage B
-remains gated. No remote publication is authorized.
+Authorize the exact four-request Grok batch in
+`.task-ledger/visual-scene-replication-review-v1/batch.json`, SHA-256
+`d8e26813eecf1c5388fa32bfd851931967194b0414077bac6cc18c3bfdca0c85`.
+Its authorization state is prepared-not-authorized; code 486 is consumed.
+After valid new approval, rehash all payloads and verify Cursor destination,
+then run each manifest once. Resolve reviewer disagreements before local Qwen
+replication. Do not tune the prompt on the new pairs.
+
+Static/palette synthetic runs observed about 2.30/0.29 GB system swap rise;
+other eight calls observed zero. The counter is host-wide, not attributable.
+Quiet-host attribution and sustained resource acceptance remain unverified.
+Fresh artifact positives and broader unseen-source evidence are still missing.
 
 ## Next commands
 
-From the repository root:
+Read-only checks from repository root (do not rerun consumed inference):
 
 ```sh
+python3 scripts/audit_stage_a_visual_scene.py
 python3 scripts/audit_stage_a_two_source_qwen.py
-python3 scripts/audit_stage_a_label_consistency.py
-python3 scripts/audit_stage_a_goes_positive.py
-python3 scripts/audit_stage_a_rs25_positive.py
+python3 -m unittest tests.test_auto_directed_slice -q
 python3 scripts/check_handoff.py
-python3 -m py_compile scripts/*stage_a*goes*.py scripts/*stage_a*rs25*.py
 git diff --check
 git status --short
 ```
 
-Do not rerun consumed Grok or Qwen requests; outputs are one-shot. Two-source execution is complete; the next action depends on the semantic granularity decision above.
+After the new exact batch is authorized, use the existing one-shot
+`scripts/run_cursor_acp_direct_images.py` with each of manifest-1.json through
+manifest-4.json in the local batch directory. Rehash before launch and inspect
+existing results first; no automatic retries.
 
 ## External artifacts
 
-Approved external artifact root is configured as `AEGIS_DATA_DIR` on T7. GOES-S original: `media/stage-a-goes-fresh-semantic-v1/`; search, labels, image manifest and Grok results: `build/stage-a-goes-fresh-semantic-v1/`; Qwen inputs: `build/stage-a-goes-qwen-input-v1/`; Qwen results: `build/stage-a-qwen-goes-positive-results-v1/`. RS-25 original and search: `media/stage-a-rs25-fresh-positive-v1/` and `build/stage-a-rs25-fresh-positive-v1/`; valid Qwen inputs/results: `build/stage-a-rs25-qwen-input-v2/` and `build/stage-a-qwen-rs25-positive-results-v2/`. Media and pixels remain outside Git.
+Relative to AEGIS_DATA_DIR: `build/stage-a-product-granularity-approved-v1/`
+contains Claude receipt; `build/stage-a-qwen-visual-scene-prompt-v1/` is frozen.
+`build/stage-a-qwen-visual-scene-synthetic-v1/` and
+`build/stage-a-qwen-visual-scene-real-v1/` contain completed local observations.
+`build/stage-a-visual-scene-replication-v1/` contains 24 PNGs, key and hashes.
+Original evidence remains under `build/stage-a-two-source-nov09/`.
 
 ## Active agents
 
-No delegated agent or background job remains. The two-source batch, five Grok image reviews and one Claude visual adjudication completed. Owner prefers Cursor Grok 4.7 High as primary; Claude is authorized for harder reviews or approximately one Claude call per five Cursor calls.
+None. All Claude and Qwen invocations completed. The four-request Grok batch
+has not started. Main session owns integration and the local SQLite ledger.
 
 ## Safety and claims
 
-This milestone closes only the fresh relation-positive diagnostic. Sampled-frame expert agreement is not human ground truth. Sampled RSS is not total unified-memory use. Two centers from one edited film cannot justify a general accuracy claim or Stage A acceptance.
+Scene evidence does not authorize chapter boundaries, cuts or camera commands.
+No full-video expert viewing, general accuracy, memory readiness, or Stage A
+acceptance is claimed. Independent labels and new-pair Qwen results remain
+unexecuted. The new batch is a genuine outbound-payload authorization boundary.

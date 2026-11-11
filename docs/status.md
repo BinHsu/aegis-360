@@ -182,13 +182,13 @@ specific directing question. No new video is currently awaiting owner review.
 
 ## Next action
 
-The new NBL/Anitkabir holdout completed 20 operationally valid invocations,
-with identical repeats. Relation matched 4/5 frozen labels; artifact presence
-matched all five negative cases. The exterior-to-interior pair elicited same
-from Qwen twice despite local/Grok changed labels. Blind Claude qualitative
-review chose site-level same and identified semantic granularity ambiguity.
-Input binding was verified. Keep the failed frozen gate and do not relabel it.
-Owner must choose visual-scene versus broader visit/activity granularity
-before another rubric/prompt/holdout. Recommended: distinct visual scenes may
-share a story chapter. Stage B remains gated; no jobs are active. See
-`docs/experiments/stage-a-two-source-holdout-2026-11-09.md`.
+Claude's code-486 review supports separate visual-scene evidence within the
+existing chapter hierarchy; no owner-only semantic choice remains. The isolated
+visual-scene-v1 development screen passed 10/10 expected calls, including the
+exposed exterior/interior case twice and four natural negatives. The original
+failed holdout score is preserved. System swap rose during two synthetic calls;
+resource acceptance remains unverified. See
+`docs/experiments/stage-a-visual-scene-v1-2026-11-11.md`.
+Four new within-source pairs are prepared and locally labeled; independent
+Grok review requires authorization for its exact new outbound batch. No review
+or Qwen replication is running. Stage A acceptance and Stage B remain gated.
