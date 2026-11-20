@@ -1,0 +1,55 @@
+{
+  "controls_manifest_sha256": "2d825093be698d1c7ba85a5dd42ed846407d4f15daa7d244ac1edbd6832fdd05",
+  "decoding": "unchanged GuidedGenerationLoop deterministic argmax; no stochastic sampling; maxTokens 512",
+  "model_manifest_sha256": "5fc8dd19cb669e115d112c303797cf11e6f4fded07af987d08c4e8772cd0fefb",
+  "on_any_failed_control": "reject candidate; do not invoke original six packets",
+  "prompt_manifest_sha256": "386c948e8394e71f0baebe13ed92cef6aabb65b45b29b3f1bffa471560bc285e",
+  "runs_per_case": 2,
+  "runtime_manifest": {
+    "asset_kind": "runtime",
+    "entries": [
+      {
+        "mode": 292,
+        "relative_path": "default.metallib",
+        "sha256": "8f042bff23726e999c5f1a37a9acf454b057d7f42a4a7dbefd22d5a2b133ba59",
+        "size": 2053905
+      },
+      {
+        "mode": 365,
+        "relative_path": "stage-a-qwen-six-row-adapter-v1",
+        "sha256": "2dd35131dda22528708bdfedd2da31c83067a869bca69b91a61bca8a5e8f7f92",
+        "size": 82326432
+      }
+    ],
+    "entrypoint": "stage-a-qwen-six-row-adapter-v1",
+    "root_tree_sha256": "44db15dc491d867584f9b76d18bca6082bd19842d86c570bbaba303c673b1628",
+    "schema_version": "aegis360.sparse-story-asset-manifest.v1"
+  },
+  "schema_version": "aegis360.six-row-control-freeze.v1",
+  "sequence": [
+    "static",
+    "rotation",
+    "scene",
+    "artifact",
+    "palette"
+  ],
+  "source_sha256": {
+    "prompts/sparse-story-stage-a-v1/prompt.txt": "0f85598b2687df9c5dfac54d98501d5058a935496403f090da005a235ff07823",
+    "prompts/sparse-story-stage-a-v1/raw-observation-schema.json": "5f0f34a8fe3000f3ff92a0baae6f88f9e43255094e05d898eca677a36c14f32d",
+    "scripts/prepare_stage_a_qwen_six_row_controls.py": "a7e0a7b0ad78baf154bd373ab33a032333b9b4eb4fb6c62aba76aa6ad12b60a5",
+    "src/aegis360/sparse_story_semantics.py": "e34fd5c3b5f3cfba49b4b776b4e721d81393169942befcbf4cf7420b10dd894d",
+    "src/aegis360/stage_a_six_row_receipt.py": "f0da8a895914a746ad457f8c873cac4e41f639e7f15f502a812a8940df5cd1c7",
+    "tools/stage_a_vlm/StageAAdapterRequest.swift": "3ce88501de94fa970da7251dce7bb0a8d51666b97590c7cb042c6cae331a9787",
+    "tools/stage_a_vlm/StageAQwenSixRowAdapterMain.swift": "d2c3d0a9c0c0eecb10f57ad871f9c4615b631c5d210051f0a006cb6c18d1446e",
+    "tools/stage_a_vlm/StageAResolvedMedia.swift": "27f97fddba8cc8c51e836b6b2f94b16373a9847476be9b6523126fe6f2d643be"
+  },
+  "stops": {
+    "host_swap_rise_bytes": 5368709120,
+    "sampled_rss_bytes": 8589934592,
+    "thermal": [
+      "serious",
+      "critical"
+    ],
+    "wall_seconds": 120
+  }
+}

@@ -1,0 +1,173 @@
+import CoreImage
+import CryptoKit
+import Darwin
+import Foundation
+import MLX
+import MLXGuidedGeneration
+import MLXLMCommon
+import MLXVLM
+import StageAProbe
+
+@main
+struct StageAQwenSixRowAdapterMain {
+    static func main() async {
+        if CommandLine.arguments.count > 1 {
+            exit(aegis_probe_dispatch(CommandLine.argc, CommandLine.unsafeArgv))
+        }
+        do {
+            try await run()
+        } catch {
+            exit(3)
+        }
+    }
+
+    static func run() async throws {
+        guard CommandLine.arguments.count == 1,
+              CommandLine.arguments[0].hasPrefix("/") else {
+            throw StageAAdapterRequestError.invalid
+        }
+        var requestData = Data()
+        while let part = try FileHandle.standardInput.read(
+            upToCount: 65_537 - requestData.count), !part.isEmpty {
+            requestData.append(part)
+            if requestData.count > 65_536 { break }
+        }
+        let request = try StageAAdapterRequest.parse(requestData)
+        let cwd = URL(fileURLWithPath: FileManager.default.currentDirectoryPath,
+                      isDirectory: true)
+        let media = try StageAResolvedMedia.resolve(request, cwd: cwd)
+        let promptRoot = URL(fileURLWithPath: request.promptRoot, isDirectory: true)
+        let modelRoot = URL(fileURLWithPath: request.modelRoot, isDirectory: true)
+        let prompt = try String(contentsOf:
+            promptRoot.appending(component: "prompt.txt"), encoding: .utf8)
+        let schema = try String(contentsOf:
+            promptRoot.appending(component: "raw-observation-schema.json"), encoding: .utf8)
+        let runtimeRoot = URL(fileURLWithPath: CommandLine.arguments[0])
+            .deletingLastPathComponent()
+        let library = runtimeRoot.appending(component: "default.metallib")
+        guard FileManager.default.fileExists(atPath: library.path) else {
+            throw StageAAdapterRequestError.invalid
+        }
+        GPU.metallib = library
+        Memory.peakMemory = 0
+
+        let container = try await VLMModelFactory.shared.loadContainer(
+            from: modelRoot, using: LocalTokenizerLoader())
+        // Preserve all six chronological rows; never collapse to the center pair.
+        let images: [UserInput.Image] = media.map { .ciImage(CIImage(cgImage: $0)) }
+        let imageHashes = try request.mediaPaths.map { path in
+            let data = try Data(contentsOf: cwd.appending(path: path))
+            return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        }
+        let input = UserInput(chat: [
+            .system(prompt),
+            .user("Inspect the six ordered rows.", images: images),
+        ])
+        let prepared = try await container.prepare(input: input)
+        let config = try JSONSerialization.jsonObject(with:
+            Data(contentsOf: modelRoot.appending(component: "config.json"))) as? [String: Any]
+        guard let imageToken = config?["image_token_id"] as? Int,
+              let vision = config?["vision_config"] as? [String: Any],
+              let merge = vision["spatial_merge_size"] as? Int, merge > 0,
+              images.count == 6, imageHashes.count == 6,
+              let grids = prepared.image?.frames, grids.count == 6,
+              prepared.video == nil, prepared.audio == nil else {
+            throw StageAAdapterRequestError.invalid
+        }
+        let tokens = prepared.text.tokens.asArray(Int32.self)
+        let perImageTokens = grids.map { $0.product / (merge * merge) }
+        let visualTokens = tokens.filter { Int($0) == imageToken }.count
+        guard grids.allSatisfy({ $0.t > 0 && $0.h > 0 && $0.w > 0 &&
+                  $0.product % (merge * merge) == 0 }),
+              perImageTokens.allSatisfy({ $0 > 0 }),
+              visualTokens == perImageTokens.reduce(0, +),
+              let receiptTemporary = ProcessInfo.processInfo.environment["TMPDIR"],
+              receiptTemporary.hasPrefix("/Volumes/T7/aegis-360-items/") else {
+            throw StageAAdapterRequestError.invalid
+        }
+        let receipt = try JSONSerialization.data(withJSONObject: [
+            "schema_version": "aegis360.stage-a-six-row-input-receipt.v1",
+            "image_count": images.count, "image_sha256s": imageHashes,
+            "image_grids_thw": grids.map { [$0.t, $0.h, $0.w] },
+            "per_image_visual_tokens": perImageTokens,
+            "visual_token_count": visualTokens, "input_token_count": tokens.count,
+            "pixel_tensor_shape": prepared.image!.pixels.shape,
+            "image_token_id": imageToken, "spatial_merge_size": merge,
+        ], options: [.sortedKeys])
+        try writeExclusive(receipt, to: URL(fileURLWithPath: receiptTemporary, isDirectory: true)
+            .deletingLastPathComponent().appending(component: "input-receipt.json"))
+        let trace = GuidedGenerationDiagnosticSink()
+        let output: String = try await container.perform(nonSendable: prepared) {
+            context, prepared in
+            let vocab = TokenizerVocabExtractor.extractForGrammar(from: context.tokenizer)
+            guard let eos = context.tokenizer.eosTokenId else {
+                throw StageAAdapterRequestError.invalid
+            }
+            let grammarTokenizer = try GrammarTokenizer(
+                vocab: vocab.vocab, vocabType: vocab.vocabType, eosTokenId: Int32(eos))
+            let constraint = try GrammarConstraint(
+                tokenizer: grammarTokenizer, jsonSchema: schema,
+                fastForward: true, hostTokenizer: context.tokenizer)
+            var text = ""
+            try GuidedGenerationDiagnosticSink.$current.withValue(trace) {
+            try GuidedGenerationLoop.run(
+                input: prepared, context: context, constraint: constraint,
+                maxTokens: 512, vocabSize: grammarTokenizer.vocabSize
+            ) { delta in
+                text += delta
+                return text.utf8.count <= 65_536
+            }
+            }
+            return text
+        }
+        guard !output.isEmpty, output.utf8.count <= 65_536,
+              let bytes = output.data(using: .utf8) else {
+            throw StageAAdapterRequestError.invalid
+        }
+        try writeMetrics()
+        let traceData = try JSONSerialization.data(withJSONObject: [
+            "schema_version": "aegis360.stage-a-guided-choice-trace.v1",
+            "choices": trace.choiceRecords], options: [.sortedKeys])
+        guard let temporary = ProcessInfo.processInfo.environment["TMPDIR"],
+              temporary.hasPrefix("/Volumes/T7/aegis-360-items/") else {
+            throw StageAAdapterRequestError.invalid
+        }
+        let tracePath = URL(fileURLWithPath: temporary, isDirectory: true)
+            .deletingLastPathComponent().appending(component: "choice-trace.json")
+        try writeExclusive(traceData, to: tracePath)
+        try FileHandle.standardOutput.write(contentsOf: bytes)
+    }
+
+    static func writeMetrics() throws {
+        guard let temporary = ProcessInfo.processInfo.environment["TMPDIR"],
+              temporary.hasPrefix("/Volumes/T7/aegis-360-items/") else {
+            throw StageAAdapterRequestError.invalid
+        }
+        let path = URL(fileURLWithPath: temporary, isDirectory: true)
+            .deletingLastPathComponent()
+            .appending(component: "stage-a-guided-metrics.json")
+        let data = try JSONSerialization.data(withJSONObject: [
+            "schema_version": "aegis360.stage-a-guided-mlx-memory.v1",
+            "peak_active_bytes": Memory.peakMemory,
+            "final_active_bytes": Memory.activeMemory,
+            "final_cache_bytes": Memory.cacheMemory,
+        ], options: [.sortedKeys])
+        try writeExclusive(data, to: path)
+    }
+
+    static func writeExclusive(_ data: Data, to path: URL) throws {
+        let fd = open(path.path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o600)
+        guard fd >= 0 else { throw StageAAdapterRequestError.invalid }
+        defer { close(fd) }
+        try data.withUnsafeBytes { buffer in
+            guard let base = buffer.baseAddress else { return }
+            var offset = 0
+            while offset < buffer.count {
+                let count = Darwin.write(fd, base.advanced(by: offset), buffer.count - offset)
+                guard count > 0 else { throw StageAAdapterRequestError.invalid }
+                offset += count
+            }
+        }
+        guard fsync(fd) == 0 else { throw StageAAdapterRequestError.invalid }
+    }
+}

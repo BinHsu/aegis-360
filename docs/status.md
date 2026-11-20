@@ -182,13 +182,17 @@ specific directing question. No new video is currently awaiting owner review.
 
 ## Next action
 
-Claude's code-486 review supports visual-scene evidence separate from chapter
-boundaries. The isolated development screen passed 10/10 expected calls.
-Code-152 Grok review now agrees on four new within-source pairs; unchanged
-Qwen matches all four twice (8/8 calls), with byte-identical repeats. See
-`docs/experiments/stage-a-visual-scene-replication-v1-2026-11-11.md`.
-The original failed holdout remains unchanged. This bounded replication passes;
-unseen-source generalization, fresh artifact positives and sustained memory
-acceptance remain open. System swap rose during two calls from an already
-nonzero baseline; other six observed zero rise. Stage A acceptance and Stage B
-remain gated. No jobs are active and no additional outbound batch is authorized.
+Continue original Stage A: six labels correct in two identical runs, with full
+lineage, isolation and performance evidence. Keep original observation/binder;
+chapter-only replacement remains rejected.
+
+The six-image default-cache candidate hit the swap stop. Its bounded-cache
+successor missed the positive control. Code-186 Claude allowed exact public
+row roles with bias controls. That fresh diagnostic passed static twice but
+scene emitted viewpoint/foreground present despite setting changed, so binder
+abstained. Rejected after 3/4 calls; full controls and original gate remain gated.
+Nineteen focused tests, five native probes and retained-output audit pass;
+they do not establish semantic passage. Grok diagnosis completed; clarify its scoring proposal before the next control.
+See `experiments/stage-a-qwen-row-role-controls-2026-11-19.md` and
+`experiments/stage-a-row-role-adjudication-2026-11-19.md`.
+Stage A and Stage B remain gated; planner/render unchanged.

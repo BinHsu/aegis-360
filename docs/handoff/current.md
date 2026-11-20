@@ -1,98 +1,108 @@
 # Current handoff
 
-Updated: 2026-11-11T11:45:34+08:00
+Updated: 2026-11-20T12:22:57+08:00
 Repository: aegis-360
 Branch: main
-Baseline commit: b78dfa6
-Remote status: last recorded BinHsu/aegis-360@9f93c4a validate CI green; not refreshed; no push authorized.
-Working tree at checkpoint: local replication scripts and records prepared for scoped commit; verify Git status.
+Baseline commit: 50d9151
+Remote status: not refreshed; no push authorized.
+Working tree at checkpoint: six-row experiments and records staged locally; status has a newer unstaged correction. Preserve preexisting untracked scripts/run_cursor_acp_text_review.py. No commit succeeded yet.
 
 ## Objective
 
-Validate local Stage A visual evidence for an offline 360 auto-director.
-This bounded code-152 batch and its local replication are complete. Broad
-Stage A acceptance and Stage B remain gated.
+Continue until original Stage A passes all six fixed labels in two identical
+runs, with smoke, lineage, isolation and performance evidence. Preserve original
+observer prompt/schema/binder and all failed trials. Grok 4.7 High handles normal
+reviews; Claude only adjudicates substantive disagreements with sufficient reasons.
+Owner clarified code 369 binds the Stage A intent, not each internal payload.
+Record `.task-ledger/stage-a-intent-369.json`; retain model/data/cost boundaries,
+isolated hashed snapshots and per-run receipts. No publication authority.
 
 ## Last completed milestone
 
-Four authorized Cursor Grok 4.7 High no-tools requests agree with frozen
-main-agent labels: changed, same, changed, same. Unchanged local visual-scene-v1
-Qwen matches all four cases twice: 8/8 valid calls, zero skipped, identical
-within-case bytes. See
-`docs/experiments/stage-a-visual-scene-replication-v1-2026-11-11.md`.
-These are new packets on familiar sources, not an unseen-source holdout.
+Default-cache six-row candidate stopped on host swap. Bounded-cache successor
+passed static/weak rotation twice but missed scene; rejected after five calls.
+Code-186 Claude adjudication allowed exact public row roles with bias controls.
+The frozen role adapter passed five actual native probes and static twice;
+scene detected setting changed/supports but viewpoint/foreground present,
+so original binder returned abstain. Rejected after 3/4 diagnostic calls;
+scene repeat, full controls and original packets remain unexecuted.
 
-## Repository state
-
-Only experimental preparation, runner, audit and evidence records changed.
-No production chapter/planner/render behavior changed; no remote publication.
-Code 152 is consumed by the exact four requests. Code 486 was consumed by the
-earlier Claude direction review. Neither authorizes a new outbound payload.
+See `docs/experiments/stage-a-qwen-row-role-controls-2026-11-19.md` and
+`docs/experiments/stage-a-row-role-adjudication-2026-11-19.md`.
 
 ## Verified
 
-- Four completed independent reviews, end_turn, no tool use; observed route
-  Grok 4.7 High. Upstream model identity is not independently attested.
-- Eight local calls match frozen labels with strict JSON and identical repeats.
-- Audit verifies request/image/model/prompt/output lineage and metrics/trace.
-- Controlled wrong image hash is rejected; originals untouched.
-- Existing development audit passes 10/10 and two planner tests pass, no skips.
-- Original failed relation holdout remains unchanged; no retrospective relabeling.
+- Nineteen focused tests pass, zero skips: receipt, roles, semantics and planner.
+- Role binary SHA-256: 15560997235542649d32d8481526cb50d253248b03d9f6d00c40b418b57f54b8.
+- Exact decoded system/user/role/image token order verified on all three calls;
+  six ordered image grids, 3060 visual tokens and 3526 total tokens.
+- All three calls completed native teardown/postchecks and required metrics.
+- Static first/repeat byte-identical; scene correctly classified reject by audit.
+- Role receipt mutation using an actual retained receipt is rejected in memory.
+- MLX peak about 4.33 GB; three host swap rises zero; thermal nominal.
+  These bounded observations do not establish sustained or no-swap behavior.
+- All historical source/runtime/control freezes remain intact.
 
-## Rejected
+## Latest review and pending decision
 
-General Stage A acceptance from four same-source cases is not supported.
-System RSS does not represent all unified memory. No no-swap claim is accepted.
-Claude's untested yaw/hysteresis/planner suggestions remain unapplied.
-The original SmolVLM2 candidate and old relation gate remain rejected;
-RS-25 same-site relation remains ambiguous, not a scored model success.
+Normal Grok nuisance review completed in 241.6 seconds, end_turn/no tools,
+verified High Fast route and request hash. No active external request.
+Snapshot `.task-ledger/stage-a-nuisance-grok-review-v1/`.
+It identifies an ambiguous nuisance oracle: copied lower-band pixels do not
+force upper objects to be background. It recommends one fresh visibly occluded
+background control, frozen expectations and independent blind labels before
+local model calls. No third drawing if it fails.
 
-## Pending
+Its additional request for complete-string teacher-forced log probabilities
+cannot run on the unchanged binary, which records only token shortlists.
+Also complete-string scoring needs an explicit termination convention; first
+fragment scores are not complete-label scores. Clarify this bounded measurement
+proposal with Grok before implementation. Do not change decoding to pass a
+known failure or reinterpret previous controls as successful.
 
-Unseen-source visual-setting generalization, natural occlusion/activity-only
-checks, fresh artifact positives and sustained resource behavior remain open.
-The completed batch itself needs no owner decision. Any future outbound payload
-requires an exact prepared manifest and new authorization under current policy.
+Ledger stage-a-validation-nov09: item 12 claimed (nuisance diagnosis); item 8
+(original gate) requires six_row_controls_pass, still absent. Other diagnostic
+items are closed with rejection evidence, not acceptance coverage.
 
-System swap was already 5228.69 MiB before this batch and 6716.25 MiB after.
-First two calls observed ~1.56 GB and ~72 MB rise; remaining six zero. Host-wide
-counters do not isolate model causation. No other applications were stopped or
-machine settings changed. Quiet-host attribution remains unverified.
+## Recovery boundary
+
+The previous local commit attempt was not executed because automatic approval
+review hit its usage limit. This was service failure, not an unsafe-action
+finding. No bypass. The preceding staging succeeded. Status exceeded 200 lines
+at the earlier check, then was shortened; current handoff check passes.
+Owner has now renewed the same objective. Inspect Git and finish the checkpoint
+when approval service is available before expanding implementation.
 
 ## Next commands
 
-Read-only evidence checks; do not rerun consumed inference:
-
 ```sh
-python3 scripts/audit_stage_a_visual_scene_replication.py
-python3 scripts/audit_stage_a_visual_scene.py
-python3 scripts/audit_stage_a_two_source_qwen.py
-python3 -m unittest tests.test_auto_directed_slice -q
+python3 scripts/audit_stage_a_qwen_row_role_controls.py
 python3 scripts/check_handoff.py
 git diff --check
+git diff --cached --check
 git status --short
 ```
 
-Use the ledger's completed item 4 as the result of this request; future work
-must retain the distinction between same-source replication and generalization.
+Then finish the scoped local checkpoint without the preexisting Cursor script,
+clarify the Grok measurement proposal, and choose one fresh bounded diagnostic.
+No original packet or full-control run is currently eligible.
 
 ## External artifacts
 
-Relative to AEGIS_DATA_DIR: `build/stage-a-visual-scene-replication-v1/`
-contains 24 PNGs, key, hashes, retained review receipts, anonymous `qwen-input/`,
-eight `qwen-results/` runs, and `host.json`. Input manifest SHA-256:
-`97060cec11007fe7bdfdd7715a64e0933309bad8440feb572ff7c0ed5651e373`.
-Batch SHA-256: `d8e26813eecf1c5388fa32bfd851931967194b0414077bac6cc18c3bfdca0c85`.
-Earlier visual-scene development outputs and original two-source outputs are
-preserved in their separate external trees.
+Relative to approved AEGIS_DATA_DIR:
+
+- build/stage-a-qwen-six-row-adapter-v1/ and build/stage-a-qwen-six-row-controls-v1/: first resource-stop candidate.
+- build/stage-a-qwen-six-row-cache-adapter-v1/ and build/stage-a-qwen-six-row-cache-controls-v1/: no-change-collapse candidate.
+- build/stage-a-qwen-row-role-adapter-v1/ and build/stage-a-qwen-row-role-controls-v1/: role diagnostic, failed original build log, recovered build and three inference receipts.
 
 ## Active agents
 
-None. All four Grok requests and eight Qwen invocations completed.
-Main session owns the local SQLite ledger and integration.
+None. All known external reviews, builds and local inference completed.
+No background execution is implied.
 
 ## Safety and claims
 
-The result supports bounded visual-setting classification only, not chapter
-boundaries, cuts, camera commands or population accuracy. No full-video expert
-review or sustained performance claim follows from sampled-frame agreement.
+Original semantic contract and all resource limits remain unchanged. No
+production planner/render integration, remote publication or new acquisition.
+Prepared tokens prove representation, not semantic attention. Synthetic results
+do not establish natural accuracy, story authority or Stage A passage.
