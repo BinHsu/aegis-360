@@ -3,9 +3,9 @@
 Updated: 2026-11-20T12:22:57+08:00
 Repository: aegis-360
 Branch: main
-Baseline commit: 50d9151
+Baseline commit: 596d85a
 Remote status: not refreshed; no push authorized.
-Working tree at checkpoint: six-row experiments and records staged locally; status has a newer unstaged correction. Preserve preexisting untracked scripts/run_cursor_acp_text_review.py. No commit succeeded yet.
+Working tree at checkpoint: diagnostic implementation committed locally at 596d85a; checkpoint headings corrected and verified. Preserve preexisting untracked scripts/run_cursor_acp_text_review.py.
 
 ## Objective
 
@@ -30,6 +30,13 @@ scene repeat, full controls and original packets remain unexecuted.
 See `docs/experiments/stage-a-qwen-row-role-controls-2026-11-19.md` and
 `docs/experiments/stage-a-row-role-adjudication-2026-11-19.md`.
 
+## Repository state
+
+Previous automatic-approval usage failure prevented the earlier commit. After
+the owner renewed the task, the service succeeded: local commit 596d85a contains
+the diagnostic implementation and evidence, with no push. A handoff rewrite
+omitted three required headings; restored in the validated working tree. The preexisting untracked Cursor script remains untouched.
+
 ## Verified
 
 - Nineteen focused tests pass, zero skips: receipt, roles, semantics and planner.
@@ -43,10 +50,16 @@ See `docs/experiments/stage-a-qwen-row-role-controls-2026-11-19.md` and
   These bounded observations do not establish sustained or no-swap behavior.
 - All historical source/runtime/control freezes remain intact.
 
-## Latest review and pending decision
+## Rejected
+
+All three six-row candidates remain rejected; no failed control is relabeled or
+rerun as a new success. Do not count negative-only success as positive coverage.
+No role-label causality, no universal no-swap claim, no original Stage A passage.
+
+## Pending
 
 Normal Grok nuisance review completed in 241.6 seconds, end_turn/no tools,
-verified High Fast route and request hash. No active external request.
+verified High Fast route and request hash. A bounded follow-up clarification is now active.
 Snapshot `.task-ledger/stage-a-nuisance-grok-review-v1/`.
 It identifies an ambiguous nuisance oracle: copied lower-band pixels do not
 force upper objects to be background. It recommends one fresh visibly occluded
@@ -64,15 +77,6 @@ Ledger stage-a-validation-nov09: item 12 claimed (nuisance diagnosis); item 8
 (original gate) requires six_row_controls_pass, still absent. Other diagnostic
 items are closed with rejection evidence, not acceptance coverage.
 
-## Recovery boundary
-
-The previous local commit attempt was not executed because automatic approval
-review hit its usage limit. This was service failure, not an unsafe-action
-finding. No bypass. The preceding staging succeeded. Status exceeded 200 lines
-at the earlier check, then was shortened; current handoff check passes.
-Owner has now renewed the same objective. Inspect Git and finish the checkpoint
-when approval service is available before expanding implementation.
-
 ## Next commands
 
 ```sh
@@ -83,8 +87,8 @@ git diff --cached --check
 git status --short
 ```
 
-Then finish the scoped local checkpoint without the preexisting Cursor script,
-clarify the Grok measurement proposal, and choose one fresh bounded diagnostic.
+Then clarify the Grok measurement proposal and choose one fresh bounded
+diagnostic. The preexisting Cursor script is outside the checkpoint.
 No original packet or full-control run is currently eligible.
 
 ## External artifacts
@@ -97,8 +101,11 @@ Relative to approved AEGIS_DATA_DIR:
 
 ## Active agents
 
-None. All known external reviews, builds and local inference completed.
-No background execution is implied.
+One Grok clarification active under parent supervision, in
+`.task-ledger/stage-a-nuisance-clarification-v1/`. The first launch was rejected
+by automatic review over per-payload consent; presenting the owner’s explicit
+intent clarification allowed the same unchanged request. No bypass or duplicate
+request occurred. No local inference active.
 
 ## Safety and claims
 
