@@ -1,0 +1,106 @@
+{
+  "cost": "USD 0 billed API/cloud; anonymous public HTTPS; existing local hardware",
+  "data_outbound": "Public file paths only; no repository/media content or credentials",
+  "destination_root": "/Volumes/T7/aegis-360-items/models/qwen3-vl-8b-instruct-mlx-4bit",
+  "execution": "Existing pinned offline native runtime only; no new packages or remote code. Verify content IDs, safetensors/index/config before bounded load and original resource stops.",
+  "expected_total_bytes": 5776640252,
+  "files": [
+    {
+      "bytes": 1570,
+      "git_blob_sha1": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+      "name": ".gitattributes"
+    },
+    {
+      "bytes": 2279,
+      "git_blob_sha1": "20f80f077292cd1bfc69c8e8cef6e97297e5efd7",
+      "name": "README.md"
+    },
+    {
+      "bytes": 707,
+      "git_blob_sha1": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "name": "added_tokens.json"
+    },
+    {
+      "bytes": 5292,
+      "git_blob_sha1": "124386803f142761528f710e77ae483f5f8c4fc4",
+      "name": "chat_template.jinja"
+    },
+    {
+      "bytes": 5499,
+      "git_blob_sha1": "1081bacf1af7c7c6de4a585ce02cd0fd34e382da",
+      "name": "chat_template.json"
+    },
+    {
+      "bytes": 7140,
+      "git_blob_sha1": "bfd36a94f2df33f9f99f0d3abcfce583b48684d6",
+      "name": "config.json"
+    },
+    {
+      "bytes": 269,
+      "git_blob_sha1": "e116347d7ef42621c7a5957f82c015c38d939c1f",
+      "name": "generation_config.json"
+    },
+    {
+      "bytes": 1671853,
+      "git_blob_sha1": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "name": "merges.txt"
+    },
+    {
+      "bytes": 5353972197,
+      "git_blob_sha1": "e94d79736f8cdc9395573a585b9bf4a4da345fb7",
+      "name": "model-00001-of-00002.safetensors",
+      "sha256": "7c637158b2203e321d83596d3661f33b7b98a72beddfaaaa0eddc512acbdd1fb"
+    },
+    {
+      "bytes": 406693049,
+      "git_blob_sha1": "7962fb5d6c648cd56be7ced93fd5eb9563b922e1",
+      "name": "model-00002-of-00002.safetensors",
+      "sha256": "77190cd1dcf244522869bf923558340112b26d7db2ef3692f88407dd9b33c25d"
+    },
+    {
+      "bytes": 67759,
+      "git_blob_sha1": "5857ec62530eb589b1876034dd5386f1d98131a6",
+      "name": "model.safetensors.index.json"
+    },
+    {
+      "bytes": 782,
+      "git_blob_sha1": "2fa6553554f69b4e3a6b742a75264ff9dff90ad0",
+      "name": "preprocessor_config.json"
+    },
+    {
+      "bytes": 613,
+      "git_blob_sha1": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "name": "special_tokens_map.json"
+    },
+    {
+      "bytes": 11422654,
+      "git_blob_sha1": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "name": "tokenizer.json",
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "bytes": 10939,
+      "git_blob_sha1": "5fead748a92a16fbf8a84c120b02ec82a70aa1e1",
+      "name": "tokenizer_config.json"
+    },
+    {
+      "bytes": 817,
+      "git_blob_sha1": "e32b1d90356f74457edbfca27aa1e121dab7cdc7",
+      "name": "video_preprocessor_config.json"
+    },
+    {
+      "bytes": 2776833,
+      "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "name": "vocab.json"
+    }
+  ],
+  "license_claim": "Apache-2.0 on pinned conversion card and upstream model metadata; conversion base revision unspecified; training-data provenance not independently established",
+  "max_elapsed_seconds": 1800,
+  "max_new_model_and_runtime_disk_bytes": 17179869184,
+  "max_total_download_bytes": 8589934592,
+  "recovery": "Separate new destination; retain partial/failed artifacts; never overwrite existing model or silently retry a failed transfer.",
+  "schema_version": "aegis360.pinned-public-model-acquisition.v1",
+  "source_base_url": "https://huggingface.co/lmstudio-community/Qwen3-VL-8B-Instruct-MLX-4bit/resolve/a0afc48efd9308fb14b4d58bbd49d382f7d4f845/",
+  "source_repository": "lmstudio-community/Qwen3-VL-8B-Instruct-MLX-4bit",
+  "source_revision": "a0afc48efd9308fb14b4d58bbd49d382f7d4f845"
+}

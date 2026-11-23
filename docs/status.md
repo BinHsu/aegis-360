@@ -2,6 +2,13 @@
 
 ## Current conclusion
 
+Original Stage A remains gated. The 4B occlusion diagnostic is rejected; a
+single pinned 8B candidate passed acquisition and bounded load but failed
+static with noncanonical abstention; scene skipped. The native grammar ignores
+the original schema if/then. An equivalent compiler now passes model-free
+replays; vision pipeline alignment is under review. See
+`docs/experiments/stage-a-qwen8b-candidate-2026-11-21.md`.
+
 The first guided SmolVLM2 Stage A candidate remains **rejected**: two serial
 six-packet known-label runs completed 12/12 and were byte-identical per packet,
 but only 3/6 labels matched. `BinHsu/aegis-360@9f93c4a` is published and its
@@ -186,13 +193,8 @@ Continue original Stage A: six labels correct in two identical runs, with full
 lineage, isolation and performance evidence. Keep original observation/binder;
 chapter-only replacement remains rejected.
 
-The six-image default-cache candidate hit the swap stop. Its bounded-cache
-successor missed the positive control. Code-186 Claude allowed exact public
-row roles with bias controls. That fresh diagnostic passed static twice but
-scene emitted viewpoint/foreground present despite setting changed, so binder
-abstained. Rejected after 3/4 calls; full controls and original gate remain gated.
-Nineteen focused tests, five native probes and retained-output audit pass;
-they do not establish semantic passage. Grok diagnosis completed; clarify its scoring proposal before the next control.
-See `experiments/stage-a-qwen-row-role-controls-2026-11-19.md` and
-`experiments/stage-a-row-role-adjudication-2026-11-19.md`.
-Stage A and Stage B remain gated; planner/render unchanged.
+The default-cache, bounded-cache, row-role and blind-labeled occlusion 4B
+candidates remain rejected. Occlusion scene repeated nuisance false positives;
+its repeats and original gate were not run. Continue the pinned 8B load and
+conditional static/scene diagnostic described above. All original semantic
+and resource limits remain; no production planner/render integration.

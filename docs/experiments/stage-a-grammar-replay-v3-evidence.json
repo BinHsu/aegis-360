@@ -1,0 +1,24 @@
+{
+  "audit.json": "77cfd10c8a4d7a1e29804794a8c252e94f23cbba8727cd085e039c089cdd914e",
+  "cases.json": "b5c7182274bcf6cc41540fef7f708595a00db2a6f31954e5d8f5a4f838315acc",
+  "compiled_schema_sha256": "43ab6d421f6e1c9ec76bf97b3ebf6b75c150333f601a8e5ccbfe7859d7885e1b",
+  "mutation-result.json": "bc159221605fcdb0890c823c60859bc0192e12e04d5cda2071acf6700b3c13b2",
+  "result": {
+    "compiled_cases": 67,
+    "finite_objects_compared": 118098,
+    "native_replays": 134,
+    "new_invalid_stdout_rejected": true,
+    "old_invalid_stdout_accepted": true,
+    "scope": "Model-free grammar correctness only; no semantic accuracy or Stage A passage.",
+    "state": "pass",
+    "valid_objects": 59050
+  },
+  "result.json": "187b49d594ff44d3a0496c387f52bff2542c5f9f527122fad9d1004b9d5897f9",
+  "source_sha256": {
+    "prompts/sparse-story-stage-a-v1/raw-observation-schema.json": "5f0f34a8fe3000f3ff92a0baae6f88f9e43255094e05d898eca677a36c14f32d",
+    "src/aegis360/sparse_story_semantics.py": "e34fd5c3b5f3cfba49b4b776b4e721d81393169942befcbf4cf7420b10dd894d",
+    "tools/stage_a_vlm/StageAGrammarReplayMain.swift": "b0d83c5d268f628dea7e0937999eadb986ad643b93266f1a5ce536a67746e650",
+    "tools/stage_a_vlm/StageAObservationGrammar.swift": "81c8762f6e6d5c776d7f8e9037147981d96761aa09cb9647ec1902481874cb49"
+  },
+  "status.json": "7f6657ff288db10c7cb5c37029690aa1f7d55092018c83e7c00a4ec7eebe1594"
+}

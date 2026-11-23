@@ -1,0 +1,72 @@
+{
+  "blind_review_sha256": "38fd49498ce43f3a735ae28a5f01caae86845fd82a29387c7443a644b0518e27",
+  "cache_limit_bytes": 268435456,
+  "call_sequence": [
+    [
+      "static",
+      "first"
+    ]
+  ],
+  "controls_manifest_sha256": "a9d43a63a21e8bb369e29a43d1b1a54c65407d0aebd226aeeba37adbd2f1c86c",
+  "decoding": "none; load only",
+  "model_manifest_sha256": "81e3bbd30e6024e11fd98e9542e31d8a2d151d1276a3f05388ae4987e9c03a36",
+  "on_any_failed_control": "reject candidate; do not invoke original six packets",
+  "prompt_manifest_sha256": "386c948e8394e71f0baebe13ed92cef6aabb65b45b29b3f1bffa471560bc285e",
+  "purpose": "Bounded offline 8B model materialization only; no semantic inference",
+  "runs_per_case": 1,
+  "runtime_manifest": {
+    "asset_kind": "runtime",
+    "entries": [
+      {
+        "mode": 292,
+        "relative_path": "default.metallib",
+        "sha256": "8f042bff23726e999c5f1a37a9acf454b057d7f42a4a7dbefd22d5a2b133ba59",
+        "size": 2053905
+      },
+      {
+        "mode": 365,
+        "relative_path": "stage-a-qwen-8b-load-adapter-v1",
+        "sha256": "746f1dc8d76f27821464352c5a5b4a48d266e027edaa41d4a597090659b75a8c",
+        "size": 82326512
+      }
+    ],
+    "entrypoint": "stage-a-qwen-8b-load-adapter-v1",
+    "root_tree_sha256": "8ef69c2e165b9ed9748859823ff83ca8deb19a2e542a2af3379615536c547f25",
+    "schema_version": "aegis360.sparse-story-asset-manifest.v1"
+  },
+  "schema_version": "aegis360.six-row-control-freeze.v1",
+  "sequence": [
+    "static"
+  ],
+  "source_sha256": {
+    "prompts/sparse-story-stage-a-v1/prompt.txt": "0f85598b2687df9c5dfac54d98501d5058a935496403f090da005a235ff07823",
+    "prompts/sparse-story-stage-a-v1/raw-observation-schema.json": "5f0f34a8fe3000f3ff92a0baae6f88f9e43255094e05d898eca677a36c14f32d",
+    "scripts/audit_stage_a_qwen_occlusion_controls.py": "9b54482fc44a73937967c3c906a9ca6326ffde0c4af5da1e4f942eba3a33aa95",
+    "scripts/audit_stage_a_qwen_row_role_controls.py": "cc4dbbde24924702c5bfeba69ca400aa2d599261744c5c336e183002d53c0f36",
+    "scripts/build_stage_a_qwen8b_load_adapter.py": "9f4ddddb2bcafb7aca142a4e94a8450a178867a02cd499640a2aed2ff7dc01c4",
+    "scripts/build_stage_a_qwen_row_role_adapter.py": "5c7cc6e5ead066af3fe13e2293986caf189069097f523eae701562a2944fb009",
+    "scripts/prepare_stage_a_qwen_occlusion_controls.py": "805f00fb208c0fd6574f4eda6f4803c11523b449b2a968cd0bd6872e73168ab2",
+    "scripts/prepare_stage_a_qwen_row_role_controls.py": "94d4b3e74137efe36c9495a385e95dafa3ffbd0d28886300ac246cb876a66426",
+    "scripts/run_stage_a_qwen8b_load_control.py": "d182e88adcc432b683dc0fee6323c9ae162490fdeb29282a0e3af069b11fe7ea",
+    "scripts/run_stage_a_qwen_occlusion_control.py": "a53620533770db027240490aa4deb108cb9e06a22591c821a568be2b686fa252",
+    "scripts/run_stage_a_qwen_row_role_control.py": "b0bff8b81ccb1b22a1d8b4b9001982907fba47d4e2156c83016eeeeba993d62d",
+    "src/aegis360/sparse_story_semantics.py": "e34fd5c3b5f3cfba49b4b776b4e721d81393169942befcbf4cf7420b10dd894d",
+    "src/aegis360/stage_a_row_role_receipt.py": "19df4ba6be8693681134f7dd33c0ae22e9b3cc23eb3e9464e75bde01b7b84d65",
+    "src/aegis360/stage_a_six_row_receipt.py": "f0da8a895914a746ad457f8c873cac4e41f639e7f15f502a812a8940df5cd1c7",
+    "tools/stage_a_vlm/StageAAdapterRequest.swift": "3ce88501de94fa970da7251dce7bb0a8d51666b97590c7cb042c6cae331a9787",
+    "tools/stage_a_vlm/StageAQwen8BLoadAdapterMain.swift": "107edd1ddd94d45d9d07da658e514b923525ef1c4a2f8627367b4edb3312066e",
+    "tools/stage_a_vlm/StageAQwenRowRoleAdapterMain.swift": "c025de2bbd83793313a447db9048e0eedff045f9e6b53b122ba0e17d8fc63915",
+    "tools/stage_a_vlm/StageAResolvedMedia.swift": "27f97fddba8cc8c51e836b6b2f94b16373a9847476be9b6523126fe6f2d643be",
+    "tools/stage_a_vlm/TokenizerBridge.swift": "1869155c2c7a1b96e4188ac2ff697d3b4171b17f3e4740e14488b0ee0df397ca"
+  },
+  "stops": {
+    "host_swap_rise_bytes": 5368709120,
+    "sampled_rss_bytes": 8589934592,
+    "thermal": [
+      "serious",
+      "critical"
+    ],
+    "wall_seconds": 120
+  },
+  "telemetry_interval_seconds": 1
+}

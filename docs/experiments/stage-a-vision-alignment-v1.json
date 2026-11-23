@@ -1,0 +1,71 @@
+{
+  "controlled_mutations_rejected": [
+    "4b/missing_deepstack",
+    "4b/wrong_merger_width",
+    "8b/missing_deepstack",
+    "8b/wrong_merger_width",
+    "8b/visual_token_count"
+  ],
+  "limitations": "Stored header and retained receipt arithmetic only; no pixel values, deepstack activation, numeric parity or semantic accuracy measured.",
+  "models": {
+    "4b": {
+      "all_vision_dtype": "BF16",
+      "deepstack_vision_indexes": [
+        5,
+        11,
+        17
+      ],
+      "language_insertion_layers_in_source": [
+        0,
+        1,
+        2
+      ],
+      "language_width": 2560,
+      "vision_blocks": 24,
+      "vision_tensors_checked": 315,
+      "vision_width": 1024
+    },
+    "8b": {
+      "all_vision_dtype": "BF16",
+      "deepstack_vision_indexes": [
+        8,
+        16,
+        24
+      ],
+      "language_insertion_layers_in_source": [
+        0,
+        1,
+        2
+      ],
+      "language_width": 4096,
+      "vision_blocks": 27,
+      "vision_tensors_checked": 351,
+      "vision_width": 1152
+    }
+  },
+  "receipts": {
+    "4b_scene": {
+      "images": 6,
+      "merged_visual_tokens": 3060,
+      "patch_columns": 1536,
+      "patch_rows": 12240,
+      "source_only_deepstack_expected_rows": 3060
+    },
+    "4b_static": {
+      "images": 6,
+      "merged_visual_tokens": 3060,
+      "patch_columns": 1536,
+      "patch_rows": 12240,
+      "source_only_deepstack_expected_rows": 3060
+    },
+    "8b_static": {
+      "images": 6,
+      "merged_visual_tokens": 3060,
+      "patch_columns": 1536,
+      "patch_rows": 12240,
+      "source_only_deepstack_expected_rows": 3060
+    }
+  },
+  "snapshot_sha256": "656e8f2af3ff78776d0a9bf59470a892f9f080ad278a2f9110ad6656c36e1f3a",
+  "state": "pass"
+}
