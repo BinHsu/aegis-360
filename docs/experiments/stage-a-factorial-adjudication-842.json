@@ -1,0 +1,19 @@
+{
+  "corrections": [
+    "A also has an activity mismatch; it is not only an underdetermined-field rejection.",
+    "Identical cardinal panels are a coverage limitation, not authority to change artifact labels."
+  ],
+  "elapsed_seconds": 98.9,
+  "local_model_calls": 0,
+  "manifest_sha256": "65936e3cf14527c86baa93f1c2a9e68ddcdf49855dfc23165a65dfe890d3a438",
+  "model": "claude-opus-5-5",
+  "notional_usd": 0.3063058,
+  "owner_decision": "Choose foreground reference frame, activity/configuration granularity and the viewpoint-absence evidence standard. Proposed package is not implemented.",
+  "paid_api_usd": 0,
+  "parent_verified": "29 offline counterfactual combinations; C needs activity alone, D needs foreground AND viewpoint; all original audit bytes preserved.",
+  "result_sha256": "98656aaee042af91669f3e2ea5d8a7d673d26d2f7d36c4383f09d8ff8c575de6",
+  "state": "complete",
+  "tool_use": false,
+  "tools": [],
+  "verdict": "Retain failed factorial gate; unsupported reviewer claims and underdefined semantics coexist."
+}

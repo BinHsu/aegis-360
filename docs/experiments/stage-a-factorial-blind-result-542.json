@@ -1,0 +1,126 @@
+{
+  "cases": {
+    "A": {
+      "expected_class": "abstain",
+      "field_mismatches": {
+        "activity_relation": {
+          "expected": "same",
+          "observed": "changed"
+        },
+        "anonymous_participant_configuration": {
+          "expected": "same",
+          "observed": "changed"
+        },
+        "viewpoint_change": {
+          "expected": "absent",
+          "observed": "unclear"
+        }
+      },
+      "observed_class": "abstain",
+      "raw": {
+        "activity_relation": "changed",
+        "anonymous_participant_configuration": "changed",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "state": "reject"
+    },
+    "B": {
+      "expected_class": "no_semantic_change",
+      "field_mismatches": {},
+      "observed_class": "no_semantic_change",
+      "raw": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "contradicts",
+        "viewpoint_change": "absent"
+      },
+      "state": "pass"
+    },
+    "C": {
+      "expected_class": "no_semantic_change",
+      "field_mismatches": {
+        "activity_relation": {
+          "expected": "same",
+          "observed": "changed"
+        },
+        "anonymous_participant_configuration": {
+          "expected": "same",
+          "observed": "changed"
+        }
+      },
+      "observed_class": "abstain",
+      "raw": {
+        "activity_relation": "changed",
+        "anonymous_participant_configuration": "changed",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "state": "reject"
+    },
+    "D": {
+      "expected_class": "story_change",
+      "field_mismatches": {
+        "activity_relation": {
+          "expected": "same",
+          "observed": "changed"
+        },
+        "anonymous_participant_configuration": {
+          "expected": "same",
+          "observed": "changed"
+        },
+        "foreground_rearrangement": {
+          "expected": "absent",
+          "observed": "present"
+        },
+        "viewpoint_change": {
+          "expected": "absent",
+          "observed": "unclear"
+        }
+      },
+      "observed_class": "abstain",
+      "raw": {
+        "activity_relation": "changed",
+        "anonymous_participant_configuration": "changed",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "state": "reject"
+    }
+  },
+  "elapsed_seconds": 125.9,
+  "freeze_sha256": "87bd835016fe83e74bcddbb27ffc2cbe13aecd8784b293d8f71aaf78d01a6ac3",
+  "local_model_calls": 0,
+  "request_sha256": "1cd972671165d5c5977f5789b8e8064354d980b3ce33fa6ea644c9f1a2f82f92",
+  "review_result_sha256": "b6f73ccc2a517ab2c8ed03de6bb20f1cc8abbed23334a7805c28f0c26df0194b",
+  "scope": "Blind foreground/setting diagnostic only; not Stage A acceptance",
+  "state": "reject"
+}

@@ -1,0 +1,105 @@
+{
+  "freeze.json": {
+    "binary_sha256": "a4c318dabc511248f954b1a93284919308a194760a1763152fdeb21639eb3bb0",
+    "inputs_sha256": [
+      "e001ed01ad9b1df5ea3ed28d0a5389a153de31a249d83b826799f9da75068c25",
+      "1b8225e68f4ddddfd5f764107eb1b8ea192c268c545409ae354651bc2cb15ac6"
+    ],
+    "criteria": {
+      "default_native_max": 1e-06,
+      "gray_arm_max": 0.0001,
+      "pillow_mae": 0.005,
+      "pillow_p99": 0.03
+    },
+    "scope": "frame A and gray only; production tone curve retained; no weights",
+    "source_sha256": "067bf959a49cd306c8a30041c025483bbbf3165286fec698a22da576b1689c3e"
+  },
+  "audit.json": {
+    "frame": {
+      "default_native": {
+        "mae": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "default_reference": {
+        "mae": 0.003988340970370261,
+        "p99": 0.03380876034498215,
+        "max": 0.05570101737976074
+      },
+      "pillow_reference": {
+        "mae": 0.0021810372815725355,
+        "p99": 0.0062056779861450195,
+        "max": 0.009021401405334473
+      },
+      "between_arms": {
+        "mae": 0.002247399386715485,
+        "p99": 0.03416335582733154,
+        "max": 0.06082808971405029
+      }
+    },
+    "gray": {
+      "default_native": {
+        "mae": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "default_reference": {
+        "mae": 0.0016950440921765916,
+        "p99": 0.0016952152363955975,
+        "max": 0.0016955728642642498
+      },
+      "pillow_reference": {
+        "mae": 0.0016950586646357004,
+        "p99": 0.0016952152363955975,
+        "max": 0.001695453654974699
+      },
+      "between_arms": {
+        "mae": 7.680672056534711e-08,
+        "p99": 2.384185791015625e-07,
+        "max": 5.125999450683594e-06
+      }
+    },
+    "clean_comparison": true,
+    "coefficient_sufficient": true
+  },
+  "status.json": {
+    "returncode": 0,
+    "elapsed_seconds": 0.45561308300239034,
+    "monitor_stop": null,
+    "peak_rss": 0,
+    "baseline_swap": 3348889600,
+    "peak_swap": 3348889600,
+    "thermal": "nominal"
+  },
+  "native.json": [
+    {
+      "b": 0,
+      "c": 0.75,
+      "default_b": 0,
+      "default_c": 0.75,
+      "file": "frame-default.rgba32f"
+    },
+    {
+      "b": 0,
+      "c": 0.5,
+      "default_b": 0,
+      "default_c": 0.75,
+      "file": "frame-pillow.rgba32f"
+    },
+    {
+      "b": 0,
+      "c": 0.75,
+      "default_b": 0,
+      "default_c": 0.75,
+      "file": "gray-default.rgba32f"
+    },
+    {
+      "b": 0,
+      "c": 0.5,
+      "default_b": 0,
+      "default_c": 0.75,
+      "file": "gray-pillow.rgba32f"
+    }
+  ],
+  "review_result_sha256": "ba73b82524999bf6ffab8c7c65a71235773f03c5523423c0e47c0916ba77aaff"
+}

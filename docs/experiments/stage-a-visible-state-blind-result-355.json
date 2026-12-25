@@ -1,0 +1,131 @@
+{
+  "adr_sha256": "41bdf25d040a8f2917a9993137fa632bcdb6e59b920ecc5d1dad22c598a3b570",
+  "authorization": "consumed355",
+  "cases": {
+    "A": {
+      "expected_class": "abstain",
+      "field_mismatches": {
+        "anonymous_participant_configuration": {
+          "expected": "same",
+          "observed": "changed"
+        },
+        "viewpoint_change": {
+          "expected": "unclear",
+          "observed": "present"
+        }
+      },
+      "observed_class": "abstain",
+      "raw": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "changed",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "present"
+      },
+      "state": "reject"
+    },
+    "B": {
+      "expected_class": "no_semantic_change",
+      "field_mismatches": {},
+      "observed_class": "no_semantic_change",
+      "raw": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "contradicts",
+        "viewpoint_change": "absent"
+      },
+      "state": "pass"
+    },
+    "C": {
+      "expected_class": "no_semantic_change",
+      "field_mismatches": {},
+      "observed_class": "no_semantic_change",
+      "raw": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "contradicts",
+        "viewpoint_change": "absent"
+      },
+      "state": "pass"
+    },
+    "D": {
+      "expected_class": "story_change",
+      "field_mismatches": {},
+      "observed_class": "story_change",
+      "raw": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "state": "pass"
+    }
+  },
+  "counterfactual_A": [
+    {
+      "derived_class": "abstain",
+      "replaced_fields": []
+    },
+    {
+      "derived_class": "abstain",
+      "replaced_fields": [
+        "anonymous_participant_configuration"
+      ]
+    },
+    {
+      "derived_class": "abstain",
+      "replaced_fields": [
+        "viewpoint_change"
+      ]
+    },
+    {
+      "derived_class": "abstain",
+      "replaced_fields": [
+        "anonymous_participant_configuration",
+        "viewpoint_change"
+      ]
+    }
+  ],
+  "elapsed_seconds": 232.9,
+  "freeze_sha256": "b87cc78d3e11dfb7c18221caaf39ea7ea66d664dace0223c356ba7ada6cb5143",
+  "local_model_calls": 0,
+  "matched_classes": 4,
+  "matched_vectors": 3,
+  "model": "grok-4.7[context=256k,reasoning_effort=high,fast=true]",
+  "request_sha256": "21c2647c70e596d2e47357efde909fc67f1102e729b35eca42486afe0a63aa05",
+  "review_result_sha256": "5dff390ea43aa9edddd6d8b05d0928615917a7e28ec3e918f9730a16f3fc353a",
+  "runner_sha256": "9524791a4c208eff9be77220efb961d2d2773233d865a2d324800309118f883e",
+  "scope": "New-contract synthetic field eligibility only; not Stage A acceptance",
+  "state": "reject",
+  "tool_seen": false,
+  "total_classes": 4,
+  "total_vectors": 4,
+  "verification": "Request/destination/authorization/runner/images/prompt/ADR/schema/binder/prospective and old freeze hashes verified against retained preflight"
+}

@@ -1,0 +1,20 @@
+{
+  "candidate": "prompts/stage-a-observer-evidence-v1/prompt.txt",
+  "candidate_sha256": "97e58fe1301246c3b9de0a823c628d2020241cafae0f5251d65578aca4606fa2",
+  "control_manifests": {
+    "stage-a-qwen-occlusion-controls-v1": "a9d43a63a21e8bb369e29a43d1b1a54c65407d0aebd226aeeba37adbd2f1c86c",
+    "stage-a-qwen-six-row-cache-controls-v1": "605eb8fe857e01cf78b5caac6db4c89c341674726ebf011abb4ce2545ff22ef4"
+  },
+  "design_sha256": "29f3310ca53a1b351e0d928709c5999dbf3c67d2621c956453671d8e76bb960b",
+  "inference_calls": 0,
+  "max_pilot_inference_calls": 10,
+  "protected_sha256": {
+    "prompts/sparse-story-stage-a-v1/prompt.txt": "0f85598b2687df9c5dfac54d98501d5058a935496403f090da005a235ff07823",
+    "prompts/sparse-story-stage-a-v1/raw-observation-schema.json": "5f0f34a8fe3000f3ff92a0baae6f88f9e43255094e05d898eca677a36c14f32d",
+    "src/aegis360/sparse_story_semantics.py": "e34fd5c3b5f3cfba49b4b776b4e721d81393169942befcbf4cf7420b10dd894d",
+    "tools/stage_a_vlm/StageAObservationGrammar.swift": "81c8762f6e6d5c776d7f8e9037147981d96761aa09cb9647ec1902481874cb49",
+    "tools/stage_a_vlm/StageAQwenRepairedAdapterMain.swift": "0cb8f3aaae5ff071d58b377331ba9ff2b74fc0bbe1d03af9593947e70501e9ed"
+  },
+  "state": "proposed_not_executed",
+  "verification": "23 existing focused tests pass; semantic behavior untested"
+}

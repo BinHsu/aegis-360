@@ -1,0 +1,243 @@
+{
+  "audit_sha256": "6563d1e40645550bebb8fa8704d8ab2201194e17c33dc22dbb4cd00df33896b7",
+  "binder_sha256": "e34fd5c3b5f3cfba49b4b776b4e721d81393169942befcbf4cf7420b10dd894d",
+  "cases": {
+    "A": {
+      "minimal_counterfactual_sets_for_target": [
+        []
+      ],
+      "original_class": "abstain",
+      "original_gate_state": "reject",
+      "target_class": "abstain",
+      "trials": [
+        {
+          "derived_class": "abstain",
+          "replaced_fields": []
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "anonymous_participant_configuration"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation",
+            "anonymous_participant_configuration"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation",
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "anonymous_participant_configuration",
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation",
+            "anonymous_participant_configuration",
+            "viewpoint_change"
+          ]
+        }
+      ]
+    },
+    "B": {
+      "minimal_counterfactual_sets_for_target": [
+        []
+      ],
+      "original_class": "no_semantic_change",
+      "original_gate_state": "pass",
+      "target_class": "no_semantic_change",
+      "trials": [
+        {
+          "derived_class": "no_semantic_change",
+          "replaced_fields": []
+        }
+      ]
+    },
+    "C": {
+      "minimal_counterfactual_sets_for_target": [
+        [
+          "activity_relation"
+        ]
+      ],
+      "original_class": "abstain",
+      "original_gate_state": "reject",
+      "target_class": "no_semantic_change",
+      "trials": [
+        {
+          "derived_class": "abstain",
+          "replaced_fields": []
+        },
+        {
+          "derived_class": "no_semantic_change",
+          "replaced_fields": [
+            "activity_relation"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "anonymous_participant_configuration"
+          ]
+        },
+        {
+          "derived_class": "no_semantic_change",
+          "replaced_fields": [
+            "activity_relation",
+            "anonymous_participant_configuration"
+          ]
+        }
+      ]
+    },
+    "D": {
+      "minimal_counterfactual_sets_for_target": [
+        [
+          "foreground_rearrangement",
+          "viewpoint_change"
+        ]
+      ],
+      "original_class": "abstain",
+      "original_gate_state": "reject",
+      "target_class": "story_change",
+      "trials": [
+        {
+          "derived_class": "abstain",
+          "replaced_fields": []
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "anonymous_participant_configuration"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "foreground_rearrangement"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation",
+            "anonymous_participant_configuration"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation",
+            "foreground_rearrangement"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation",
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "anonymous_participant_configuration",
+            "foreground_rearrangement"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "anonymous_participant_configuration",
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "story_change",
+          "replaced_fields": [
+            "foreground_rearrangement",
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation",
+            "anonymous_participant_configuration",
+            "foreground_rearrangement"
+          ]
+        },
+        {
+          "derived_class": "abstain",
+          "replaced_fields": [
+            "activity_relation",
+            "anonymous_participant_configuration",
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "story_change",
+          "replaced_fields": [
+            "activity_relation",
+            "foreground_rearrangement",
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "story_change",
+          "replaced_fields": [
+            "anonymous_participant_configuration",
+            "foreground_rearrangement",
+            "viewpoint_change"
+          ]
+        },
+        {
+          "derived_class": "story_change",
+          "replaced_fields": [
+            "activity_relation",
+            "anonymous_participant_configuration",
+            "foreground_rearrangement",
+            "viewpoint_change"
+          ]
+        }
+      ]
+    }
+  },
+  "frozen_gate_state": "reject",
+  "local_model_calls": 0,
+  "scope": "Hypothetical substitutions of author values into disputed fields only; not labels, predictions or passage"
+}

@@ -2,12 +2,11 @@
 
 ## Current conclusion
 
-Original Stage A remains gated. The 4B occlusion diagnostic is rejected; a
-single pinned 8B candidate passed acquisition and bounded load but failed
-static with noncanonical abstention; scene skipped. The native grammar ignores
-the original schema if/then. An equivalent compiler now passes model-free
-replays; vision pipeline alignment is under review. See
-`docs/experiments/stage-a-qwen8b-candidate-2026-11-21.md`.
+Original Stage A remains gated and unpassed. The 2026-12-11 item15 local
+corrected-4B diagnostic ran B,C,D,A once each: B,C match the frozen contract; D and A
+missed. Audit acceptance_authority=false. Follow-ups are in Next action. ADR0012
+counterexamples untested; code355 consumed.
+See `docs/experiments/stage-a-visible-state-blind-decision355.md`.
 
 The first guided SmolVLM2 Stage A candidate remains **rejected**: two serial
 six-packet known-label runs completed 12/12 and were byte-identical per packet,
@@ -15,10 +14,8 @@ but only 3/6 labels matched. `BinHsu/aegis-360@9f93c4a` is published and its
 exact-SHA `validate` CI check passed. The six packets are now diagnostics, not
 an independent holdout.
 
-A bounded synthetic choice trace found that wrong guided values already lead
-in model scores at legal tokens, without active decoder bias. This localizes
-the rejected candidate but does not establish real-media accuracy. See
-`docs/experiments/stage-a-guided-choice-trace-2026-11-01.md`.
+Retained choice traces localize wrong guided values to model scores; they do
+not establish real-media accuracy. See `docs/experiments/stage-a-guided-choice-trace-2026-11-01.md`.
 
 A 2026-11-01 local five-second visual sweep and bounded Grok reviews established
 sampled-frame judgments, not full video/audio or human ground truth. Later
@@ -189,12 +186,14 @@ specific directing question. No new video is currently awaiting owner review.
 
 ## Next action
 
-Continue original Stage A: six labels correct in two identical runs, with full
-lineage, isolation and performance evidence. Keep original observation/binder;
-chapter-only replacement remains rejected.
-
-The default-cache, bounded-cache, row-role and blind-labeled occlusion 4B
-candidates remain rejected. Occlusion scene repeated nuisance false positives;
-its repeats and original gate were not run. Continue the pinned 8B load and
-conditional static/scene diagnostic described above. All original semantic
-and resource limits remain; no production planner/render integration.
+Zero-inference A/D investigation (intents986,238): the binder is faithful and two
+independent blind observers (Claude, Grok4.7) match the frozen D/A expectations, so
+the 4B misperceived D/A (synthetic panels). 8B: v1/v2 B hard-stopped on the 5 GiB swap
+stop; v3 (8 GiB stop) ran B,C,D,A once: B,C abstain (expected no_semantic_change), D
+matches, A misses like the 4B; 1/4 class matches vs 4B 2/4. Image path: the 48 px shift
+survives the processor (776/2040 patches differ), so geometry is not the cause.
+Decoder replay: D/A values were free enum choices, not forced; logits differ but
+margins are small and foreground is inverted in D/A (4B right on B/C): the model
+responds weakly. Not a Stage A pass. The held-out 2x2 set (docs/design/stage-a-factorial-heldout-v1.md) was run once on corrected 4B (40/40, seal 979efe19..., pre-registered verdict H2: foreground detection insensitive; F1B0 2/8 and F1B1 0/8 correct; F0B0 also only 1/8; p_same .19, p_repl .38, Fisher .94; diagnostic only, ADR0012 retained). Do not rerun
+4B/8B calls or code355. ADR0012, label or threshold changes stay with the owner. No
+inference or external review is running; no publication is authorized.

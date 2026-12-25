@@ -1,0 +1,119 @@
+{
+  "result": {
+    "baseline_swap_bytes": 4767224955,
+    "baseline_thermal": "nominal",
+    "case": "static",
+    "completed": false,
+    "elapsed_seconds": 46.139,
+    "error": "restricted native execution failed",
+    "error_type": "ValueError",
+    "freeze_sha256": "47738a0d7b32e5112514e13965a8e2c37b105d2d2d08ddb7abc760ce3aa0dd49",
+    "group_gone": true,
+    "invocations": 1,
+    "monitor_stop_reason": "swap_limit",
+    "peak_sampled_rss_bytes": 680607744,
+    "peak_swap_bytes": 10359144448,
+    "peak_thermal": "nominal",
+    "postcheck_passed": true,
+    "reason": "native_process_invalid",
+    "request_sha256": "4900c522375a894b9463a1563f9160502a8ea8599c0cc80ed54b11a1e5f53398",
+    "returncode": -15,
+    "serial": "first",
+    "state": "invalid",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transport_failure_flags": [
+      "returncode",
+      "empty_stdout"
+    ]
+  },
+  "memory_samples": [
+    {
+      "active_bytes": 0,
+      "cache_bytes": 0,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 0,
+      "stage": "before_load",
+      "uptime_seconds": 175955.41115766668
+    },
+    {
+      "active_bytes": 1494952576,
+      "cache_bytes": 0,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 1494952576,
+      "stage": "sample",
+      "uptime_seconds": 175956.41738337502
+    },
+    {
+      "active_bytes": 2200354112,
+      "cache_bytes": 0,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 2200354112,
+      "stage": "sample",
+      "uptime_seconds": 175957.41950087502
+    },
+    {
+      "active_bytes": 3317999584,
+      "cache_bytes": 0,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 3317999584,
+      "stage": "sample",
+      "uptime_seconds": 175958.41738604166
+    },
+    {
+      "active_bytes": 3978512576,
+      "cache_bytes": 0,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 3978512576,
+      "stage": "sample",
+      "uptime_seconds": 175959.41234170835
+    },
+    {
+      "active_bytes": 5085282368,
+      "cache_bytes": 0,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 5085282368,
+      "stage": "sample",
+      "uptime_seconds": 175960.41736175
+    },
+    {
+      "active_bytes": 5761199680,
+      "cache_bytes": 0,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 5761199680,
+      "stage": "sample",
+      "uptime_seconds": 175961.42152075
+    },
+    {
+      "active_bytes": 5761194880,
+      "cache_bytes": 4800,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 5761199680,
+      "stage": "after_load",
+      "uptime_seconds": 175961.86435787502
+    },
+    {
+      "active_bytes": 5811344028,
+      "cache_bytes": 4796,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 5811344028,
+      "stage": "after_prepare",
+      "uptime_seconds": 175962.06010508334
+    },
+    {
+      "active_bytes": 5811344028,
+      "cache_bytes": 4796,
+      "cache_limit_bytes": 268435456,
+      "peak_active_bytes": 5811344028,
+      "stage": "sample",
+      "uptime_seconds": 175962.4114577917
+    }
+  ],
+  "measured_swap_rise_bytes": 5591919493,
+  "skipped_controls": [
+    "scene/first",
+    "static/repeat",
+    "scene/repeat"
+  ],
+  "original_stage_a_calls": 0,
+  "interpretation": "Operational resource rejection, not semantic result. Host swap is system-wide; attribution to other applications is not established."
+}

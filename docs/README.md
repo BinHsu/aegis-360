@@ -42,6 +42,7 @@ not invent a resolution.
 | Change event timeline, semantic review packets, or human-review role | ADR 0010, then ADR 0006 |
 | Change event/story semantic output or evidence-to-utility mapping | `docs/design/event-semantic-evidence.md`, `docs/experiments/scene-story-context-v1-2026-08-23.md`, ADR 0010, then ADR 0006 |
 | Resume nuisance-aware sparse story semantics | `docs/experiments/sparse-story-semantic-successor-v1-2026-09-07.md`, ADR 0010, then `docs/design/event-semantic-evidence.md` |
+| Implement or backtest visible-state observer definitions | ADR 0012, `docs/experiments/stage-a-visible-state-v1-protocol.md`, then `docs/engineering-review.md` |
 | Resume private sparse-story adapter invocation | `docs/design/sparse-story-private-invocation.md`, then the sparse-story successor protocol and ADR 0010 |
 | Change chronology, chapter mapping, or foreshadow behavior | ADR 0011, ADR 0002, `docs/design/event-semantic-evidence.md`, then ADR 0010 |
 | Change segment-scoped candidate relevance | `docs/experiments/story-segment-view-relevance-v1-2026-08-23.md`, `docs/design/event-semantic-evidence.md`, ADR 0006 |

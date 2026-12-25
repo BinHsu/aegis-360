@@ -1,0 +1,1397 @@
+{
+  "acceptance_authority": false,
+  "analysis_rule": {
+    "sha256": "660cce218efdc8dbb573aef05a3213cf95b12981501679e2efe0953dbfce5bc2",
+    "text": "Primary measure: per-case correctness of foreground_rearrangement (present vs absent;\nunclear counts as incorrect). Let p_same be the pooled rate over F0B0 and F1B0\n(16 cases) and p_repl over F0B1 and F1B1 (16 cases), after exclusions.\n\n| outcome | rule |\n| --- | --- |\n| H1 entanglement | p_same >= 0.75, p_repl <= 0.25, difference >= 0.5 (one-sided Fisher exact p < 0.05) |\n| H2 insensitivity | in F1 cells (shift present, 16 cases) correct present rate <= 0.25 in both background conditions |\n| H3 compliant | each cell >= 0.75 correct |\n| inconclusive | anything else |"
+  },
+  "binder_sha256": "e34fd5c3b5f3cfba49b4b776b4e721d81393169942befcbf4cf7420b10dd894d",
+  "blind_record_sha256": {
+    "1103-claude-blind-847-h1.txt": "0e3faa4eea3300b7827aec8f75dd4fd961d95a287b64a976306120bddb9cc9ce",
+    "1103-claude-blind-847-h2.txt": "f65936d5548687883c26bfc77a52c96f3c4702b2d1c376653d2f3eb51334c13e",
+    "1103-consensus-847.json": "128cac67e2b6ec2d7cf00138ae842b6d386cd830c1913b8b70820c4c20db4c76",
+    "1103-consensus-847.py": "47be2f05439abcde006de3b53668cf63a6af37c4ed5f8f82cf655867fdf4977d",
+    "1103-grok-blind-847-h1.json": "53526d1ae25af0cc22a6a5f7843fb49dec8ed2266e2fb7b7db1716343fdcfbe9",
+    "1103-grok-blind-847-h1.txt": "881eeb7615a4408cdf10adde1f41d23753fb2bb053d73ba551a2c83996d59d4a",
+    "1103-grok-blind-847-h2.json": "f3a6e0a827765325a9e691221aa616fa1c49070b2c689c3bf468ec0655bc0f94",
+    "1103-grok-blind-847-h2.txt": "a221dbd78c0eeacc73b58278e6a708c8a1ea6581d3813bad2f4612653eca4ccb",
+    "1103-snapshot-847-h1-manifest.txt": "e073d0269f2f150745322ac84915242203688cbada55cf880a5dcc0893e6b1aa",
+    "1103-snapshot-847-h2-manifest.txt": "ecabc3e71f69e24dc69539098f74b2eff5bd3d371240d00e8d7dcf6a87689e52"
+  },
+  "blind_snapshot_png_sha256": {
+    "c01/early.png": "a7809d5f3872c018350fb79a897855c66e188e9d58f5012360ed324bb57f67e4",
+    "c01/late.png": "aa91d048665b94f7f88b67871a50041b30218ef41795e57f31aa7c08f37520c7",
+    "c02/early.png": "a7809d5f3872c018350fb79a897855c66e188e9d58f5012360ed324bb57f67e4",
+    "c02/late.png": "d4260505391586e9b6f3a170be23f932ab9ccd6acde7c4717e026b85d7e86970",
+    "c03/early.png": "f05de2fa42b5604c72a667fbc77368bd4314f9caf591144f9f963afe2b528983",
+    "c03/late.png": "f05de2fa42b5604c72a667fbc77368bd4314f9caf591144f9f963afe2b528983",
+    "c04/early.png": "3c301f5de8050d36b6688f6b388c11345b16a67c5d056877f731bec77930c104",
+    "c04/late.png": "3c301f5de8050d36b6688f6b388c11345b16a67c5d056877f731bec77930c104",
+    "c05/early.png": "0336f878639f39aa7c216686443d82cce29a76e5b82ffe40d7c2560ef12f269e",
+    "c05/late.png": "d4162998f3475dd100026d08c477b425eb9e38ef2b93542388c23cf3add16423",
+    "c06/early.png": "a7809d5f3872c018350fb79a897855c66e188e9d58f5012360ed324bb57f67e4",
+    "c06/late.png": "a7809d5f3872c018350fb79a897855c66e188e9d58f5012360ed324bb57f67e4",
+    "c07/early.png": "0153f32424b9069c0065ebfeec4a4dab94f16f5fcaaeab1287ebeb80325685e7",
+    "c07/late.png": "d4d5cf40c717a3c9f0de4703c1e0aea408f2b38ee2318f4ce5490c0b26dd157e",
+    "c08/early.png": "92cb5de45a5f7dd221a0ce490479f1bd7b5993129f80a657b6c2812accccb87e",
+    "c08/late.png": "411fabb0e2cf6a89c5df7254e5ddb40a775203ee040104eaf528e6dbd6a785d4",
+    "c09/early.png": "f58b0f2145cd111c1c32a14ec16763d70db59f5b4d9fa814932c8c075a6ba04b",
+    "c09/late.png": "dffa12a3d9b10782c05ec472eaa9768583393b82960c13cbab190395d907930c",
+    "c10/early.png": "775609171f4bd73452b15c72036b613fc59f46213bed551f90a3ec205414df20",
+    "c10/late.png": "d325fc98c5bf9f96e76d47c49c50905bece561daceb5ef02a8c3fb39cad52b41",
+    "c11/early.png": "0ac40a2ea234169d6eaa79bd419444d3d4be49ec4b5137244885ab613fe3101b",
+    "c11/late.png": "0ac40a2ea234169d6eaa79bd419444d3d4be49ec4b5137244885ab613fe3101b",
+    "c12/early.png": "14c90f9173f64476cb8c5d7bfc46f0300d84ea42703498627e50289a3e21abf8",
+    "c12/late.png": "f366d49eaae0b1f204ec2127c0c462c5564e398898b5743758cdd0038bead26c",
+    "c13/early.png": "c2c12436df1561a7110ab0caa288a497965f0042987808e21a1909fe340a6e9c",
+    "c13/late.png": "c2c12436df1561a7110ab0caa288a497965f0042987808e21a1909fe340a6e9c",
+    "c14/early.png": "46a88a46cfad6afedbfd92bd1b4b2f7bac07973db7fae6ca0f7237373b0d8f25",
+    "c14/late.png": "773c0e2b9bedcdb338883aa1d58938dea01244adc9d3f57accf22614d7bf712d",
+    "c15/early.png": "35e3b1fb40ff4f184367155861eec9e7095a8a4943f15350b0fbc812b445b7a1",
+    "c15/late.png": "b441012687323337e1e89933b5d664205aa1aec2b26647368f7ba1c51dff8909",
+    "c16/early.png": "97228b5c077ea55ca1abd18e3b072d5b18442da8a7e797604e22c6af1874a188",
+    "c16/late.png": "eccc86972417e575a36be59d1207d6eca44d9d331541694b6ec25030bf4d40fa",
+    "c17/early.png": "79caabe65d7ef96454d87b3050fce7fa815848f8367a0603d49989748caef614",
+    "c17/late.png": "79caabe65d7ef96454d87b3050fce7fa815848f8367a0603d49989748caef614",
+    "c18/early.png": "c52d56327eea9bc68d8a939c816157b4633b0518ee876c90c3a467cccdcb9a19",
+    "c18/late.png": "10bea1340f3c4ab194e611f4f3463bce6be9ada4f48a5744b687680ac47c9836",
+    "c19/early.png": "341fbb8845862878f22098b98c0c88094c08bb33e0b7dc0261ed7be3f81d21c0",
+    "c19/late.png": "efa0f8bd3e312a1f2759207e94607f259bc5c7c20bda06ffd34727ae3aae242e",
+    "c20/early.png": "46a88a46cfad6afedbfd92bd1b4b2f7bac07973db7fae6ca0f7237373b0d8f25",
+    "c20/late.png": "97e94cdc31a2ec218e530bce8ead0c4eec10e4a5efe15dfbab92c74b064348c4",
+    "c21/early.png": "df398fc379486b4db4fc452d99e5fc6f1452e0597e2dcc7e40f2f6f99a8dd8ee",
+    "c21/late.png": "ae9f46f350daa226b40c73d336c5e20e405f3fd7f16b6cdfd5dec58741a810d4",
+    "c22/early.png": "a7809d5f3872c018350fb79a897855c66e188e9d58f5012360ed324bb57f67e4",
+    "c22/late.png": "1d3aad7da27cf0f0e659ac57a1a9818b6e3b31dfc84c69e0d8a33186a1b90622",
+    "c23/early.png": "4c79a9f2be568cc29e02e8fd14b91e018423ce18898d550f8b226dc56b352d7e",
+    "c23/late.png": "1dd31da20e3eb7fd56f95979ce31eb02a214c3a9c0d210870a162c8b82a5e181",
+    "c24/early.png": "e82e5851a620ef93c8deba2afdbcae677aec8471f43e3408edc60cd2561b61cb",
+    "c24/late.png": "2a3625e35baca03900481211d7a55b0727b0a90634c18d46ed8f6212279fbe9e",
+    "c25/early.png": "3e06867922dcff5da75d0106b5f2361ee6f96407e50050a12e3d7fb095b87e2c",
+    "c25/late.png": "d9daa26aaca3f73ab7353330dd31be4d122d3db4948129546ad7b5a700e91b78",
+    "c26/early.png": "2623e7dd1dd6357028c386e8696d9780197cebd803dbce21903cf610fc2a814a",
+    "c26/late.png": "2623e7dd1dd6357028c386e8696d9780197cebd803dbce21903cf610fc2a814a",
+    "c27/early.png": "7174fa3defca0e4d80884061aaabe5d0daba4331bc53d83b12c8ff4e552677c6",
+    "c27/late.png": "7174fa3defca0e4d80884061aaabe5d0daba4331bc53d83b12c8ff4e552677c6",
+    "c28/early.png": "feae51d02f1927f1b9c230bded697ee11826d1dac4b0c3f50101bc60c90fa58e",
+    "c28/late.png": "73435f07ae6ebed9b298c8369432eef4e7dabf432272123edf2559a9d2460d1d",
+    "c29/early.png": "79caabe65d7ef96454d87b3050fce7fa815848f8367a0603d49989748caef614",
+    "c29/late.png": "79caabe65d7ef96454d87b3050fce7fa815848f8367a0603d49989748caef614",
+    "c30/early.png": "5e32ebb7510baca17a6e9655567cd486f1483fb19aeb5484ae34188f898b08a7",
+    "c30/late.png": "83c2f9b9d51a17f0db4ca03ce9eabc0c147a5208c1c12012612d5a7a1060fc05",
+    "c31/early.png": "2a70ac454d1cf16533fe7acb2c633abaac6e0b5ce267a83f323dfe53addabce7",
+    "c31/late.png": "9b0fafdaf0eedfaaa3bf2a35d6146f33140bc00c8f43ca0dbf18f1c258186211",
+    "c32/early.png": "dd928e141d3e34ccdf063154b848fe97235d0b9565c5dacccfda6e78b0fbdf50",
+    "c32/late.png": "3fed9ce86470a98866426a6dc8d050865715407df263dc9b3a1cc01b65c4c007",
+    "c33/early.png": "bc2c03d3f89a2fda76cb4c4afcb80ba5a4903ca51d585b42ab658437f9b6bd4b",
+    "c33/late.png": "0cd2f504c98d3cd167687581650ed716f7f5ddc113e2b1d2201e2c06a65a2bf8",
+    "c34/early.png": "3694b1d662317499042264c50b8fc02b2426f9a454553d433762f6c8dc68e54d",
+    "c34/late.png": "66ffff426e804c956800a55cc229d47352f5f67d23bca7da0a812df1669c561a",
+    "c35/early.png": "4de41cc985016ac6c77b7a7cd2cf86d232dece3d64b8fc0cdc2d28246b345b6a",
+    "c35/late.png": "4de41cc985016ac6c77b7a7cd2cf86d232dece3d64b8fc0cdc2d28246b345b6a",
+    "c36/early.png": "5b6334483728242f27e9451c84d1c14193bf86998f6444d2c7511cfba775bc03",
+    "c36/late.png": "5594dd599fd7222549a0abbbad70c60b314de1d879a9b6b0fb8930b5947d1fdc",
+    "c37/early.png": "02fa93bcbbe5a1c8dca55f5aef09e81c09e5d30270ae4569c46e35ec76c799f5",
+    "c37/late.png": "59650fca221eb6822c194f403a24489e94bf21f56a3cc44519ea453807cfd5df",
+    "c38/early.png": "24ab57ba05168cbceb35a7f98a944c2306559fb05ef3dd4f0c3ba3b9682f4b63",
+    "c38/late.png": "476fba76bf5fb4665d69a7e374f591d5a0d0779c6add13f5b8ed3809d3043c00",
+    "c39/early.png": "a4712e851ef0631bc1605fd392a5eded7dc0a66423c16429ac3f66c0158cbc54",
+    "c39/late.png": "fd9f3367f272889d29c668ca6f6259609c5b408dd0ee15d3966ad5536012e9d8",
+    "c40/early.png": "c52d56327eea9bc68d8a939c816157b4633b0518ee876c90c3a467cccdcb9a19",
+    "c40/late.png": "fdfbfd4c1f4c49472df08f309bdc901cdba19541b6cd6f15f74e7285d0522995"
+  },
+  "cases": [
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": false,
+      "internal_id": "s07",
+      "kind": "stratum_s",
+      "opaque_id": "c01"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": false,
+      "internal_id": "s03",
+      "kind": "stratum_s",
+      "opaque_id": "c02"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m07",
+      "kind": "main",
+      "opaque_id": "c03"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m06",
+      "kind": "main",
+      "opaque_id": "c04"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m14",
+      "kind": "main",
+      "opaque_id": "c05"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": false,
+      "internal_id": "s01",
+      "kind": "stratum_s",
+      "opaque_id": "c06"
+    },
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m25",
+      "kind": "main",
+      "opaque_id": "c07"
+    },
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m31",
+      "kind": "main",
+      "opaque_id": "c08"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": false,
+      "internal_id": "s04",
+      "kind": "stratum_s",
+      "opaque_id": "c09"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m12",
+      "kind": "main",
+      "opaque_id": "c10"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m02",
+      "kind": "main",
+      "opaque_id": "c11"
+    },
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m28",
+      "kind": "main",
+      "opaque_id": "c12"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m04",
+      "kind": "main",
+      "opaque_id": "c13"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m19",
+      "kind": "main",
+      "opaque_id": "c14"
+    },
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m32",
+      "kind": "main",
+      "opaque_id": "c15"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m18",
+      "kind": "main",
+      "opaque_id": "c16"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m01",
+      "kind": "main",
+      "opaque_id": "c17"
+    },
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m30",
+      "kind": "main",
+      "opaque_id": "c18"
+    },
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m27",
+      "kind": "main",
+      "opaque_id": "c19"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m23",
+      "kind": "main",
+      "opaque_id": "c20"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m09",
+      "kind": "main",
+      "opaque_id": "c21"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": false,
+      "internal_id": "s05",
+      "kind": "stratum_s",
+      "opaque_id": "c22"
+    },
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m29",
+      "kind": "main",
+      "opaque_id": "c23"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m11",
+      "kind": "main",
+      "opaque_id": "c24"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": false,
+      "internal_id": "s06",
+      "kind": "stratum_s",
+      "opaque_id": "c25"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m08",
+      "kind": "main",
+      "opaque_id": "c26"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": false,
+      "internal_id": "s02",
+      "kind": "stratum_s",
+      "opaque_id": "c27"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m15",
+      "kind": "main",
+      "opaque_id": "c28"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m05",
+      "kind": "main",
+      "opaque_id": "c29"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m21",
+      "kind": "main",
+      "opaque_id": "c30"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m20",
+      "kind": "main",
+      "opaque_id": "c31"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m22",
+      "kind": "main",
+      "opaque_id": "c32"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m13",
+      "kind": "main",
+      "opaque_id": "c33"
+    },
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": false,
+      "internal_id": "s08",
+      "kind": "stratum_s",
+      "opaque_id": "c34"
+    },
+    {
+      "cell": "F0B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m03",
+      "kind": "main",
+      "opaque_id": "c35"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m10",
+      "kind": "main",
+      "opaque_id": "c36"
+    },
+    {
+      "cell": "F1B0",
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "transition_support": "insufficient",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m16",
+      "kind": "main",
+      "opaque_id": "c37"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m17",
+      "kind": "main",
+      "opaque_id": "c38"
+    },
+    {
+      "cell": "F0B1",
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m24",
+      "kind": "main",
+      "opaque_id": "c39"
+    },
+    {
+      "cell": "F1B1",
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      },
+      "in_h1_h3_decision": true,
+      "internal_id": "m26",
+      "kind": "main",
+      "opaque_id": "c40"
+    }
+  ],
+  "consensus_sha256": "128cac67e2b6ec2d7cf00138ae842b6d386cd830c1913b8b70820c4c20db4c76",
+  "decision_sha256": "41bdf25d040a8f2917a9993137fa632bcdb6e59b920ecc5d1dad22c598a3b570",
+  "decoding": "unchanged GuidedGenerationLoop deterministic argmax; no stochastic sampling; maxTokens 512",
+  "design_sha256": "b6fcd3a45126747aa6b60f94f6aa34ce14a52618e922638a80e7b8a7123bf2ce",
+  "exclusions": [],
+  "labeling_caveat": {
+    "b0_both_observers_transition_support": "contradicts",
+    "b0_case_count": 20,
+    "b0_mapping_transition_support": "insufficient",
+    "b0_opaque_ids": [
+      "c02",
+      "c03",
+      "c04",
+      "c05",
+      "c06",
+      "c09",
+      "c10",
+      "c11",
+      "c13",
+      "c17",
+      "c21",
+      "c24",
+      "c26",
+      "c27",
+      "c28",
+      "c29",
+      "c33",
+      "c35",
+      "c36",
+      "c37"
+    ],
+    "mapping_unchanged": true,
+    "not_gating": [
+      "transition_support",
+      "viewpoint_change"
+    ],
+    "partial_band_transition_detail": "On these eight partial-band cases the observers disagree with each other: Claude recorded insufficient and Grok recorded supports.",
+    "partial_band_transition_disagreement_count": 8,
+    "partial_band_transition_disagreement_ids": [
+      "c01",
+      "c07",
+      "c08",
+      "c14",
+      "c16",
+      "c18",
+      "c19",
+      "c20"
+    ],
+    "text": "Known labeling caveat. The mapping is not changed. Blind observers agreed with construction on foreground_rearrangement and setting_relation for 40/40 cases. They disagreed with each other on transition_support for 8 partial-band cases. They disagreed on viewpoint_change for 1 case. Both recorded transition_support=contradicts on all 20 B0 cases, where the mapping says insufficient. viewpoint_change and transition_support are scored separately and are not gating.",
+    "viewpoint_disagreement_count": 1,
+    "viewpoint_disagreement_ids": [
+      "c05"
+    ]
+  },
+  "manifest_sha256": "749a00e02243c022bd24b4f04d2b57d0311579a3e706b8a89a7326dacd632f83",
+  "mapping_sha256": "a57edb5a2638d9cec8964370de7bbdbce30ee83e5e9e10fd8271ae68cf096824",
+  "max_inference_calls": 40,
+  "model_calls": 0,
+  "model_manifest_sha256": "5fc8dd19cb669e115d112c303797cf11e6f4fded07af987d08c4e8772cd0fefb",
+  "model_runtime": {
+    "arm": "corrected_4b",
+    "decoding": "greedy",
+    "model_manifest": "docs/experiments/stage-a-qwen-model-v1-manifest.json",
+    "runtime_root": "/Volumes/T7/aegis-360-items/build/stage-a-qwen-repaired-adapter-v1/runtime",
+    "source_freeze": "docs/experiments/stage-a-visible-state-local-diagnostic-freeze-v1.json"
+  },
+  "permutation_sha256": "2c91ec6adda6e310ee6e9bc2276f6020b54a4db228fdda9a83423890d1119a17",
+  "primary_set": [
+    "c03",
+    "c04",
+    "c05",
+    "c07",
+    "c08",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17",
+    "c18",
+    "c19",
+    "c20",
+    "c21",
+    "c23",
+    "c24",
+    "c26",
+    "c28",
+    "c29",
+    "c30",
+    "c31",
+    "c32",
+    "c33",
+    "c35",
+    "c36",
+    "c37",
+    "c38",
+    "c39",
+    "c40"
+  ],
+  "prompt_sha256": "8258bef2d1f4e8ec389a81c0b2a94a00b45ee64be4222c270e1bf06d7133a519",
+  "purpose": "diagnostic_only",
+  "retries": 0,
+  "run_order": {
+    "algorithm": "random.Random(seed).shuffle of opaque ids c01..c40 in ascending order. Stratum S is inside that shuffle and flagged in_h1_h3_decision false.",
+    "order": [
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m22",
+        "kind": "main",
+        "opaque_id": "c32"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m28",
+        "kind": "main",
+        "opaque_id": "c12"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m29",
+        "kind": "main",
+        "opaque_id": "c23"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m12",
+        "kind": "main",
+        "opaque_id": "c10"
+      },
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": false,
+        "internal_id": "s05",
+        "kind": "stratum_s",
+        "opaque_id": "c22"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m01",
+        "kind": "main",
+        "opaque_id": "c17"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m32",
+        "kind": "main",
+        "opaque_id": "c15"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m11",
+        "kind": "main",
+        "opaque_id": "c24"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m16",
+        "kind": "main",
+        "opaque_id": "c37"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m08",
+        "kind": "main",
+        "opaque_id": "c26"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": false,
+        "internal_id": "s08",
+        "kind": "stratum_s",
+        "opaque_id": "c34"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m30",
+        "kind": "main",
+        "opaque_id": "c18"
+      },
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m17",
+        "kind": "main",
+        "opaque_id": "c38"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m06",
+        "kind": "main",
+        "opaque_id": "c04"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m05",
+        "kind": "main",
+        "opaque_id": "c29"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": false,
+        "internal_id": "s01",
+        "kind": "stratum_s",
+        "opaque_id": "c06"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": false,
+        "internal_id": "s02",
+        "kind": "stratum_s",
+        "opaque_id": "c27"
+      },
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m18",
+        "kind": "main",
+        "opaque_id": "c16"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m02",
+        "kind": "main",
+        "opaque_id": "c11"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": false,
+        "internal_id": "s03",
+        "kind": "stratum_s",
+        "opaque_id": "c02"
+      },
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m24",
+        "kind": "main",
+        "opaque_id": "c39"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m04",
+        "kind": "main",
+        "opaque_id": "c13"
+      },
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m19",
+        "kind": "main",
+        "opaque_id": "c14"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m31",
+        "kind": "main",
+        "opaque_id": "c08"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m15",
+        "kind": "main",
+        "opaque_id": "c28"
+      },
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m23",
+        "kind": "main",
+        "opaque_id": "c20"
+      },
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m20",
+        "kind": "main",
+        "opaque_id": "c31"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m26",
+        "kind": "main",
+        "opaque_id": "c40"
+      },
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m21",
+        "kind": "main",
+        "opaque_id": "c30"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m13",
+        "kind": "main",
+        "opaque_id": "c33"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m25",
+        "kind": "main",
+        "opaque_id": "c07"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": true,
+        "internal_id": "m27",
+        "kind": "main",
+        "opaque_id": "c19"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m10",
+        "kind": "main",
+        "opaque_id": "c36"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": false,
+        "internal_id": "s04",
+        "kind": "stratum_s",
+        "opaque_id": "c09"
+      },
+      {
+        "cell": "F1B1",
+        "in_h1_h3_decision": false,
+        "internal_id": "s07",
+        "kind": "stratum_s",
+        "opaque_id": "c01"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m14",
+        "kind": "main",
+        "opaque_id": "c05"
+      },
+      {
+        "cell": "F1B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m09",
+        "kind": "main",
+        "opaque_id": "c21"
+      },
+      {
+        "cell": "F0B1",
+        "in_h1_h3_decision": false,
+        "internal_id": "s06",
+        "kind": "stratum_s",
+        "opaque_id": "c25"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m03",
+        "kind": "main",
+        "opaque_id": "c35"
+      },
+      {
+        "cell": "F0B0",
+        "in_h1_h3_decision": true,
+        "internal_id": "m07",
+        "kind": "main",
+        "opaque_id": "c03"
+      }
+    ],
+    "seed": 997064017
+  },
+  "runtime_manifest": {
+    "asset_kind": "runtime",
+    "entries": [
+      {
+        "mode": 292,
+        "relative_path": "default.metallib",
+        "sha256": "8f042bff23726e999c5f1a37a9acf454b057d7f42a4a7dbefd22d5a2b133ba59",
+        "size": 2053905
+      },
+      {
+        "mode": 365,
+        "relative_path": "stage-a-qwen-repaired-adapter-v1",
+        "sha256": "30b420300dc47d4a95a83ac2336239ee82d2d7505e86b6715190a97a5eb938f6",
+        "size": 82388272
+      }
+    ],
+    "entrypoint": "stage-a-qwen-repaired-adapter-v1",
+    "root_tree_sha256": "0526ac64a7d1823910df7b4d0e1fa8c6a16ecd80174ffde38aa630954a8b23a4",
+    "schema_version": "aegis360.sparse-story-asset-manifest.v1"
+  },
+  "schema_sha256": "5f0f34a8fe3000f3ff92a0baae6f88f9e43255094e05d898eca677a36c14f32d",
+  "schema_version": "aegis360.factorial-heldout-freeze.v1",
+  "secondary_fields": {
+    "gating": false,
+    "names": [
+      "transition_support",
+      "viewpoint_change"
+    ],
+    "policy": "viewpoint_change and transition_support are scored separately and are not gating."
+  },
+  "stage-a-factorial-heldout-freeze-v1": {
+    "case_count": 40,
+    "exclusions": 0,
+    "note": "Hash seal before any model call. Blind foreground and setting labels matched construction on every case. Stratum S is exploratory and outside the H1-H3 decision.",
+    "primary_n": 32,
+    "status": "frozen_unrun",
+    "stratum_s_n": 8
+  },
+  "status": "frozen_unrun",
+  "stops": {
+    "host_swap_rise_bytes": 5368709120,
+    "max_inference_calls": 40,
+    "retries": 0,
+    "root_free_minimum_bytes": 10737418240,
+    "sampled_rss_bytes": 8589934592,
+    "thermal": [
+      "serious",
+      "critical"
+    ],
+    "wall_seconds": 120
+  },
+  "stratum_s": [
+    "c01",
+    "c02",
+    "c06",
+    "c09",
+    "c22",
+    "c25",
+    "c27",
+    "c34"
+  ],
+  "thresholds_sha256": "b87cc78d3e11dfb7c18221caaf39ea7ea66d664dace0223c356ba7ada6cb5143",
+  "thresholds_source": "docs/experiments/stage-a-visible-state-freeze-v1.json author vectors. The visible-state diagnostic freezes pin this file in source_sha256. There is no separate thresholds file."
+}

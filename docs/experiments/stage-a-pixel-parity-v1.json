@@ -1,0 +1,93 @@
+{
+  "criteria": {
+    "frame_mean_abs_error": 0.005,
+    "frame_p99_abs_error": 0.03,
+    "gray_expected": 0.0039215686274509665,
+    "gray_max_abs_error": 0.01
+  },
+  "manifest_sha256": "d5059d8fc928cf820e62283c68845e2d7c8556b80bb19dcf466ce4c41af24b87",
+  "rows": [
+    {
+      "calibration": false,
+      "index": 1,
+      "max_abs_error": 0.05570101737976074,
+      "mean_abs_error": 0.003988340970370261,
+      "native_mean": 0.09747516048282348,
+      "p99_abs_error": 0.03380876034498215,
+      "pass": false,
+      "reference_mean": 0.09687009846770082,
+      "values_compared": 3133440
+    },
+    {
+      "calibration": false,
+      "index": 2,
+      "max_abs_error": 0.05570101737976074,
+      "mean_abs_error": 0.003988340970370261,
+      "native_mean": 0.09747516048282348,
+      "p99_abs_error": 0.03380876034498215,
+      "pass": false,
+      "reference_mean": 0.09687009846770082,
+      "values_compared": 3133440
+    },
+    {
+      "calibration": false,
+      "index": 3,
+      "max_abs_error": 0.05570101737976074,
+      "mean_abs_error": 0.003988340970370261,
+      "native_mean": 0.09747516048282348,
+      "p99_abs_error": 0.03380876034498215,
+      "pass": false,
+      "reference_mean": 0.09687009846770082,
+      "values_compared": 3133440
+    },
+    {
+      "calibration": false,
+      "index": 4,
+      "max_abs_error": 0.04839611053466797,
+      "mean_abs_error": 0.0032814477732768105,
+      "native_mean": 0.16033476300444757,
+      "p99_abs_error": 0.029031828045845032,
+      "pass": true,
+      "reference_mean": 0.1594547637441174,
+      "values_compared": 3133440
+    },
+    {
+      "calibration": false,
+      "index": 5,
+      "max_abs_error": 0.04839611053466797,
+      "mean_abs_error": 0.0032814477732768105,
+      "native_mean": 0.16033476300444757,
+      "p99_abs_error": 0.029031828045845032,
+      "pass": true,
+      "reference_mean": 0.1594547637441174,
+      "values_compared": 3133440
+    },
+    {
+      "calibration": false,
+      "index": 6,
+      "max_abs_error": 0.04839611053466797,
+      "mean_abs_error": 0.0032814477732768105,
+      "native_mean": 0.16033476300444757,
+      "p99_abs_error": 0.029031828045845032,
+      "pass": true,
+      "reference_mean": 0.1594547637441174,
+      "values_compared": 3133440
+    },
+    {
+      "calibration": true,
+      "gray_max_error_from_formula": 0.001695573096181846,
+      "index": 7,
+      "max_abs_error": 0.0016955728642642498,
+      "mean_abs_error": 0.0016950440921765916,
+      "native_mean": 0.005616612951545154,
+      "p99_abs_error": 0.0016952152363955975,
+      "pass": true,
+      "reference_mean": 0.003921568859368563,
+      "values_compared": 3133440
+    }
+  ],
+  "scope": "Frozen synthetic pixel preprocessing only; no neural, KV-cache or semantic claim.",
+  "state": "reject",
+  "wrong_linear_gray_expected": -0.5682789997722015,
+  "wrong_linear_gray_rejected": true
+}

@@ -1,0 +1,87 @@
+{
+  "author_vectors": {
+    "A": {
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      }
+    },
+    "B": {
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "viewpoint_change": "absent"
+      }
+    },
+    "C": {
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "viewpoint_change": "absent"
+      }
+    },
+    "D": {
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      }
+    }
+  },
+  "binder_sha256": "e34fd5c3b5f3cfba49b4b776b4e721d81393169942befcbf4cf7420b10dd894d",
+  "candidate_sha256": "d274dbfdf4ae87b2a2aa4534f8845d4b9a4a26431ec82ed955c4e4f857758906",
+  "construction_sha256": "b098bb1537f57f4065f10c650f45e8d957557a3f9e30085fde8076b78d3f54bc",
+  "model_calls": 0,
+  "original_vectors_preserved": true,
+  "pixel_proof": {
+    "A-after.png": {
+      "changed_outside_foreground_union": 0,
+      "changed_pixels": 83860,
+      "visually_inspected": true
+    },
+    "C-after.png": {
+      "changed_outside_foreground_union": 0,
+      "changed_pixels": 75696,
+      "visually_inspected": true
+    }
+  },
+  "schema_sha256": "5f0f34a8fe3000f3ff92a0baae6f88f9e43255094e05d898eca677a36c14f32d",
+  "source_sha256": "89a065d9af9aad233e938ea28eb7d8c3da2f493d23ba76ccfb99cbb905970674",
+  "state": "awaiting_blind_validation",
+  "stop": "Any blind mismatch or ambiguity rejects this diagnostic; no relabeling/redraw/retry."
+}

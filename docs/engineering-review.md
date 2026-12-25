@@ -22,6 +22,13 @@ runtime behavior.
 
 ## Independent review at a milestone
 
+For observer work governed by [ADR 0012](adr/0012-visible-state-observer-semantics.md),
+backtrack from failures to the decision as well as the implementation. Record
+whether the observer violated the contract or followed a contract that predicts
+the wrong result. Include independent evidence, competing explanations, missing
+coverage and what would reopen the decision; passing exposed controls alone does
+not validate its assumptions. Preserve old results when a decision is superseded.
+
 When an independent review would help, give the reviewer the bounded diff,
 relevant contract, and explicit questions. Review contract compliance and
 failure cases before style or maintainability. Check each reported issue
@@ -33,3 +40,14 @@ External model review requires the task's specific data-transfer authority.
 The reviewer receives only approved files; its answer is evidence to inspect,
 not proof of correctness. Review does not replace the repository's tests,
 handoff check, or exact-commit CI gate after an authorized push.
+
+## Bound research to the next decision
+
+For a genuinely broad investigation, split independent questions into distinct
+tracks with explicit source scope and a budget of at most 8–12 read/search steps.
+Prefer primary sources and executable evidence. When the budget is reached,
+return verified findings and remaining gaps instead of continuing an open-ended
+search. Integrate completed tracks promptly; stop an owned stalled worker when
+its output no longer affects the next decision. Use one targeted follow-up for
+material gaps. Dependent implementation and acceptance gates stay sequential.
+These practices do not expand delegation or outbound-disclosure authority.

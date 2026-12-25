@@ -1,0 +1,12 @@
+{
+  "decision": "reject_diagnostic_before_local_inference",
+  "matched_cases": 1,
+  "total_cases": 4,
+  "local_model_calls": 0,
+  "tests_passed": 32,
+  "tests_skipped": 0,
+  "main_grok_disagreement": "D fixed foreground and pose versus foreground/activity changes; C translation versus activity/configuration semantics; mixed viewpoint inference remains disputed.",
+  "prior_review_conflict": "D original image states previously labeled foreground absent/activity same/configuration same/viewpoint absent; latest blind review differs. Presentation differs, so do not infer reviewer nondeterminism from identical prompts.",
+  "next": "Reasoned Claude adjudication only after exact code842; no relabeling or gate resurrection.",
+  "adjudication_manifest_sha256": "65936e3cf14527c86baa93f1c2a9e68ddcdf49855dfc23165a65dfe890d3a438"
+}

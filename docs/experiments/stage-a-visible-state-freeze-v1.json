@@ -1,0 +1,110 @@
+{
+  "author_vectors": {
+    "A": {
+      "expected_class": "abstain",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "unclear"
+      }
+    },
+    "B": {
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "viewpoint_change": "absent"
+      }
+    },
+    "C": {
+      "expected_class": "no_semantic_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "present",
+        "late_state_coherence": "observed",
+        "setting_relation": "same",
+        "status": "observed",
+        "viewpoint_change": "absent"
+      }
+    },
+    "D": {
+      "expected_class": "story_change",
+      "expected_fields": {
+        "activity_relation": "same",
+        "anonymous_participant_configuration": "same",
+        "capture_or_projection_artifact": "absent",
+        "early_state_coherence": "observed",
+        "exposure_or_palette_change": "absent",
+        "foreground_rearrangement": "absent",
+        "late_state_coherence": "observed",
+        "setting_relation": "changed",
+        "status": "observed",
+        "transition_support": "supports",
+        "viewpoint_change": "absent"
+      }
+    }
+  },
+  "binder_sha256": "e34fd5c3b5f3cfba49b4b776b4e721d81393169942befcbf4cf7420b10dd894d",
+  "candidate_path": "prompts/stage-a-visible-state-v1/prompt.txt",
+  "candidate_sha256": "8258bef2d1f4e8ec389a81c0b2a94a00b45ee64be4222c270e1bf06d7133a519",
+  "construction_sha256": "b098bb1537f57f4065f10c650f45e8d957557a3f9e30085fde8076b78d3f54bc",
+  "decision": "ADR 0012",
+  "decision_review": {
+    "open_counterexamples": [
+      "stable camera-mounted foreground despite camera motion",
+      "tracked subject stable despite camera motion",
+      "translation that carries independently labeled event significance"
+    ],
+    "required_report_fields": [
+      "contract_compliance",
+      "decision_as_root_cause",
+      "independent_evidence",
+      "counterfactual_comparison",
+      "missing_coverage",
+      "reopen_recommendation"
+    ],
+    "rule": "Even a complete control pass cannot validate these policy assumptions; inspect them before attributing later failures to the model.",
+    "status": "unvalidated_on_natural_footage"
+  },
+  "decision_sha256": "41bdf25d040a8f2917a9993137fa632bcdb6e59b920ecc5d1dad22c598a3b570",
+  "historical_gate": "Grok542 remains reject; this is a new contract, not rescoring",
+  "model_calls": 0,
+  "original_vectors_preserved": true,
+  "parent_freeze_sha256": "87bd835016fe83e74bcddbb27ffc2cbe13aecd8784b293d8f71aaf78d01a6ac3",
+  "pixel_proof": {
+    "A-after.png": {
+      "changed_outside_foreground_union": 0,
+      "changed_pixels": 83860,
+      "visually_inspected": true
+    },
+    "C-after.png": {
+      "changed_outside_foreground_union": 0,
+      "changed_pixels": 75696,
+      "visually_inspected": true
+    }
+  },
+  "prospective_vector_change": "A has no stable stationary anchor after foreground translation and background replacement; new ADR requires unclear. All other vectors retained. No old record changed.",
+  "schema_sha256": "5f0f34a8fe3000f3ff92a0baae6f88f9e43255094e05d898eca677a36c14f32d",
+  "source_sha256": "89a065d9af9aad233e938ea28eb7d8c3da2f493d23ba76ccfb99cbb905970674",
+  "state": "prospective_awaiting_blind_validation",
+  "stop": "Any blind mismatch or ambiguity rejects this diagnostic; no relabeling/redraw/retry."
+}

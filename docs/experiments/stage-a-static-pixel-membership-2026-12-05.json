@@ -1,0 +1,19 @@
+{
+  "review_seconds": 257.6,
+  "review_request_sha256": "d01f735f675e43d33b57f1660de6e2a32d71dac62ba56bd7cb75f71560679db6",
+  "static_image_sha256": "e001ed01ad9b1df5ea3ed28d0a5389a153de31a249d83b826799f9da75068c25",
+  "all_six_static_files_verified": true,
+  "matching_existing_pixel_rows": [
+    1,
+    2,
+    3
+  ],
+  "matching_tensor_sha256": "b7a914cd58d8b4a7fe97b9acb6b1ba9cb569d0746840450d4612d80fc96de694",
+  "all_three_measured_tensors_identical": true,
+  "p99": 0.0062056779861450195,
+  "criterion": 0.03,
+  "shared_entry": "StageAResolvedMedia.resolve -> CGImage -> CIImage(cgImage:)",
+  "pixel_source_hashes_verified": true,
+  "generation_source_hashes_verified": true,
+  "scope": "Existing three repeated frame tensors verified; does not claim six per-row runtime neural tensors were saved. No new comparator or inference executed."
+}

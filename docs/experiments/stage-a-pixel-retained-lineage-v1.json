@@ -1,0 +1,28 @@
+{
+  "v1": {
+    "rows_hashed": 7,
+    "result_sha256": "7fadd08c8de38ddbcd4322b7536384110d8ed449cd6c51678720e04a00dfb3ea",
+    "manifest_sha256": "d5059d8fc928cf820e62283c68845e2d7c8556b80bb19dcf466ce4c41af24b87"
+  },
+  "v2": {
+    "rows_hashed": 7,
+    "result_sha256": "1c6d91dc98a1a158467350b11e8cb97ae3797fbd4be41906011e8782358ba8e4",
+    "manifest_sha256": "691e4eea529b1bc5ca250f3e97169f374e791483bce2c0e52bdc08e0dfd16edb"
+  },
+  "frame-default": {
+    "byte_identical": true,
+    "sha256": "384fbf61c9902d04bdb94f86f8bbaba3215bdefd9d92650cd75066ccfda0714f"
+  },
+  "frame-pillow": {
+    "byte_identical": true,
+    "sha256": "b7a914cd58d8b4a7fe97b9acb6b1ba9cb569d0746840450d4612d80fc96de694"
+  },
+  "gray-default": {
+    "byte_identical": true,
+    "sha256": "a6155fa12bd0b48e2312314fb78e7ba64bdf2e7517d83ce528b35fbed357ba55"
+  },
+  "gray-pillow": {
+    "byte_identical": true,
+    "sha256": "60fd592166f0073336ac948bdbf70b82cdc504b062f59d7c841cbc15508beca0"
+  }
+}

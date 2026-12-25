@@ -1,0 +1,22 @@
+{
+  "accepted_findings": [
+    "One paragraph simultaneously changes multiple definitions; it cannot identify independence wording as the cause of any change.",
+    "One-factor controls cannot exclude setting-conditioned nuisance suppression.",
+    "Existing nuisance field expectations need explicit provenance, not ad hoc acceptance after outputs."
+  ],
+  "candidate_inference_calls": 0,
+  "claude_required": false,
+  "corrected_findings": [
+    "Fixed foreground occlusion is not changed occlusion. Existing scene changes only background outside the identical opaque foreground mask. Reviewer did not see images or vectors, so its claim that the new text requires foreground present on that scene is unsupported.",
+    "Binder allows no_semantic_change with viewpoint/foreground present whenever participant configuration is same; those fields only become necessary when participant configuration changes."
+  ],
+  "elapsed_seconds": 173.5,
+  "local_control_findings": "See stage-a-observer-control-inspection-v1.json. Near-identical rotation is not a sound viewpoint-positive oracle; foreground-positive and mixed controls missing.",
+  "model": "grok-4.7[context=256k,reasoning_effort=high,fast=true]",
+  "parent_decision": "reject_before_inference",
+  "reason": "Parent accepts overall rejection on independently verified design/coverage grounds; no outcome disagreement requires arbitration.",
+  "request_sha256": "2b1ff22e43311d89d6b81e8d11d304430fa71fad1ee9a31dc0a1b58e732de250",
+  "review_decision": "reject",
+  "review_result_sha256": "23db567fc7022e26c177b119038f1e8d1d62c59878aa645650c3c4aecb59d1e8",
+  "tool_seen": false
+}

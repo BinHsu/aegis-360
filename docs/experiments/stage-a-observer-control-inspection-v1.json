@@ -1,0 +1,24 @@
+{
+  "distinct_landmarks": {
+    "changed_pixels": 187174,
+    "cyclic_permutation_exact": true,
+    "image_sha256s": [
+      "58c1b3314f043279eefc3ff989f9ea3ee3acb3557009bcc996a8c62ec4f034a3",
+      "7ab98d525fd8a153d3fd90ca5d4cf58d5b2ddfc9cdf32eac25514f7500ec48a3"
+    ],
+    "pixels": 518400,
+    "visual_observation": "Mountain/tree/house/water tiles cyclically permute; distinct-view ordering diagnostic, not physical camera-motion ground truth."
+  },
+  "foreground_positive": "No dedicated foreground-positive control found in existing Stage A control generators. Current pilot cannot establish preservation of foreground-positive sensitivity.",
+  "model_calls": 0,
+  "near_identical_tiles": {
+    "changed_pixels": 912,
+    "cyclic_permutation_exact": true,
+    "image_sha256s": [
+      "38df502d0f1506bde9ee57b6a3b992f36c7f2e6670e7806bd76b55c2fbf1b16c",
+      "0883aa6313622039cf794f3a1335e2412284a394ab0c39588016eadbb52c53d8"
+    ],
+    "pixels": 518400,
+    "visual_observation": "Only small dark floor dots move; room structure remains fixed; reject as viewpoint-positive oracle."
+  }
+}
