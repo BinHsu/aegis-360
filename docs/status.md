@@ -186,14 +186,12 @@ specific directing question. No new video is currently awaiting owner review.
 
 ## Next action
 
-Zero-inference A/D investigation (intents986,238): the binder is faithful and two
-independent blind observers (Claude, Grok4.7) match the frozen D/A expectations, so
-the 4B misperceived D/A (synthetic panels). 8B: v1/v2 B hard-stopped on the 5 GiB swap
-stop; v3 (8 GiB stop) ran B,C,D,A once: B,C abstain (expected no_semantic_change), D
-matches, A misses like the 4B; 1/4 class matches vs 4B 2/4. Image path: the 48 px shift
-survives the processor (776/2040 patches differ), so geometry is not the cause.
-Decoder replay: D/A values were free enum choices, not forced; logits differ but
-margins are small and foreground is inverted in D/A (4B right on B/C): the model
-responds weakly. Not a Stage A pass. The held-out 2x2 set (docs/design/stage-a-factorial-heldout-v1.md) was run once on corrected 4B (40/40, seal 979efe19..., pre-registered verdict H2: foreground detection insensitive; F1B0 2/8 and F1B1 0/8 correct; F0B0 also only 1/8; p_same .19, p_repl .38, Fisher .94; diagnostic only, ADR0012 retained). Do not rerun
-4B/8B calls or code355. ADR0012, label or threshold changes stay with the owner. No
-inference or external review is running; no publication is authorized.
+Prior 4B, 8B and v1 held-out 2x2 diagnostics are consumed and must not be rerun; none is
+a Stage A pass (held-out verdict H2, seal 979efe19..., ADR0012 retained). The binder is
+faithful and the image shift reaches the model, which responds weakly.
+
+2026-12-25: a v2 observation contract (ten fields, derived status) and a draft
+duplicate-free v2 held-out set exist, verified without inference. The set is unfrozen:
+the F1B1 ghost patch, near-duplicates and the run design need owner decisions first. See
+`docs/handoff/current.md` and `docs/design/stage-a-factorial-heldout-v2.md`. ADR0012,
+label or threshold changes stay with the owner. No publication is authorized.

@@ -1,0 +1,193 @@
+"""Draft v2 factorial generator: phase width, PNG dedupe, bounded re-seed."""
+
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+
+def load(name):
+    path = Path(__file__).resolve().parents[1] / 'scripts' / name
+    spec = importlib.util.spec_from_file_location(name[:-3], path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+GEN = load('prepare_stage_a_factorial_heldout_v2.py')
+V1 = GEN.V1
+V1_RECORDS = GEN.load_v1_records()
+V1_HASHES = {record[side] for record in V1_RECORDS for side in ('early', 'late')}
+
+
+def snapped_background(name, ox, oy):
+    """The v1 defect: any checker offset collapses to a 17-value phase."""
+    if name == 'checker':
+        return V1.paint_background(name, (ox + oy) % 17)
+    return GEN._background(name, ox, oy).copy()
+
+
+def distinct(images):
+    return len({image.tobytes() for image in images})
+
+
+def kinds(violations):
+    return {item['kind'] for item in violations}
+
+
+def named(violations, kind):
+    return sorted(item['cases'] for item in violations if item['kind'] == kind)
+
+
+def pick(cell, background, stratum=False):
+    return [params for params in V1.build_plan(GEN.MASTER_SEED)
+            if params['cell'] == cell and params['stratum'] is stratum
+            and params['early_background'] == background]
+
+
+class HeldoutFactorialV2Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # The whole flow once, from the plan to the re-read files, off T7.
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.stage = Path(cls.tmp.name) / 'draft'
+        cls.summary = GEN.generate(cls.stage)
+        cells = {params['internal_id']: params['cell']
+                 for params in V1.build_plan(GEN.MASTER_SEED)}
+        permutation = GEN.json.loads(
+            (cls.stage / 'private/permutation.json').read_bytes())
+        cls.assignment = permutation['opaque_to_internal']
+        cls.records = GEN.disk_records(
+            cls.stage / 'blind-snapshot', cls.assignment, cells)
+
+    def test_v1_checker_has_two_patterns_and_v2_has_the_full_period(self):
+        self.assertEqual(
+            distinct(V1.paint_background('checker', phase) for phase in range(17)), 2)
+        width, height = GEN.PERIODS['checker']
+        self.assertEqual((width, height), (60, 60))
+        offsets = [(x, y) for x in range(width) for y in range(height)]
+        # A (30, 30) shift maps the parity pattern onto itself: 3600 / 2.
+        self.assertEqual(
+            distinct(GEN.draw_background('checker', x, y) for x, y in offsets), 1800)
+        self.assertEqual(
+            distinct(snapped_background('checker', x, y) for x, y in offsets[:60]), 2)
+        origin = GEN.draw_background('checker', 0, 0).tobytes()
+        self.assertEqual(GEN.draw_background('checker', 60, 0).tobytes(), origin)
+        self.assertEqual(GEN.draw_background('checker', 0, 60).tobytes(), origin)
+        self.assertNotEqual(GEN.draw_background('checker', 30, 0).tobytes(), origin)
+
+    def test_every_background_is_v1_art_with_every_offset_distinct(self):
+        for name, (width, height) in GEN.PERIODS.items():
+            with self.subTest(name):
+                self.assertEqual(GEN.draw_background(name, 0, 0).tobytes(),
+                                 V1.paint_background(name, 0).tobytes())
+                if name not in ('checker', 'kiln'):
+                    self.assertEqual(distinct(
+                        GEN.draw_background(name, x, y)
+                        for x in range(width) for y in range(height)), width * height)
+
+    def test_dedupe_rejects_the_frozen_v1_set(self):
+        violations = GEN.dedupe_violations(V1_RECORDS)
+        self.assertEqual(kinds(violations), {'duplicate_pair', 'shared_png'})
+        self.assertEqual(named(violations, 'duplicate_pair'), [['c17', 'c29']])
+        self.assertEqual(named(violations, 'shared_png'), [
+            ['c01', 'c02', 'c06', 'c22'], ['c14', 'c20'],
+            ['c17', 'c29'], ['c18', 'c40'],
+        ])
+
+    def test_full_v2_set_is_clean_on_disk(self):
+        self.assertEqual(len(self.records), 40)
+        self.assertEqual(GEN.dedupe_violations(self.records, V1_HASHES), [])
+        hashes = {record[side] for record in self.records for side in ('early', 'late')}
+        self.assertEqual(len(hashes), 70)
+        self.assertEqual(len({(r['early'], r['late']) for r in self.records}), 40)
+        self.assertFalse(hashes & V1_HASHES)
+        self.assertEqual(self.summary['verified_cases'], 40)
+        self.assertEqual(self.summary['max_displacement_error_px'], 0)
+        self.assertLessEqual(self.summary['max_replaced_fraction_error'], 0.02)
+        for cell in V1.CELLS:
+            self.assertEqual(self.summary['counts'][cell], {'main': 8, 'stratum_s': 2})
+        self.assertEqual(V1.CHECK.snapshot_violations(self.stage / 'blind-snapshot'), [])
+        with self.assertRaises(FileExistsError):
+            GEN.generate(self.stage)
+
+    def test_second_render_gives_the_same_hashes(self):
+        GEN._background.cache_clear()
+        V1._background.cache_clear()
+        cases = GEN.json.loads(
+            (self.stage / 'private/verification.json').read_bytes())['cases']
+        by_id = {params['internal_id']: params
+                 for params in V1.build_plan(GEN.MASTER_SEED)}
+        for case in cases:
+            images = GEN.render_case({**by_id[case['internal_id']], 'seed': case['seed']})
+            self.assertEqual(
+                [V1.sha256_bytes(V1.png_bytes(image)) for image in images],
+                [case['early_sha256'], case['late_sha256']], case['internal_id'])
+
+    def test_duplicated_case_is_caught_and_bound_fails_closed(self):
+        first, second = pick('F0B0', 'checker')
+        copied = {**second, 'seed': first['seed']}
+        with self.assertRaises(GEN.DedupeError) as caught:
+            GEN.produce([first, copied], V1_HASHES, max_reseeds=0)
+        reasons = caught.exception.reseed_log[-1]['reasons']
+        self.assertEqual(kinds(reasons), {'duplicate_pair', 'shared_png'})
+        self.assertEqual(named(reasons, 'duplicate_pair'),
+                         [[first['internal_id'], second['internal_id']]])
+        produced, log = GEN.produce([first, copied], V1_HASHES)
+        self.assertEqual([item['attempt'] for item in log], [0])
+        self.assertEqual(produced[1]['params']['reseed_of'], first['seed'])
+        self.assertEqual(produced[1]['params']['seed'], first['seed'] + 1)
+        injected = self.records + [{**self.records[0], 'case_id': 'c41'}]
+        self.assertEqual(named(GEN.dedupe_violations(injected), 'duplicate_pair'),
+                         [[self.records[0]['case_id'], 'c41']])
+
+    def test_snapped_checker_put_back_is_rejected(self):
+        with mock.patch.object(GEN, 'paint_background', snapped_background):
+            with self.assertRaises(GEN.DedupeError) as caught:
+                GEN.produce(pick('F0B0', 'checker', stratum=True)
+                            + pick('F1B0', 'checker', stratum=True)
+                            + pick('F0B0', 'checker'), V1_HASHES, max_reseeds=3)
+        # Every seed of the last case repeats an accepted or a frozen v1 image.
+        last = caught.exception.reseed_log[-4:]
+        self.assertEqual([item['attempt'] for item in last], [0, 1, 2, 3])
+        self.assertEqual(len({item['internal_id'] for item in last}), 1)
+        for item in last:
+            self.assertTrue(kinds(item['reasons']) <= {
+                'duplicate_pair', 'shared_png', 'forbidden_png'}, item)
+
+    def test_early_equal_late_only_in_f0b0(self):
+        still = {**pick('F1B0', 'quarry')[0], 'shift_px': 0}
+        with self.assertRaises(GEN.DedupeError) as caught:
+            GEN.produce([still], V1_HASHES, max_reseeds=1)
+        self.assertEqual([kinds(item['reasons']) for item in caught.exception.reseed_log],
+                         [{'early_late_equal'}] * 2)
+        moved = {'case_id': 'c01', 'cell': 'F0B0', 'early': 'a', 'late': 'b'}
+        self.assertEqual(kinds(GEN.dedupe_violations([moved])), {'early_late_differ'})
+        self.assertEqual(kinds(GEN.dedupe_violations([moved], {'b'})),
+                         {'early_late_differ', 'forbidden_png'})
+
+    def test_exhausted_generate_writes_no_snapshot(self):
+        stage = Path(self.tmp.name) / 'exhausted'
+        error = GEN.DedupeError('exhausted', [{'attempt': 0}])
+        with mock.patch.object(GEN, 'produce', side_effect=error):
+            with self.assertRaises(GEN.DedupeError):
+                GEN.generate(stage)
+        self.assertEqual(list(stage.rglob('*.png')), [])
+        self.assertFalse((stage / 'blind-snapshot').exists())
+        self.assertTrue(GEN.json.loads(
+            (stage / 'private/reseed-log.json').read_bytes())['exhausted'])
+
+    def test_v2_does_not_alter_v1_output(self):
+        fresh = load('prepare_stage_a_factorial_heldout.py')
+        self.assertEqual(V1.phase_for(20, 0, 'identical'), 3)
+        params = next(item for item in fresh.build_plan() if item['internal_id'] == 'm01')
+        frozen = next(item for item in V1_RECORDS if item['case_id'] == 'c17')
+        for module in (fresh, V1):
+            early, _late = module.render_case(params)
+            self.assertEqual(V1.sha256_bytes(V1.png_bytes(early)), frozen['early'])
+
+
+if __name__ == '__main__':
+    unittest.main()
