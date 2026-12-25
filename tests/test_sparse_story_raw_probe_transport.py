@@ -1492,20 +1492,104 @@ class RawProbeTransportHostTests(unittest.TestCase):
                     except ProcessLookupError:
                         pass
 
-    def test_term_ignoring_probe_is_killed_after_grace(self):
+    def test_native_timeout_gates_policy_escalates_reaps_and_blocks_publication(self):
+        from aegis360 import sparse_story_raw_probe_transport as transport
+        from aegis360 import sparse_story_private_run_publication as publication
+        from tests.test_sparse_story_private_run_publication import _portable_receipt
+
         with self.context() as context:
+            candidate = context.candidate
+            policy = candidate._policy_bytes()
+            suffix = ("--aegis-synthetic-case", "term_ignore_kill", "--")
+            ledger = transport._NativeLaunchLedger(candidate)
+            signals = []
+            sent = bytearray()
+            killpg, write, getsid = os.killpg, os.write, os.getsid
+            session_seen = False
+            observations = 0
+
+            def observe_session(pid):
+                nonlocal session_seen, observations
+                observations += 1
+                # Force one negative observation even on a very fast host.
+                if observations == 1:
+                    return getsid(0)
+                sid = getsid(pid)
+                session_seen = sid == pid
+                return sid
+
+            def transfer(fd, data):
+                pid = ledger._event._process.pid
+                self.assertTrue(session_seen)
+                self.assertEqual((os.getpgid(pid), getsid(pid)), (pid, pid))
+                # Exercise partial policy writes through the actual pipe.
+                count = write(fd, data[:1024])
+                sent.extend(data[:count])
+                return count
+
+            def signal_group(pid, sig):
+                process = ledger._event._process
+                self.assertEqual(pid, process.pid)
+                if sig:
+                    self.assertIsNone(process.returncode)
+                    signals.append((sig, time.monotonic_ns()))
+                return killpg(pid, sig)
+
+            grace = 100_000_000
+            with mock.patch.object(transport, "_TIMEOUT_NS", 1_000_000_000), \
+                    mock.patch.object(transport, "_GRACE_NS", grace), \
+                    mock.patch.object(os, "getsid", side_effect=observe_session), \
+                    mock.patch.object(os, "write", side_effect=transfer), \
+                    mock.patch.object(os, "killpg", side_effect=signal_group):
+                capture = _run_native_process(candidate, suffix,
+                    postvalidate=candidate._binding_bytes, request_bytes=b"",
+                    launch_ledger=ledger)
+            self.assertEqual(sent, len(policy).to_bytes(8, "big") + policy)
+            self.assertEqual(capture.stdout, b"ready\n")
+            self.assertFalse(capture.completed)
+            self.assertEqual(capture.transport_failure_flags, ("returncode", "timeout"))
+            self.assertEqual(capture.returncode, -signal.SIGKILL)
+            self.assertEqual([sig for sig, _ in signals[:2]],
+                [signal.SIGTERM, signal.SIGKILL])
+            # The transport samples its clock before entering the signal
+            # wrapper. Allow 5 ms for dispatch jitter at the two observations.
+            self.assertGreaterEqual(signals[1][1] - signals[0][1], grace - 5_000_000)
+            self.assertTrue(capture.group_gone)
+            pid = ledger._event._process.pid
+            with self.assertRaises(ChildProcessError):
+                os.waitpid(pid, os.WNOHANG)
+            with self.assertRaises(ProcessLookupError):
+                killpg(pid, 0)
+
+            # Even granting the portable receipt double a successful rebuild,
+            # the publisher must independently reject the timed-out capture.
+            owner = publication._OwnedPrivateRunRoot(context.outside.root.parent)
+            receipt = _portable_receipt()
+            receipt._capture = capture
+            with mock.patch.object(publication, "_rebuild_private_synthetic_run_receipt",
+                    return_value=receipt.bytes), mock.patch.object(publication,
+                    "_publish_private_pair") as publish:
+                with self.assertRaisesRegex(ValueError, "not successful raw output"):
+                    owner.publish_once(receipt=receipt, frozen_row={})
+            publish.assert_not_called()
+            owner.revalidate_empty()
+
+    def test_term_ignoring_probe_and_descendant_are_killed_after_grace(self):
+        with self.context() as context:
+            # The sandbox may deny fork. Exercise group teardown separately
+            # with an owned substitute launcher and its pipe-holding child.
             script = ("import os,signal,time\n"
+                "os.setsid()\n"
                 "signal.signal(signal.SIGTERM, signal.SIG_IGN)\n"
-                "os.write(1,b'ready\\n')\n"
-                "time.sleep(30)\n")
+                "if os.fork() == 0:\n"
+                " os.write(1,b'child-ready\\n')\n"
+                "time.sleep(5)\n")
             real_popen = subprocess.Popen
             owned = []
 
-            def launch_ignore_term(_argv, **_kwargs):
-                process = real_popen([sys.executable, "-c", script],
-                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE, close_fds=True,
-                    start_new_session=True)
+            def launch_ignore_term(_argv, **kwargs):
+                self.assertIs(kwargs["start_new_session"], False)
+                process = real_popen([sys.executable, "-c", script], **kwargs)
                 owned.append(process)
                 return process
 
@@ -1518,7 +1602,10 @@ class RawProbeTransportHostTests(unittest.TestCase):
                         50_000_000):
                     capture = _run_raw_probe(context)
                 self.assertFalse(capture.completed)
-                self.assertEqual(capture.stdout, b"ready\n")
+                self.assertEqual(capture.stdout, b"child-ready\n")
+                self.assertIn("timeout", capture.transport_failure_flags)
+                self.assertNotIn("cleanup", capture.transport_failure_flags)
+                self.assertTrue(capture.group_gone)
                 self.assertEqual(capture.returncode, -signal.SIGKILL)
                 with self.assertRaises(ProcessLookupError):
                     os.killpg(owned[0].pid, 0)

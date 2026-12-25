@@ -1,3 +1,4 @@
+import select
 import socket
 import sys
 import tempfile
@@ -41,8 +42,15 @@ class ProbeListenerTests(unittest.TestCase):
                     host, port = (("127.0.0.1", proof.ipv4_port) if kind == "ipv4"
                                   else ("::1", proof.ipv6_port))
                     connection = socket.create_connection((host, port), timeout=5)
-                with connection, self.assertRaisesRegex(ValueError, "accepted"):
-                    proof.revalidate()
+                with connection:
+                    # A TCP connect can return before the local accept queue
+                    # becomes readable. Deliver the stimulus before sampling it.
+                    listener = next(s for s in proof.sockets
+                                    if s.family == connection.family)
+                    readable, _, _ = select.select([listener], [], [], 5)
+                    self.assertEqual(readable, [listener])
+                    with self.assertRaisesRegex(ValueError, "accepted"):
+                        proof.revalidate()
 
     def test_replaced_unix_path_is_preserved_on_close(self):
         proof = self.listeners()

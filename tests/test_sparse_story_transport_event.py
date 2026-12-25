@@ -1,6 +1,8 @@
 """Native Popen event and one-shot ledger checks without policy authority."""
 
+import fcntl
 import os
+import signal
 import sys
 import tempfile
 import unittest
@@ -39,7 +41,7 @@ class NativeLaunchEventTests(unittest.TestCase):
         self.ledger = _NativeLaunchLedger(self.candidate)
         self.proof = _Proof()
 
-    def run_capture(self, *, ledger=None):
+    def run_capture(self, *, ledger=None, postvalidate=lambda: None):
         # The child becomes its own group before writing. This exercises the
         # real Popen, pipe, group teardown and returned-capture path.
         code = ("import os,sys,time; os.setsid(); "
@@ -51,8 +53,58 @@ class NativeLaunchEventTests(unittest.TestCase):
                 "._retained_launch_spec", return_value=spec):
             return _run_native_process(self.candidate,
                 self.SUFFIX,
-                postvalidate=lambda: None, request_bytes=b"",
+                postvalidate=postvalidate, request_bytes=b"",
                 launch_ledger=ledger or self.ledger)
+
+    def test_final_cleanup_does_not_close_reused_policy_descriptor(self):
+        reused = []
+
+        def reuse_closed_writer():
+            # F_DUPFD selects an unused descriptor without replacing a live one.
+            writer_fd = write.call_args.args[0]
+            fd = fcntl.fcntl(self.root_fd, fcntl.F_DUPFD, writer_fd)
+            reused.append(fd)
+            self.assertEqual(fd, writer_fd)
+
+        with mock.patch.object(os, "write", wraps=os.write) as write:
+            capture = self.run_capture(postvalidate=reuse_closed_writer)
+        self.assertTrue(capture.completed)
+        try:
+            self.assertTrue(os.path.samestat(os.fstat(reused[0]), os.fstat(self.root_fd)))
+        finally:
+            try:
+                os.close(reused[0])
+            except OSError:
+                pass
+
+    def test_session_observed_after_timeout_cannot_reopen_policy_writer(self):
+        # Model a delayed session observation and a lost initial TERM. The
+        # real child calls setsid and must still be reaped without any write.
+        getpgid, kill = os.getpgid, os.kill
+        term_sent = False
+
+        def signal_child(pid, sig):
+            nonlocal term_sent
+            if sig == signal.SIGTERM:
+                term_sent = True
+                return
+            kill(pid, sig)
+
+        def observe_group(pid):
+            return getpgid(pid) if term_sent else os.getpgrp()
+
+        with mock.patch("aegis360.sparse_story_raw_probe_transport._TIMEOUT_NS", 1), \
+                mock.patch.object(os, "kill", side_effect=signal_child), \
+                mock.patch.object(os, "getpgid", side_effect=observe_group), \
+                mock.patch.object(os, "write", wraps=os.write) as write:
+            capture = self.run_capture()
+        self.assertTrue(term_sent)
+        write.assert_not_called()
+        self.assertFalse(capture.completed)
+        self.assertTrue(capture.group_gone)
+        self.assertIn("timeout", capture.transport_failure_flags)
+        self.assertIn("policy_transfer", capture.transport_failure_flags)
+        self.assertNotIn("group_verification", capture.transport_failure_flags)
 
     def test_real_popen_event_binds_exact_capture_and_mode(self):
         capture = self.run_capture()
