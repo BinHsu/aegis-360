@@ -3,6 +3,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 from fractions import Fraction
 from pathlib import Path
 import sys
@@ -13,6 +14,11 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / 'scripts'))
 import audit_stage_a_factorial_heldout_run as audit
 import prepare_stage_a_factorial_heldout_run as prepare
+
+# Only an absent external data root skips. With the root mounted, missing or
+# damaged frozen artifacts must still fail.
+needs_data_root = unittest.skipUnless(
+    os.path.isdir(audit.ROOT), f'external data root {audit.ROOT} is not mounted')
 
 
 def mini_freeze(order=None):
@@ -152,6 +158,7 @@ def fg_rows(cell, count, correct_count, expected):
 
 
 class HeldoutRunTests(unittest.TestCase):
+    @needs_data_root
     def test_packet_matches_diagnostic_layout(self):
         frozen = audit.load_freeze()
         gate_bytes = audit.GATE.read_bytes()

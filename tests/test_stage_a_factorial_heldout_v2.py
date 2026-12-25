@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from unittest import mock
 
+from PIL import features
+
 
 def load(name):
     path = Path(__file__).resolve().parents[1] / 'scripts' / name
@@ -184,6 +186,12 @@ class HeldoutFactorialV2Tests(unittest.TestCase):
         self.assertEqual(V1.phase_for(20, 0, 'identical'), 3)
         params = next(item for item in fresh.build_plan() if item['internal_id'] == 'm01')
         frozen = next(item for item in V1_RECORDS if item['case_id'] == 'c17')
+        self.assertEqual(*(module.render_case(params)[0].tobytes()
+                           for module in (fresh, V1)))
+        # The frozen hashes cover PNG bytes deflated by classic zlib. PyPI
+        # Pillow wheels bundle zlib-ng, which packs equal pixels differently.
+        if features.check_feature('zlib_ng'):
+            self.skipTest('frozen v1 PNG hashes need Pillow built with classic zlib')
         for module in (fresh, V1):
             early, _late = module.render_case(params)
             self.assertEqual(V1.sha256_bytes(V1.png_bytes(early)), frozen['early'])

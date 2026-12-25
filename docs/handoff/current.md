@@ -70,6 +70,8 @@ mapping, checker and freezes are hash-pinned and unchanged; v2 is new files.
 - v2 draft set re-hashed from disk: 40 cases, 70 distinct PNGs, none shared
   across cases, none from v1; pixel verifier passes 40/40; one re-seed used.
 - 208 Stage A tests pass, zero skips (Swift emit test runs on macOS only, not CI).
+- CI portability, local simulation only: CI installs Pillow 12.2.0; three tests skip
+  without the external disk; one frozen-PNG-hash test skips on zlib-ng Pillow wheels.
 
 ## Rejected
 

@@ -1,6 +1,7 @@
 """The held-out freeze verifier recomputes hashes and rejects tampered inputs."""
 
 import importlib.util
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -18,8 +19,15 @@ def load():
 
 FREEZE = load()
 
+# Only an absent external data root skips. With the root mounted, missing or
+# damaged frozen artifacts must still fail.
+DATA_ROOT = FREEZE.STAGE.parents[1]
+needs_data_root = unittest.skipUnless(
+    os.path.isdir(DATA_ROOT), f'external data root {DATA_ROOT} is not mounted')
+
 
 class HeldoutFreezeTests(unittest.TestCase):
+    @needs_data_root
     def test_verifier_recomputes_hashes_and_run_order(self):
         document = FREEZE.verify()
         self.assertEqual(document['status'], 'frozen_unrun')
@@ -43,6 +51,7 @@ class HeldoutFreezeTests(unittest.TestCase):
             __import__('hashlib').sha256(FREEZE.FREEZE_PATH.read_bytes()).hexdigest(),
         )
 
+    @needs_data_root
     def test_one_png_byte_fails_the_verifier(self):
         with tempfile.TemporaryDirectory() as tmp:
             copy = Path(tmp) / 'blind-snapshot'
