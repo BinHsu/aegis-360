@@ -218,8 +218,9 @@ def _run_native_process(candidate, suffix, *, postvalidate, allowed=None,
     launch_ledger.assert_available(candidate)
     mode = _native_mode(suffix)
     read_fd, write_fd = os.pipe()
-    os.set_blocking(write_fd, False)
-    try: spec = _retained_launch_spec(candidate, suffix, read_fd)
+    try:
+        os.set_blocking(write_fd, False)
+        spec = _retained_launch_spec(candidate, suffix, read_fd)
     except BaseException:
         os.close(read_fd)
         os.close(write_fd)
@@ -248,12 +249,15 @@ def _run_native_process(candidate, suffix, *, postvalidate, allowed=None,
     started = time.monotonic_ns()
 
     def close_writer():
-        nonlocal writer_open
+        nonlocal writer_open, write_fd
+        if write_fd < 0:
+            return
         if writer_open:
             try: selector.unregister(write_fd)
             except KeyError: pass
             writer_open = False
-        try: os.close(write_fd)
+        fd, write_fd = write_fd, -1
+        try: os.close(fd)
         except OSError: pass
 
     def close_stdin():
@@ -308,7 +312,9 @@ def _run_native_process(candidate, suffix, *, postvalidate, allowed=None,
                                       and os.getsid(process.pid) == process.pid)
                 except ProcessLookupError:
                     pass
-                if group_verified:
+                # A late session observation still permits group teardown,
+                # but timeout irrevocably closes the policy channel.
+                if group_verified and term_at is None:
                     selector.register(write_fd, selectors.EVENT_WRITE, "policy")
                     writer_open = True
             if now - started >= _TIMEOUT_NS and term_at is None:
@@ -325,6 +331,7 @@ def _run_native_process(candidate, suffix, *, postvalidate, allowed=None,
                 break
             for key, _ in selector.select(0.01):
                 if key.data == "stdin":
+                    if not stdin_open: continue
                     try: count = os.write(key.fd, input_view[input_transferred:])
                     except BlockingIOError: continue
                     except (BrokenPipeError, OSError):
@@ -335,6 +342,7 @@ def _run_native_process(candidate, suffix, *, postvalidate, allowed=None,
                         close_stdin()
                     continue
                 if key.data == "policy":
+                    if not writer_open: continue
                     try: count = os.write(write_fd, transfer[transferred:])
                     except BlockingIOError: continue
                     except (BrokenPipeError, OSError):

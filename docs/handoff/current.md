@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-12-26T13:33:00+08:00
+Updated: 2026-12-26T14:51:00+08:00
 Repository: aegis-360
 Branch: agent/issue-2
-Baseline commit: facba7f
-Remote status: Draft PR #4 for #2 incorporates main 7a2ef95. Verify CI on the latest head.
-Working tree at checkpoint: synthetic v2 generator, offline runner, tests and reports. Preserve untracked scripts/run_cursor_acp_text_review.py and the separate uncommitted AGENTS.md reload rule.
+Baseline commit: 691caf3
+Remote status: PR #3 merged at 691caf3. Draft PR #4 for #2 is under revision.
+Working tree at checkpoint: merging main and preparing paired v2 controls.
 
 ## Objective
 
@@ -16,12 +16,21 @@ Claude only sufficiently reasoned adjudication of substantive disagreement.
 Owner clarified369 binds this Stage A intent; retain route/data/cost guardrails,
 isolated hashed snapshots and per-run receipts. No remote publication authority.
 
+For #1, cancel policy delivery permanently on timeout and refuse publication.
+
 ## Last completed milestone
 
 Issue #2 adds synthetic QA, an offline callback/replay runner and a v2
 failure binder. Replay retains earlier observations on a bad capture and
 reports the affected packet separately from model failures. See
 docs/experiments/stage-a-factorial-heldout-v2/ for draft evidence.
+The coordinator requires both PGID and SID ownership. Late ownership after
+timeout enables group cleanup without registering the closed writer again.
+
+Handoff validator on pull requests (2026-12-26): CI checks out a detached merge
+commit, so the Branch check could never pass there. It now reads GITHUB_HEAD_REF,
+accepts an inherited checkpoint on main after a merge, and requires a pull
+request's baseline to be on its base branch. See docs/handoff/README.md.
 
 Task 1103 Option C, zero model inference (2026-12-25):
 
@@ -44,6 +53,17 @@ Stage A work through facba7f is on origin/main. v1 grammar, schema, binder, gene
 mapping, checker and freezes are hash-pinned and unchanged; only v2 changes here.
 
 ## Verified
+
+All eight portable transport event tests passed. Substitute children caught
+both a bypassed SID check and removal of main-loop KILL in mutation tests.
+The delayed-session regression fails on facba7f with EBADF and passes
+with the writer fix. Both descriptor controls fail on the original implementation. Removing
+the SID check in a disposable export failed at the first policy write.
+Portable discovery on macOS 27.2.1 arm64, Python 3.14.11: 1,146 tests,
+90 skipped, no failures. The two host-enabled runs passed 129 and 22
+tests, including the 37-case rebuild. Use a process-local open-file limit
+of 8192. See docs/experiments/sparse-story-launcher-timeout.md for the
+launcher and substitute descendant boundaries. Handoff and diff checks pass.
 
 - Occlusion 4B: five probes pass, static pass, scene false nuisancefields;2/4 calls,
   repeats skipped, retained audit pass/candidate reject.
@@ -88,6 +108,8 @@ withdrew ablation. Vision GELU disagreement was adjudicated by Claude; proposed 
 
 ## Pending
 
+Match B0 and B1 displacement and late positions, then repeat visual QA.
+
 Original Stage A remains unpassed; six labels, schema, binder, thresholds and old
 failures stay unchanged. Semantic authority: ADR0012.
 
@@ -116,6 +138,10 @@ for observed status. Native integration, runtime sealing, a freeze and a new
 owner run intent remain outstanding.
 
 ## Next commands
+
+```sh
+python3 -m unittest tests.test_sparse_story_transport_event -v
+```
 
 ```sh
 python3 scripts/check_handoff.py
@@ -151,7 +177,7 @@ Relative to approved AEGIS_DATA_DIR:
 
 ## Active agents
 
-No agent is active. No model inference or external review is running.
+One local generator task delegated. No model inference or external review is running.
 
 ## Safety and claims
 

@@ -105,6 +105,7 @@ privacy-safe summaries when results exist.
   gates using exact pre-existing Old Ghost Road evidence.
 - `structural-chapter-blind-replication-v1-2026-09-06.md`: staged, label-free
   within-source replication beginning with a self-proving selection policy.
+- [Launcher timeout](sparse-story-launcher-timeout.md) covers cancellation, session checks and cleanup limits.
 - `sparse-story-semantic-successor-v1-2026-09-07.md`: model-neutral closed
   activity/context observations, deterministic nuisance-aware binding, bounded
   feasibility and four-source held-out gates after structural-score rejection.
