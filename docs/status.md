@@ -143,17 +143,17 @@ packets with 6:2 story/no-change classes, but minimum story score
 0.04363508 is below maximum no-change score 0.06806761. This descriptor is not a
 monotonic story-change ranker and grants no boundary, camera or render authority.
 
-The sparse story schema, binder, role-neutral projection and closed media-tree
-gate have executable coverage. The audited runner has bounded capture and
-retained asset proof; public invocation authority remains closed.
-The native launcher uses a bounded length-prefixed pipe and locally hashes
-the exact policy bytes before `sandbox-exec -p`; the unchanged synthetic matrix
-passed this transport on the host. The OS backend proof is explicitly limited to
-readonly/restricted APFS vnode facts and does not claim cryptographic SSV
-attestation or eliminate the pathname-exec gap. Its private retained proof now
-passes independent ABI/parser/identity audit. A private launcher/backend binding
-also passes lifecycle/provenance audit but public authority APIs remain closed.
-A registry-backed facade creates both proofs internally without caller-provided facts.
+The sparse-story facade owns retained runtime and backend proofs. Public
+proof-accepting APIs remain closed. OS evidence covers restricted read-only
+APFS vnode facts. SSV attestation and the pathname-exec gap remain open.
+The native launcher creates its session and hashes the bounded policy.
+The private coordinator derives launcher arguments from retained identities.
+It releases framed policy only after observing both group and session ownership.
+Timeout closes the writer permanently. The native synthetic test verifies
+TERM, KILL, reap and group absence. A substitute launcher exercises descendant
+cleanup, and a publication test double confirms refusal of failed output.
+This grants no capability receipt or token, model, media, camera, reorder or
+render authority.
 
 Three independent macOS reviews reject signed App Sandbox and a bare VM for
 the frozen v1 contract. Deprecated Seatbelt remains a host-bound feasibility
@@ -173,12 +173,13 @@ the planned output differs materially, preserves image quality, and answers a
 specific directing question. No new video is currently awaiting owner review.
 
 ## Verification
-- Local portable discovery on macOS 27.0.1: 947 tests, 97 skipped,
-  no errors. The installed SDK names the additional ARM64E_X1 slice; the
-  parser validates both slices, and the retained host proof passes. Native
-  invocation authority remains closed. See
-  `docs/experiments/sparse-story-os-backend-arm64e-x1-2026-10-18.md`.
-  Earlier host-gate and mutation evidence is retained in its experiment record.
+- Issue #1 on macOS 27.2.1 arm64, Python 3.14.11: portable discovery
+  ran 1,146 tests with 90 skips and no failures. Host-enabled runs passed
+  129 and 22 tests. Both baseline writer regressions and the SID mutation
+  failed as expected. See [transport evidence](experiments/sparse-story-launcher-timeout.md).
+  Draft PR #3 incorporates main at 7a2ef95. Descendant cleanup is covered
+  only by a substitute launcher. See also the earlier
+  [ARM64E_X1 backend audit](experiments/sparse-story-os-backend-arm64e-x1-2026-10-18.md).
 - The private retained session and ordered 37-case result pass native host gates;
   scheduled packet receipt/peers pass two host tests. Aggregate authority remains closed.
   Private 33-row capture rebuild, bundle trust rejection and fresh native
