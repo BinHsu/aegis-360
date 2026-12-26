@@ -5,7 +5,7 @@ freeze and results stay as recorded; v2 does not rescore them.
 
 - Generator: `scripts/prepare_stage_a_factorial_heldout_v2.py`
 - Tests: `tests/test_stage_a_factorial_heldout_v2.py`
-- Draft set: `outputs/issue2-final/` on the test host
+- Draft set: `outputs/offset-v2/` on the test host
 
 ## Why v2
 
@@ -41,17 +41,25 @@ images are shared by c01/c02/c06/c22, by c14/c20 and by c18/c40. The 40 cases ho
    engineering thresholds reject both the 1.78% quarry pair and the 1 px
    wave shift even though the latter changes 11% of pixels. They make no
    claim about perceptual independence. Retry seed + attempt up to eight times.
-4. B1 starts with the early sprite bounding rectangle and grows rectangular
-   rings, skipping late ink. This avoids tracing either silhouette. Within
-   each tile the budget is round(target × late background area). Measure
-   late background against a clean early plate reconstructed from the seed.
-   The vacated area counts in the denominator even in B0. B1 rejects even
-   one surviving old pixel there, independently of the 0.02 fraction tolerance.
+4. Pair each B1 movement trial with a stationary control of the same sprite
+   layout and replacement fraction. Use signed displacements of +32, −32,
+   +48, −64, −32, +32, −48, +64 px in main and +32, −32 px in stratum S.
+   Both sprites finish at half the signed displacement relative to their
+   original anchor. Only the moving sprite starts at the opposite endpoint.
+   Grow the repaint in rectangular rings around that opposite endpoint for
+   both arms, skipping late ink. This covers the full vacated footprint.
+   Match the entire late sprite and replacement masks, including clipped
+   rings. The earlier draft centered each patch on the early sprite, which
+   leaked motion through the late offset alone.
+5. Budget round(target × late background area) per tile. Measure against a
+   clean early plate reconstructed from the seed. Vacated pixels count in
+   the denominator even in B0. Reject any surviving old pixel there in B1
+   independently of the 0.02 fraction tolerance.
 
 ## Evidence and limits
 
-See [reports](../experiments/stage-a-factorial-heldout-v2/). Four reseeds
-removed three close pairs and one v1 overlap. All 40 passed, with 70 distinct
+See [reports](../experiments/stage-a-factorial-heldout-v2/). Two reseeds
+removed 1 px phase neighbors. All 40 passed, with 70 distinct
 rasters and 40 distinct pairs. Closest comparable early pair differed by 3.62%.
 Reproduce in a fresh directory with Python 3.14.11 and Pillow 12.2.0.
 
@@ -59,19 +67,29 @@ Reproduce in a fresh directory with Python 3.14.11 and Pillow 12.2.0.
 python3.14 scripts/prepare_stage_a_factorial_heldout_v2.py --output outputs/issue2-replay
 ```
 
-Two shuffled visual reads used opaque pairs. The implementer's side-by-side
-336×189 read matched 33/40, with seven foreground errors and no background
-errors. A separate reviewer saw only vertically aligned 304×171 pairs and
-matched 40/40. Both orders and judgments are in visual.json. Presentation
-and reviewer changed together, so this cannot isolate a layout effect.
-All ten F1B1 pairs lacked a visible old sprite outline. In c09 the brown
-pattern continues behind the translated kite. Remaining blue stripes are
-outside the repaint rectangle. Brown checker diamonds also occur in still
-controls. These reads cover two factors only. They do not certify full labels.
+The first shuffled read of vertically aligned 320×180 pairs matched 38/40.
+An independent blind read matched 40/40 on the same sheets. Both errors
+in the first read were foreground judgments. At native tile size the c40 stool
+moves 48 px left while the c18 kite stays fixed despite the green repaint.
+No visible old silhouette remained in the ten F1B1 pairs. In c09 brown
+dots fill the area left by the kite, with blue stripes outside the patch.
+The independent reviewer flagged brown tips near the replacement in c15
+and c29. Native panels show the same checker artwork outside both patches,
+including the stationary control. Assess that possible distraction before
+freezing. See visual.json for the ordered judgments. This checks two factors only.
+The previous draft's two reads remain in Git at 677e989.
+
+The offline report identifies ADR 0012, stage-a-visible-state-v2 and the
+local prompt digest. This identifies the intended contract. It cannot attest
+which bytes a caller actually used. Missing or corrupt captures stop replay
+with a packet-specific capture error and retain earlier rows. The runner
+does not invent an invocation or score an unreadable capture.
 
 ADR 0012 remains open to challenge. Strong replacement may mask translation,
 and the rectangular boundary itself cues B1. Natural camera-coupled movement,
-activity and viewpoint need separate evidence. Before freezing, review the
+activity and viewpoint need separate evidence. Artwork assignments still differ between arms.
+Before freezing, draw a fresh private permutation seed because the draft
+assignment is public. Review the
 disagreements, obtain full independent labels and seal the runtime, mapping,
 prompt, grammar and analysis. The offline v2 runner accepts a restricted
 callback or captured stdout. No native model invocation is authorized here.

@@ -191,7 +191,8 @@ a Stage A pass (held-out verdict H2, seal 979efe19..., ADR0012 retained). The bi
 faithful and the image shift reaches the model, which responds weakly.
 
 The v2 ten-field contract now has an offline diagnostic runner and failure
-binder. The regenerated 40-case draft passes pixel checks. Blind foreground
-judgments differed by presentation and reviewer. Review before freezing.
+binder. The regenerated 40-case draft passes pixel checks. All ten B1
+control pairs share late sprite and patch geometry. Two aligned visual reads
+matched 38/40 and 40/40. Review c18 and c40 before freezing.
 See `docs/handoff/current.md` and `docs/design/stage-a-factorial-heldout-v2.md`.
 No new inference or change to ADR 0012, labels or thresholds for acceptance.

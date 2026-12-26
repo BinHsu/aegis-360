@@ -28,44 +28,13 @@
             "m18",
             "m22"
           ],
-          "changed_pixel_fraction": 0.03735339506172841,
+          "changed_pixel_fraction": 0.1088117283950617,
           "early_background": "diagonal",
           "kind": "near_duplicate",
           "offset_px": 1
         }
       ],
       "rejected_seed": 1623067775
-    },
-    {
-      "attempt": 0,
-      "internal_id": "m24",
-      "reasons": [
-        {
-          "cases": [
-            "m20",
-            "m24"
-          ],
-          "changed_pixel_fraction": 0.017754629629629592,
-          "early_background": "quarry",
-          "kind": "near_duplicate",
-          "offset_px": 3
-        }
-      ],
-      "rejected_seed": 2114037237
-    },
-    {
-      "attempt": 0,
-      "internal_id": "m32",
-      "reasons": [
-        {
-          "cases": [
-            "m32"
-          ],
-          "kind": "forbidden_png",
-          "sha256": "51335f51a03bd58590495b070b8d7e58368d5da42c32586b70d1304bba710f2d"
-        }
-      ],
-      "rejected_seed": 763303745
     }
   ]
 }

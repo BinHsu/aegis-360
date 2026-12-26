@@ -29,7 +29,11 @@ Accepted architecture decisions belong in ADRs, reproducible evidence in
 The first metadata block and all headings in the template are required.
 
 - `Updated` is an ISO 8601 timestamp with timezone.
+- `Branch` is the checked-out branch. In a pull request, name the head branch;
+  CI reads it from `GITHUB_HEAD_REF` because the checkout is detached.
 - `Baseline commit` is an existing commit reachable from the current branch.
+  In a pull request it must already be on the base branch, because a squash or
+  rebase merge drops branch-only commits.
 - `Remote status` and `Working tree at checkpoint` are explicit observations,
   not promises.
 - `Verified` distinguishes passed checks from unexecuted or failed checks.
@@ -47,6 +51,13 @@ python3 scripts/check_handoff.py
 
 CI also passes a base revision. If operationally significant files changed
 without `docs/handoff/current.md`, validation fails.
+
+## After a merge
+
+A merged pull request leaves its own branch name in `current.md` on `main`.
+Validation accepts that inherited checkpoint and prints a notice while the file
+is unchanged from `HEAD`. The next checkpoint edited on `main` must set `Branch`
+to `main`; the next pull request must name its own branch.
 
 ## Subagent completion packet
 

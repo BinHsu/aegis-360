@@ -107,7 +107,30 @@ class HeldOutV2Tests(unittest.TestCase):
             (folder / "stdout.bin").write_bytes(raw)
             (folder / "execution.json").write_text(json.dumps(dict(
                 invocation_failed=False, stdout_sha256=hashlib.sha256(raw).hexdigest())))
-            self.assertFalse(replay([case()], Path(directory))["stopped"])
-            (folder / "stdout.bin").write_bytes(raw + b" ")
-            with self.assertRaisesRegex(ValueError, "changed capture"):
-                replay([case()], Path(directory))
+            first = replay([case()], Path(directory))
+            self.assertFalse(first["stopped"])
+            self.assertEqual(first["semantic_authority"], "ADR 0012")
+            self.assertEqual(first["prompt_version"], "stage-a-visible-state-v2")
+            prompt = ROOT / "prompts/stage-a-visible-state-v2/prompt.txt"
+            self.assertEqual(first["prompt_sha256"], hashlib.sha256(prompt.read_bytes()).hexdigest())
+            second = Path(directory) / case(2)["inputs"]["packet_id"]
+            second.mkdir()
+            meta = (folder / "execution.json").read_bytes()
+            for data, header, reason in [
+                (None, meta, "unavailable_capture"),
+                (raw + b" ", meta, "changed_capture"),
+                (b"x"*65537, meta, "oversized_capture"),
+                (raw, b"x"*65537, "oversized_capture"),
+                (raw, b"{", "invalid_metadata"),
+                (raw, meta.replace(b"false", b"0"), "invalid_metadata"),
+            ]:
+                with self.subTest(reason=reason):
+                    (second / "execution.json").write_bytes(header)
+                    if data is not None:
+                        (second / "stdout.bin").write_bytes(data)
+                    report = replay([case(), case(2), case(3)], Path(directory))
+                    self.assertTrue(report["stopped"])
+                    completed, error = report["rows"]
+                    self.assertEqual(completed, first["rows"][0])
+                    self.assertEqual(error, dict(state="capture_error", reason=reason,
+                                                 packet_id=case(2)["inputs"]["packet_id"]))

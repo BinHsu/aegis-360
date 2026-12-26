@@ -141,7 +141,11 @@ def _v2_renderer():
     module.phase_for = lambda seed, tile_index, _tile_mode: (seed, tile_index)
     module.paint_background = lambda name, phase: paint_background(
         name, *phase_xy(*phase, name))
-    module.repaint_fraction = repaint_fraction
+    module._pair = _pair
+    original_tile = module.render_tile
+    module.render_tile = lambda params, tile: (
+        _replacement_tile(params, tile) if params['background_replaced']
+        else original_tile(params, tile))
     return module
 
 
@@ -152,14 +156,41 @@ REPLACED_FRACTION_DEFINITION = (
 )
 
 
-def repaint_fraction(early, late, pattern, target):
-    # Start with a rectangle containing the entire early sprite. Grow it in
-    # rectangular rings so even partial replacements leave no silhouette.
-    before, after, paint = early.load(), late.load(), pattern.load()
-    sprite = [(x, y) for y in range(TILE_H) for x in range(TILE_W)
-              if MAPPING.sprite_key(before[x, y])]
-    xs, ys = zip(*sprite)
-    left, right, top, bottom = min(xs), max(xs), min(ys), max(ys)
+def _pair(cell, index, stratum):
+    params = V1._pair(cell, index, stratum)
+    if params['background_replaced']:
+        # Mirror each main sprite's second trial. Both arms have the same
+        # distribution of starting and ending positions. Choose these before
+        # build_plan derives the expectations from the actual displacement.
+        shifts = (32, -32) if stratum else (32, -32, 48, -64, -32, 32, -48, 64)
+        shift = shifts[index]
+        params['late_offset_px'] = shift // 2
+        params['shift_px'] = shift if cell == 'F1B1' else 0
+    return params
+
+
+def _replacement_tile(params, tile):
+    index = 0 if params['tile_mode'] == 'identical' else tile
+    def plate(key):
+        name = params[key]
+        return paint_background(name, *phase_xy(params['seed'], index, name))
+
+    background = plate('early_background')
+    sprite = V1.paint_sprite(params['sprite_ids'][index])
+    end = params['late_offset_px']
+    early = V1.composite(background, sprite, end - params['shift_px'])
+    late = V1.composite(background, sprite, end)
+    # Both arms paint around the opposite endpoint, even when stationary.
+    # For a moving sprite this rectangle contains every vacated pixel.
+    left, top, right, bottom = sprite.getchannel('A').getbbox()
+    bounds = (left - end, top, right - 1 - end, bottom - 1)
+    repaint_fraction(bounds, late, plate('late_background'), params['replaced_fraction'])
+    return early, late
+
+
+def repaint_fraction(bounds, late, pattern, target):
+    left, top, right, bottom = bounds
+    after, paint = late.load(), pattern.load()
     rings = [[] for _ in range(max(TILE_W, TILE_H))]
     for y in range(TILE_H):
         for x in range(TILE_W):
@@ -418,6 +449,7 @@ def generate(stage: Path = STAGE, master_seed: int = MASTER_SEED,
         cases.append({
             **{key: params[key] for key in (
                 'internal_id', 'cell', 'stratum', 'seed', 'shift_px', 'replaced_fraction')},
+            'late_offset_px': params.get('late_offset_px', params['shift_px']),
             'early_phase_xy': [
                 phase_xy(params['seed'], tile, params['early_background'])
                 for tile in range(tiles)],

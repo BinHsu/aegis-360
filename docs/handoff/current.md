@@ -1,68 +1,161 @@
 # Current handoff
 
-Updated: 2026-12-26T11:05:00+08:00
+Updated: 2026-12-26T13:33:00+08:00
 Repository: aegis-360
 Branch: agent/issue-2
 Baseline commit: facba7f
-Remote status: Draft for #2. CI unverified. Base validator rejects detached PR checkouts. Owner team handles that fix separately.
-Working tree at checkpoint: v2 generator, runner, failure binder, tests and evidence ready for draft review.
+Remote status: Draft PR #4 for #2 incorporates main 7a2ef95. Verify CI on the latest head.
+Working tree at checkpoint: synthetic v2 generator, offline runner, tests and reports. Preserve untracked scripts/run_cursor_acp_text_review.py and the separate uncommitted AGENTS.md reload rule.
 
 ## Objective
 
-Remove synthetic cues and near-duplicates before any v2 freeze. Original
-Stage A remains unpassed. Preserve all v1 results and the six-label gate.
+Continue until original Stage A passes all six fixed labels in two identical
+runs, with smoke, lineage, isolation and performance evidence. Preserve original
+schema/binder and failed trials. Owner now permits observer prompt/adapter redesign. Grok 4.7 High for normal reviews;
+Claude only sufficiently reasoned adjudication of substantive disagreement.
+Owner clarified369 binds this Stage A intent; retain route/data/cost guardrails,
+isolated hashed snapshots and per-run receipts. No remote publication authority.
 
 ## Last completed milestone
 
-The baseline includes the ten-field contract and tokenizer replay. Issue #2
-adds local synthetic QA. See docs/design/stage-a-factorial-heldout-v2.md
-and docs/experiments/stage-a-factorial-heldout-v2/ for evidence.
+Issue #2 adds synthetic QA, an offline callback/replay runner and a v2
+failure binder. Replay retains earlier observations on a bad capture and
+reports the affected packet separately from model failures. See
+docs/experiments/stage-a-factorial-heldout-v2/ for draft evidence.
+
+Task 1103 Option C, zero model inference (2026-12-25):
+
+1. Local checkpoint cb82fe4 (114 files) preserves all earlier Stage A evidence.
+   The full record of intents 986 through 847 is in this file at that commit.
+2. v2 observation contract. The model emits ten fields; status is derived
+   (abstain only when all ten are weak) and the original validator and binder
+   run unchanged on the materialized document. Contract:
+   src/aegis360/stage_a_observation_v2.py, prompts/stage-a-visible-state-v2/,
+   tools/stage_a_vlm/StageAObservationGrammarV2.swift.
+3. Draft v2 held-out generator with cross-case PNG dedupe and true checker
+   offsets: scripts/prepare_stage_a_factorial_heldout_v2.py. Design and open
+   problems: docs/design/stage-a-factorial-heldout-v2.md. Unfrozen and unrun.
+
+Not a Stage A pass. No evidence yet that v2 improves accuracy.
 
 ## Repository state
 
-The v2 generator checks decoded RGB on disk. The v2 schedule runner takes
-a restricted callback or captured outputs. Operational failure stops the
-schedule. Semantic misses remain visible. No change to v1, CI or PR #3.
+Stage A work through facba7f is on origin/main. v1 grammar, schema, binder, generator,
+mapping, checker and freezes are hash-pinned and unchanged; only v2 changes here.
 
 ## Verified
 
-Python 3.14.11 and Pillow 12.2.0. Stage A suite twice, 216 tests each,
-three external-data skips each. All 40 pixel verifications passed. Two builds
-had identical blind PNGs. Independent aligned QA matched 40/40. Initial
-side-by-side review missed seven foreground labels. See visual.json.
+- Occlusion 4B: five probes pass, static pass, scene false nuisancefields;2/4 calls,
+  repeats skipped, retained audit pass/candidate reject.
+- Pinned 8B:17 files, 5,776,640,252 bytes independently verified;1,258 tensor spans.
+  Stale 750-key index retained; existing loader explicitly falls back to 2 shards.
+  Separate 16-file read-only runtime verified; Git metadata preserved outside it.
+- 8B load: five probes and bounded materialization pass;43.357s overall,
+  MLX peak 5.761 GB, swap rise 3.874 GB, nominal thermal.
+- 8B static: native checks/input roles pass;83.648s overall,MLX peak 6.970 GB,
+  swap rise 0.586 GB. Noncanonical abstention invalid;scene skipped.
+- Grammar134slow/280 fast-forwardreplays plus118098parsedobjects pass.
+  First harness Fork and second post-EOS mask API failures retained; neither passed.
+- Retained v1 pixel processor only:2.88s,173,948,928-byte sampledRSS,no swap rise,nominal
+  thermal. Safetensors-denial and harmless-read canaries both pass.
+- 32focused receipt/binder/acquisition/prerequisite tests plus5 grammar oracle
+  tests pass,zero skips. Handoff and diff checks pass at latest check.
+- v1 held-out run root causes, recomputed from retained receipts: status abstain
+  forced all ten fields in 19/40 calls (15 of 20 B0, 4 of 20 B1). Status margins
+  for those 19: median 1.75, 5 at or below 1.0, max 5.75; most were not near ties.
+- v1 checker phase gives 2 patterns over 17 phases (pair collision 0.7924).
+  c17/c29 are the only duplicate pair; early PNGs are also shared by
+  c01/c02/c06/c22, c14/c20 and c18/c40. 64 distinct PNGs, 39 distinct pairs.
+- v2 contract: all 59049 ten-field documents valid, exactly one derives abstain;
+  each of 30 field values leaves 19683 completions. Mutations are caught.
+- v2 native token replay, tokenizer only: 75 cases match intent; all ten fields
+  stay open after weak values, v1 after status abstain leaves 0 of 10 open.
+  Evidence: docs/experiments/stage-a-grammar-contract-v2-replay-evidence.json.
+  The 4B and 8B tokenizer files are byte-identical.
+- Python 3.14.11, Pillow 12.2.0. Stage A ran 220 tests with no failures.
+  Three external-data tests and one zlib-ng PNG reference skipped.
+- Draft generation verified 40/40, 70 distinct rasters and no v1 RGB overlap.
+  All ten B1 pairs matched on both late masks. Shuffled visual reads scored
+  38/40 and 40/40. Review c18 and c40 before freezing.
+- Replay tests pass for missing, changed, oversized and malformed captures.
 
 ## Rejected
 
-PNG container equality depends on the compressor. A pixel threshold alone
-misses phase shifts. A tolerance alone can hide a small vacated patch.
-Do not infer natural accuracy or resolve ADR 0012 from synthetic QA.
+Original Smol 3/6 and all 4B/8B candidate failures remain rejected. No relabeling,
+third redraw, forced observed, decoder logit bias, or new model sweep. No Stage A pass.
+Grok accepted correction that unchanged argmax cannot prove no visual conditioning;
+withdrew ablation. Vision GELU disagreement was adjudicated by Claude; proposed change rejected.
 
 ## Pending
 
-Verify CI on the draft head after the owner team's validator fix and repeat
-external-data tests on a mounted host. Review disagreements before full
-independent labeling and freeze. Native integration, sealed runtime and
-owner authorization remain prerequisites for the later 80-call comparison.
+Original Stage A remains unpassed; six labels, schema, binder, thresholds and old
+failures stay unchanged. Semantic authority: ADR0012.
+
+Prior diagnostics, all consumed and never to be rerun:
+- 4B B,C,D,A once: B,C match; D and A miss. Two blind observers (Claude, Grok)
+  support the frozen expectations; the binder is faithful.
+- 8B v1/v2 stopped on swap; v3 ran B,C,D,A once: 1/4 class matches.
+- The 48 px shift survives the image processor (776/2040 patches differ), and D/A
+  field values were free choices with small margins, so the models respond weakly.
+- v1 held-out 2x2, 40 calls once: pre-registered verdict H2, not a pass.
+
+Every report must still assess decision-as-root-cause, independent evidence,
+counterfactuals, missing coverage and reopening recommendation. Camera-mounted
+anchors, tracked subjects during viewpoint change and translation carrying event
+meaning remain unresolved policy counterexamples.
+
+Open ADR0012 challenge: all 16 non-abstained v1 B1 cases answered foreground
+absent, so F0B1 6/8 correct is not evidence of perception.
+
+Before freezing, review the replacement geometry and independent labels.
+Choose a fresh private permutation seed because the draft assignment is public.
+The v1 ghost may have affected F1B1 (0/8). This remains untested. Compare
+both contracts on the same new images to separate input and contract effects.
+Do not compare abstention rates directly. One non-weak v2 field suffices
+for observed status. Native integration, runtime sealing, a freeze and a new
+owner run intent remain outstanding.
 
 ## Next commands
 
 ```sh
-python3.14 scripts/check_handoff.py
-git diff --check origin/main...HEAD
-python3.14 -m unittest discover -s tests -p 'test_stage_a_*.py'
-gh run list --commit "$(git rev-parse HEAD)"
+python3 scripts/check_handoff.py
+git diff --check
+python3 -m unittest discover -s tests -p 'test_stage_a_*.py'
 ```
 
 ## External artifacts
 
-Local ignored outputs/issue2-final/ holds synthetic PNGs. No T7 data used.
-Baseline handoff at facba7f lists prior external artifacts.
+Relative to approved AEGIS_DATA_DIR:
+
+- build/stage-a-factorial-adjudication-input-v1/: four exact image-only copies.
+- build/stage-a-foreground-factorial-v1/: original and translated diagnostic pairs.
+- build/stage-a-factorial-blind-input-v1/: eight exact image-only review copies.
+- build/stage-a-qwen4b-repaired-controls-v1/: five probes pass;static pass,scene reject.
+- build/stage-a-qwen-repaired-controls-v2/: five probes pass; static semantic reject.
+- build/stage-a-qwen-repaired-adapter-v1/: grammar/processor integrated runtime.
+- build/stage-a-qwen-repaired-controls-v1/: five probes pass; static swap stop.
+- build/stage-a-bicubic-probe-v1/: coefficient isolation, default exact control.
+- build/stage-a-qwen-pillow-packages-v1/: isolated Qwen-only coefficient patch.
+- build/stage-a-pixel-parity-adapter-v2/: corrected processor runtime.
+- build/stage-a-pixel-parity-v2/: seven-row numeric pass; RSS unmeasured.
+- build/stage-a-pixel-parity-v1/: frozen references,native tensors,rejected audit.
+- build/stage-a-qwen-occlusion-controls-v1/: blindcertificate and failed4B pair.
+- models/qwen3-vl-8b-instruct-mlx-4bit/: pinnedsource and acquisitionstatus.
+- build/stage-a-qwen8b-model-runtime-v1/: separate readonlyruntime.
+- build/stage-a-qwen8b-load-v1/ and stage-a-qwen8b-controls-v1/:8B receipts.
+- build/stage-a-grammar-replay-v1/,v2/,v3/:failed harnesses and successful replay.
+- build/stage-a-grammar-fastforward-v1/evidence-v2/:280checks/retained 4Blineage.
+- build/stage-a-factorial-heldout-v1/ and -run-v1/: frozen v1 set and its one run.
+- build/stage-a-factorial-heldout-v2-draft/: unfrozen draft; regenerate elsewhere.
+- build/stage-a-grammar-contract-v2-replay-v1/: tokenizer-only native replay build.
 
 ## Active agents
 
-None. Both delegated reviews have returned.
+No agent is active. No model inference or external review is running.
 
 ## Safety and claims
 
-No inference, rescoring, freeze or acceptance authority. Keep runtime
-isolation, provenance and resource gates in force. Never rerun v1 trials.
+Original semantic/resource limits unchanged. No production planner/render
+integration, remote publication or new third-partycode/packages. Synthetic
+success and grammarvalidity are not natural accuracy, story authority or StageA.
+No closed-lid/session-survival claim. RSS is not unified memory; swap observed.

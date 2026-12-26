@@ -30,6 +30,10 @@ HASH_KEYS = {"private_packet_sha256", "adapter_projection_sha256",
              "model_asset_sha256", "prompt_schema_bundle_sha256"}
 
 
+class CaptureError(Exception):
+    """Replay input cannot be trusted as evidence of an invocation."""
+
+
 def validate_schedule(schedule):
     if not isinstance(schedule, list) or not 1 <= len(schedule) <= 40:
         raise ValueError("expected one to forty held-out cases")
@@ -57,7 +61,13 @@ def run_schedule(schedule, invoke):
     for case in schedule:
         inputs = case["inputs"]
         missing = case["missing_anchor"]
-        raw, failed = (b"", False) if missing else invoke(inputs["packet_id"])
+        try:
+            raw, failed = (b"", False) if missing else invoke(inputs["packet_id"])
+        except CaptureError as error:
+            # Never bind invented output bytes or discard earlier observations.
+            rows.append(dict(state="capture_error", packet_id=inputs["packet_id"],
+                             reason=str(error)))
+            break
         capture = dict(raw_output=raw, missing_anchor=missing, invocation_failed=failed)
         if select_failure_reason_v2(**capture):
             failure = build_operational_failure_v2(**inputs, **capture)
@@ -74,20 +84,35 @@ def run_schedule(schedule, invoke):
                          foreground_correct="foreground_rearrangement" not in mismatches,
                          semantic_match=class_match and not mismatches))
     return dict(acceptance_authority=False, rows=rows,
-                stopped=rows[-1]["state"] == "operational_failure")
+                semantic_authority="ADR 0012",
+                prompt_version="stage-a-visible-state-v2",
+                prompt_sha256=hashlib.sha256(
+                    (REPO / "prompts/stage-a-visible-state-v2/prompt.txt").read_bytes()
+                ).hexdigest(),
+                stopped=rows[-1]["state"] != "observation_complete")
 
 
 def replay(schedule, captures):
     def read_capture(packet):
         folder = captures / packet
-        execution = _decode_raw((folder / "execution.json").read_bytes())
-        with (folder / "stdout.bin").open("rb") as stream:
-            raw = stream.read(65537)
+        try:
+            with (folder / "execution.json").open("rb") as stream:
+                metadata = stream.read(65537)
+            with (folder / "stdout.bin").open("rb") as stream:
+                raw = stream.read(65537)
+            if max(len(metadata), len(raw)) > 65536:
+                raise CaptureError("oversized_capture")
+            execution = _decode_raw(metadata)
+        except OSError as error:
+            raise CaptureError("unavailable_capture") from error
+        except (ValueError, RecursionError) as error:
+            raise CaptureError("invalid_metadata") from error
         if (not isinstance(execution, dict)
                 or set(execution) != {"invocation_failed", "stdout_sha256"}
-                or len(raw) > 65536
-                or hashlib.sha256(raw).hexdigest() != execution["stdout_sha256"]):
-            raise ValueError("invalid or changed capture")
+                or type(execution["invocation_failed"]) is not bool):
+            raise CaptureError("invalid_metadata")
+        if hashlib.sha256(raw).hexdigest() != execution["stdout_sha256"]:
+            raise CaptureError("changed_capture")
         return raw, execution["invocation_failed"]
     return run_schedule(schedule, read_capture)
 
