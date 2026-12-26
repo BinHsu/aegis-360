@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-12-25T14:20:00+08:00
+Updated: 2026-12-26T10:55:32+08:00
 Repository: aegis-360
 Branch: main
-Baseline commit: cb82fe4
-Remote status: main is 39 commits ahead of the local origin/main ref at baseline; no push authorized.
-Working tree at checkpoint: v2 observation contract, native replay evidence and draft v2 held-out generator. Preserve untracked scripts/run_cursor_acp_text_review.py and the separate uncommitted AGENTS.md reload rule.
+Baseline commit: facba7f
+Remote status: origin/main is at facba7f and its CI run succeeded. The validator fix after it is local; no push authorized.
+Working tree at checkpoint: handoff validator fix, its tests and docs. Preserve untracked scripts/run_cursor_acp_text_review.py and the separate uncommitted AGENTS.md reload rule.
 
 ## Objective
 
@@ -17,6 +17,11 @@ Owner clarified369 binds this Stage A intent; retain route/data/cost guardrails,
 isolated hashed snapshots and per-run receipts. No remote publication authority.
 
 ## Last completed milestone
+
+Handoff validator on pull requests (2026-12-26): CI checks out a detached merge
+commit, so the Branch check could never pass there. It now reads GITHUB_HEAD_REF,
+accepts an inherited checkpoint on main after a merge, and requires a pull
+request's baseline to be on its base branch. See docs/handoff/README.md.
 
 Task 1103 Option C, zero model inference (2026-12-25):
 
@@ -35,7 +40,7 @@ Not a Stage A pass. No evidence yet that v2 improves accuracy.
 
 ## Repository state
 
-Local commits only; nothing is pushed. v1 grammar, schema, binder, generator,
+Stage A work through facba7f is on origin/main. v1 grammar, schema, binder, generator,
 mapping, checker and freezes are hash-pinned and unchanged; v2 is new files.
 
 ## Verified
@@ -70,7 +75,7 @@ mapping, checker and freezes are hash-pinned and unchanged; v2 is new files.
 - v2 draft set re-hashed from disk: 40 cases, 70 distinct PNGs, none shared
   across cases, none from v1; pixel verifier passes 40/40; one re-seed used.
 - 208 Stage A tests pass, zero skips (Swift emit test runs on macOS only, not CI).
-- CI portability, local simulation only: CI installs Pillow 12.2.0; three tests skip
+- CI portability, confirmed by the facba7f CI run: CI installs Pillow 12.2.0; three tests skip
   without the external disk; one frozen-PNG-hash test skips on zlib-ng Pillow wheels.
 
 ## Rejected

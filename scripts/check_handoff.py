@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -12,7 +13,9 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HANDOFF = ROOT / "docs/handoff/current.md"
+HANDOFF_PATH = "docs/handoff/current.md"
+HANDOFF = ROOT / HANDOFF_PATH
+MAIN_BRANCH = "main"
 STATUS = ROOT / "docs/status.md"
 MAX_HANDOFF_LINES = 250
 MAX_STATUS_LINES = 200
@@ -143,7 +146,34 @@ def requires_handoff_update(paths: list[str]) -> bool:
         for path in paths
         for prefix in SIGNIFICANT_PREFIXES
     )
-    return significant and "docs/handoff/current.md" not in paths
+    return significant and HANDOFF_PATH not in paths
+
+
+def resolve_branch() -> tuple[str, bool, str | None]:
+    """Return (branch, detached, error).
+
+    GitHub checks out pull requests as a detached merge commit, so the branch
+    under review is only available from GITHUB_HEAD_REF. A real checked-out
+    branch always wins over the environment.
+    """
+    current = git("branch", "--show-current")
+    if current.returncode:
+        return "", False, f"cannot determine Git branch: {current.stderr.strip()}"
+    name = current.stdout.strip()
+    if name:
+        return name, False, None
+    name = os.environ.get("GITHUB_HEAD_REF", "").strip()
+    if name:
+        return name, True, None
+    return "", True, (
+        "cannot determine Git branch: HEAD is detached and GITHUB_HEAD_REF is not set"
+    )
+
+
+def handoff_is_committed() -> bool:
+    """Return whether current.md is tracked and identical to HEAD."""
+    state = git("status", "--porcelain", "--", HANDOFF_PATH)
+    return state.returncode == 0 and not state.stdout.strip()
 
 
 def validate_repository(metadata: dict[str, str], base_ref: str | None) -> list[str]:
@@ -159,11 +189,24 @@ def validate_repository(metadata: dict[str, str], base_ref: str | None) -> list[
     repository = metadata.get("Repository")
     if repository and repository != ROOT.name:
         errors.append(f"Repository must be {ROOT.name!r}")
-    branch = git("branch", "--show-current")
-    if branch.returncode:
-        errors.append(f"cannot determine Git branch: {branch.stderr.strip()}")
-    elif metadata.get("Branch") != branch.stdout.strip():
-        errors.append("Branch metadata does not match the checked-out branch")
+    branch, detached, branch_error = resolve_branch()
+    recorded = metadata.get("Branch")
+    if branch_error:
+        errors.append(branch_error)
+    elif recorded and recorded != branch:
+        # Merging a pull request brings its checkpoint, naming the merged
+        # branch, onto main. That is history, not a mistake, until someone
+        # edits the checkpoint on main.
+        if branch == MAIN_BRANCH and not detached and handoff_is_committed():
+            print(
+                f"handoff notice: checkpoint was inherited from {recorded!r}; "
+                f"set Branch to {MAIN_BRANCH} at the next checkpoint on {MAIN_BRANCH}"
+            )
+        else:
+            errors.append(
+                "Branch metadata does not match the checked-out branch "
+                f"(recorded {recorded!r}, expected {branch!r})"
+            )
     baseline = metadata.get("Baseline commit")
     if baseline:
         exists = git("cat-file", "-e", f"{baseline}^{{commit}}")
@@ -173,6 +216,15 @@ def validate_repository(metadata: dict[str, str], base_ref: str | None) -> list[
             ancestor = git("merge-base", "--is-ancestor", baseline, "HEAD")
             if ancestor.returncode:
                 errors.append("Baseline commit is not an ancestor of HEAD")
+            elif base_ref and detached and not branch_error:
+                # Squash and rebase merges drop branch-only commits, which
+                # would leave main with an unreachable baseline.
+                on_base = git("merge-base", "--is-ancestor", baseline, base_ref)
+                if on_base.returncode:
+                    errors.append(
+                        "Baseline commit must already be on the pull request's "
+                        "base branch"
+                    )
     if base_ref:
         changed = git("diff", "--name-only", f"{base_ref}...HEAD")
         if changed.returncode:
