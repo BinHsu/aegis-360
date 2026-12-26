@@ -177,7 +177,9 @@ specific directing question. No new video is currently awaiting owner review.
   ran 1,146 tests with 90 skips and no failures. Host-enabled runs passed
   129 and 22 tests. Both baseline writer regressions and the SID mutation
   failed as expected. See [transport evidence](experiments/sparse-story-launcher-timeout.md).
-  Upstream push was denied in a dry run. Exact-commit CI remains unverified.
+  Draft PR #3 incorporates main at 7a2ef95. Descendant cleanup is covered
+  only by a substitute launcher. See also the earlier
+  [ARM64E_X1 backend audit](experiments/sparse-story-os-backend-arm64e-x1-2026-10-18.md).
 - The private retained session and ordered 37-case result pass native host gates;
   scheduled packet receipt/peers pass two host tests. Aggregate authority remains closed.
   Private 33-row capture rebuild, bundle trust rejection and fresh native

@@ -1,30 +1,32 @@
 # Current handoff
 
-Updated: 2026-12-25T22:11:39+08:00
+Updated: 2026-12-26T13:27:56+08:00
 Repository: aegis-360
 Branch: agent/issue-1
 Baseline commit: facba7f
-Remote status: main verified at facba7f. Branch push dry run denied. No draft PR or exact-head CI.
-Working tree at checkpoint: issue #1 transport, synthetic regressions and evidence.
+Remote status: Draft PR #3 for #1 incorporates origin/main at 7a2ef95. Check CI on the latest head before merge.
+Working tree at checkpoint: Launcher timeout fix, tests and evidence. Preserve untracked scripts/run_cursor_acp_text_review.py and the separate uncommitted AGENTS.md reload rule.
 
 ## Objective
 
-Keep private sparse-story policy delivery bound to the native launcher's
-session. A timeout must permanently cancel delivery and suppress publication.
-Stage A observer work remains gated independently.
+Continue until original Stage A passes all six fixed labels in two identical
+runs, with smoke, lineage, isolation and performance evidence. Preserve original
+schema/binder and failed trials. Owner now permits observer prompt/adapter redesign. Grok 4.7 High for normal reviews;
+Claude only sufficiently reasoned adjudication of substantive disagreement.
+Owner clarified369 binds this Stage A intent; retain route/data/cost guardrails,
+isolated hashed snapshots and per-run receipts. No remote publication authority.
+
+For #1, cancel policy delivery permanently on timeout and refuse publication.
 
 ## Last completed milestone
 
-The current baseline includes the private coordinator work after 896f18b.
-The launcher alone calls setsid. The coordinator checks both PGID and SID
-before enabling policy writes. A late observation after timeout previously
-registered an already closed writer. The transport now retains group cleanup
-authority without reopening the pipe.
+The coordinator requires both PGID and SID ownership. Late ownership after
+timeout enables group cleanup without registering the closed writer again.
 
-## Repository state
-
-The change is confined to private transport, synthetic tests and documentation.
-The following Stage A work remains on the baseline and was not rerun.
+Handoff validator on pull requests (2026-12-26): CI checks out a detached merge
+commit, so the Branch check could never pass there. It now reads GITHUB_HEAD_REF,
+accepts an inherited checkpoint on main after a merge, and requires a pull
+request's baseline to be on its base branch. See docs/handoff/README.md.
 
 Task 1103 Option C, zero model inference (2026-12-25):
 
@@ -41,11 +43,15 @@ Task 1103 Option C, zero model inference (2026-12-25):
 
 Not a Stage A pass. No evidence yet that v2 improves accuracy.
 
-The v1 grammar, schema, binder, generator,
+## Repository state
+
+Stage A work through facba7f is on origin/main. v1 grammar, schema, binder, generator,
 mapping, checker and freezes are hash-pinned and unchanged; v2 is new files.
 
 ## Verified
 
+All eight portable transport event tests passed. Substitute children caught
+both a bypassed SID check and removal of main-loop KILL in mutation tests.
 The delayed-session regression fails on facba7f with EBADF and passes
 with the writer fix. Both descriptor controls fail on the original implementation. Removing
 the SID check in a disposable export failed at the first policy write.
@@ -54,8 +60,6 @@ Portable discovery on macOS 27.2.1 arm64, Python 3.14.11: 1,146 tests,
 tests, including the 37-case rebuild. Use a process-local open-file limit
 of 8192. See docs/experiments/sparse-story-launcher-timeout.md for the
 launcher and substitute descendant boundaries. Handoff and diff checks pass.
-
-Previously recorded Stage A evidence follows.
 
 - Occlusion 4B: five probes pass, static pass, scene false nuisancefields;2/4 calls,
   repeats skipped, retained audit pass/candidate reject.
@@ -87,13 +91,10 @@ Previously recorded Stage A evidence follows.
 - v2 draft set re-hashed from disk: 40 cases, 70 distinct PNGs, none shared
   across cases, none from v1; pixel verifier passes 40/40; one re-seed used.
 - 208 Stage A tests pass, zero skips (Swift emit test runs on macOS only, not CI).
-- CI portability, local simulation only: CI installs Pillow 12.2.0; three tests skip
+- CI portability, confirmed by the facba7f CI run: CI installs Pillow 12.2.0; three tests skip
   without the external disk; one frozen-PNG-hash test skips on zlib-ng Pillow wheels.
 
 ## Rejected
-
-Parent-side session creation would conflict with native setsid. Closing a
-descriptor twice risks closing another owner's file after descriptor reuse.
 
 Original Smol 3/6 and all 4B/8B candidate failures remain rejected. No relabeling,
 third redraw, forced observed, decoder logit bias, or new model sweep. No Stage A pass.
@@ -102,8 +103,7 @@ withdrew ablation. Vision GELU disagreement was adjudicated by Claude; proposed 
 
 ## Pending
 
-Issue #1 needs upstream branch write access, a draft PR and passing GitHub
-Actions on the exact pushed commit. Local checks do not establish remote CI.
+Bin to decide whether substitute descendant coverage suffices for #1.
 
 Original Stage A remains unpassed; six labels, schema, binder, thresholds and old
 failures stay unchanged. Semantic authority: ADR0012.
@@ -142,10 +142,13 @@ rates: one non-weak field makes a v2 document observed.
 ## Next commands
 
 ```sh
+python3 -m unittest tests.test_sparse_story_transport_event -v
+```
+
+```sh
 python3 scripts/check_handoff.py
 git diff --check
-python3.14 -m unittest tests.test_sparse_story_transport_event
-git status --short --branch
+python3 -m unittest discover -s tests -p 'test_stage_a_*.py'
 ```
 
 ## External artifacts
@@ -180,8 +183,6 @@ No agent is active. No model inference or external review is running.
 
 ## Safety and claims
 
-No public proof-accepting backend, capability receipt or token, model,
-media, camera, reorder or render authority follows from synthetic transport.
 Original semantic/resource limits unchanged. No production planner/render
 integration, remote publication or new third-partycode/packages. Synthetic
 success and grammarvalidity are not natural accuracy, story authority or StageA.

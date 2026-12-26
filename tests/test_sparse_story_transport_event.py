@@ -41,10 +41,10 @@ class NativeLaunchEventTests(unittest.TestCase):
         self.ledger = _NativeLaunchLedger(self.candidate)
         self.proof = _Proof()
 
-    def run_capture(self, *, ledger=None, postvalidate=lambda: None):
+    def run_capture(self, *, code=None, ledger=None, postvalidate=lambda: None):
         # The child becomes its own group before writing. This exercises the
         # real Popen, pipe, group teardown and returned-capture path.
-        code = ("import os,sys,time; os.setsid(); "
+        code = code or ("import os,sys,time; os.setsid(); "
             "sys.stdout.write('ok'); sys.stdout.flush(); time.sleep(0.2)")
         spec = _NativeLaunchSpec((sys.executable, "-c", code),
             {"LANG": "C", "LC_ALL": "C", "TZ": "UTC", "NO_COLOR": "1"},
@@ -55,6 +55,55 @@ class NativeLaunchEventTests(unittest.TestCase):
                 self.SUFFIX,
                 postvalidate=postvalidate, request_bytes=b"",
                 launch_ledger=ledger or self.ledger)
+
+    def test_policy_waits_for_matching_session_after_group_match(self):
+        getsid, write = os.getsid, os.write
+        observations = []
+
+        def observe_session(pid):
+            # Simulate one stale SID after the PGID already matches.
+            sid = getsid(pid) if observations else -1
+            observations.append(sid == pid)
+            return sid
+
+        def checked_write(fd, data):
+            self.assertEqual(observations, [False, True])
+            return write(fd, data)
+
+        with mock.patch.object(os, "getsid", side_effect=observe_session), \
+                mock.patch.object(os, "write", side_effect=checked_write) as writer:
+            capture = self.run_capture()
+        self.assertTrue(capture.completed, capture.transport_failure_flags)
+        writer.assert_called()
+
+    def test_timeout_escalates_while_child_holds_output_open(self):
+        # Bound the child lifetime even if escalation regresses. The final
+        # group sweep after waitid must not count as the timeout KILL.
+        code = ("import os,signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); "
+                "os.setsid(); print('ready', flush=True); time.sleep(3)")
+        killpg = os.killpg
+        signals = []
+
+        def signal_group(pgid, sig):
+            if not waitid.called:
+                signals.append((pgid, sig))
+            killpg(pgid, sig)
+
+        with mock.patch("aegis360.sparse_story_raw_probe_transport._TIMEOUT_NS",
+                        1_000_000_000), \
+                mock.patch("aegis360.sparse_story_raw_probe_transport._GRACE_NS",
+                           50_000_000), \
+                mock.patch.object(os, "waitid", wraps=os.waitid) as waitid, \
+                mock.patch.object(os, "killpg", side_effect=signal_group):
+            capture = self.run_capture(code=code)
+        self.assertEqual(capture.stdout, b"ready\n")
+        self.assertEqual([sig for _, sig in signals], [signal.SIGTERM, signal.SIGKILL])
+        self.assertEqual(signals[0][0], signals[1][0])
+        self.assertEqual(capture.returncode, -signal.SIGKILL)
+        self.assertTrue(capture.group_gone)
+        self.assertFalse(capture.completed)
+        self.assertIn("timeout", capture.transport_failure_flags)
+        self.assertNotIn("policy_transfer", capture.transport_failure_flags)
 
     def test_final_cleanup_does_not_close_reused_policy_descriptor(self):
         reused = []
