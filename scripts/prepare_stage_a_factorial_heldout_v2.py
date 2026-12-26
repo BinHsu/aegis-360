@@ -138,14 +138,8 @@ def paint_background(name: str, ox: int, oy: int) -> Image.Image:
 def _v2_renderer():
     """Isolate v2 phase and repaint changes from the frozen generator."""
     module = _load('prepare_stage_a_factorial_heldout.py')
-    module.phase_for = lambda seed, tile_index, _tile_mode: (seed, tile_index)
-    module.paint_background = lambda name, phase: paint_background(
-        name, *phase_xy(*phase, name))
     module._pair = _pair
-    original_tile = module.render_tile
-    module.render_tile = lambda params, tile: (
-        _replacement_tile(params, tile) if params['background_replaced']
-        else original_tile(params, tile))
+    module.render_tile = _paired_tile
     return module
 
 
@@ -158,18 +152,16 @@ REPLACED_FRACTION_DEFINITION = (
 
 def _pair(cell, index, stratum):
     params = V1._pair(cell, index, stratum)
-    if params['background_replaced']:
-        # Mirror each main sprite's second trial. Both arms have the same
-        # distribution of starting and ending positions. Choose these before
-        # build_plan derives the expectations from the actual displacement.
-        shifts = (32, -32) if stratum else (32, -32, 48, -64, -32, 32, -48, 64)
-        shift = shifts[index]
-        params['late_offset_px'] = shift // 2
-        params['shift_px'] = shift if cell == 'F1B1' else 0
+    # Both backgrounds share the same endpoints. Stationary controls
+    # start at the final position of their paired movement trial.
+    shifts = (32, -32) if stratum else (32, -32, 48, -64, -32, 32, -48, 64)
+    shift = shifts[index]
+    params['late_offset_px'] = shift // 2
+    params['shift_px'] = shift if cell.startswith('F1') else 0
     return params
 
 
-def _replacement_tile(params, tile):
+def _paired_tile(params, tile):
     index = 0 if params['tile_mode'] == 'identical' else tile
     def plate(key):
         name = params[key]
@@ -180,6 +172,8 @@ def _replacement_tile(params, tile):
     end = params['late_offset_px']
     early = V1.composite(background, sprite, end - params['shift_px'])
     late = V1.composite(background, sprite, end)
+    if not params['background_replaced']:
+        return early, late
     # Both arms paint around the opposite endpoint, even when stationary.
     # For a moving sprite this rectangle contains every vacated pixel.
     left, top, right, bottom = sprite.getchannel('A').getbbox()
@@ -449,7 +443,7 @@ def generate(stage: Path = STAGE, master_seed: int = MASTER_SEED,
         cases.append({
             **{key: params[key] for key in (
                 'internal_id', 'cell', 'stratum', 'seed', 'shift_px', 'replaced_fraction')},
-            'late_offset_px': params.get('late_offset_px', params['shift_px']),
+            'late_offset_px': params['late_offset_px'],
             'early_phase_xy': [
                 phase_xy(params['seed'], tile, params['early_background'])
                 for tile in range(tiles)],

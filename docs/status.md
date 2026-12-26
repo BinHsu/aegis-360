@@ -177,7 +177,7 @@ specific directing question. No new video is currently awaiting owner review.
   ran 1,146 tests with 90 skips and no failures. Host-enabled runs passed
   129 and 22 tests. Both baseline writer regressions and the SID mutation
   failed as expected. See [transport evidence](experiments/sparse-story-launcher-timeout.md).
-  PR #3 merged at 691caf3. No publication is authorized. Descendant cleanup is covered
+  PR #3 merged at 691caf3. Descendant cleanup is covered
   only by a substitute launcher. See also the earlier
   [ARM64E_X1 backend audit](experiments/sparse-story-os-backend-arm64e-x1-2026-10-18.md).
 - The private retained session and ordered 37-case result pass native host gates;
@@ -192,8 +192,9 @@ a Stage A pass (held-out verdict H2, seal 979efe19..., ADR0012 retained). The bi
 faithful and the image shift reaches the model, which responds weakly.
 
 The v2 ten-field contract now has an offline diagnostic runner and failure
-binder. The regenerated 40-case draft passes pixel checks. All ten B1
-control pairs share late sprite and patch geometry. Two aligned visual reads
-matched 38/40 and 40/40. Review c18 and c40 before freezing.
+binder. The regenerated 40-case draft passes pixel checks. B0 and B1 now
+share movement endpoints and sizes (41.6 px mean overall, 44 px main).
+Stationary controls share the late position. Shuffled reads matched 38/40
+and 40/40. Review c35 and c14 before freezing. No publication is authorized.
 See `docs/handoff/current.md` and `docs/design/stage-a-factorial-heldout-v2.md`.
 No new inference or change to ADR 0012, labels or thresholds for acceptance.

@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-12-26T14:51:00+08:00
+Updated: 2026-12-26T14:55:00+08:00
 Repository: aegis-360
 Branch: agent/issue-2
 Baseline commit: 691caf3
-Remote status: PR #3 merged at 691caf3. Draft PR #4 for #2 is under revision.
-Working tree at checkpoint: merging main and preparing paired v2 controls.
+Remote status: PR #3 merged at 691caf3. Draft PR #4 incorporates 691caf3. Verify CI on its latest head.
+Working tree at checkpoint: paired v2 controls, tests and draft reports ready for review.
 
 ## Objective
 
@@ -92,11 +92,14 @@ launcher and substitute descendant boundaries. Handoff and diff checks pass.
   stay open after weak values, v1 after status abstain leaves 0 of 10 open.
   Evidence: docs/experiments/stage-a-grammar-contract-v2-replay-evidence.json.
   The 4B and 8B tokenizer files are byte-identical.
-- Python 3.14.11, Pillow 12.2.0. Stage A ran 220 tests with no failures.
-  Three external-data tests and one zlib-ng PNG reference skipped.
+- Python 3.14.11, Pillow 12.2.0. Portable discovery ran 1,171 tests with
+  90 skips and no failures. Stage A skips include three external-data tests
+  and a classic-zlib PNG reference. All 160 draft file and RGB hashes matched.
 - Draft generation verified 40/40, 70 distinct rasters and no v1 RGB overlap.
-  All ten B1 pairs matched on both late masks. Shuffled visual reads scored
-  38/40 and 40/40. Review c18 and c40 before freezing.
+  All four arms share late positions. Both movement arms average 41.6 px
+  overall and 44 px in main. The regression failed all ten indices before
+  pairing B0. Shuffled reads scored 38/40 and 40/40. Native inspection
+  confirmed c35 moves and c14 stays fixed. No visible ghost.
 - Replay tests pass for missing, changed, oversized and malformed captures.
 
 ## Rejected
@@ -108,7 +111,7 @@ withdrew ablation. Vision GELU disagreement was adjudicated by Claude; proposed 
 
 ## Pending
 
-Match B0 and B1 displacement and late positions, then repeat visual QA.
+Review c35 and c14 and the checker edges in c29 and c15 before freezing.
 
 Original Stage A remains unpassed; six labels, schema, binder, thresholds and old
 failures stay unchanged. Semantic authority: ADR0012.
@@ -140,7 +143,7 @@ owner run intent remain outstanding.
 ## Next commands
 
 ```sh
-python3 -m unittest tests.test_sparse_story_transport_event -v
+python3.14 -m unittest tests.test_stage_a_factorial_heldout_v2 -v
 ```
 
 ```sh
@@ -177,7 +180,7 @@ Relative to approved AEGIS_DATA_DIR:
 
 ## Active agents
 
-One local generator task delegated. No model inference or external review is running.
+No agent is active. No model inference or external review is running.
 
 ## Safety and claims
 

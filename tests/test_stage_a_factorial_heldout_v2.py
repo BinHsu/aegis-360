@@ -135,7 +135,7 @@ class HeldoutFactorialV2Tests(unittest.TestCase):
 
     def test_duplicated_case_is_caught_and_bound_fails_closed(self):
         first, second = pick('F0B0', 'checker')
-        copied = {**second, 'seed': first['seed']}
+        copied = {**second, 'seed': first['seed'], 'late_offset_px': first['late_offset_px']}
         with self.assertRaises(GEN.DedupeError) as caught:
             GEN.produce([first, copied], V1_HASHES, max_reseeds=0)
         reasons = caught.exception.reseed_log[-1]['reasons']
@@ -153,9 +153,12 @@ class HeldoutFactorialV2Tests(unittest.TestCase):
     def test_snapped_checker_put_back_is_rejected(self):
         with mock.patch.object(GEN, 'paint_background', snapped_background):
             with self.assertRaises(GEN.DedupeError) as caught:
-                GEN.produce(pick('F0B0', 'checker', stratum=True)
-                            + pick('F1B0', 'checker', stratum=True)
-                            + pick('F0B0', 'checker'), V1_HASHES, max_reseeds=3)
+                # Keep the v1 anchor so shifted sprites cannot hide a phase collision.
+                cases = (pick('F0B0', 'checker', stratum=True)
+                         + pick('F1B0', 'checker', stratum=True)
+                         + pick('F0B0', 'checker'))
+                GEN.produce([{**case, 'late_offset_px': case['shift_px']} for case in cases],
+                            V1_HASHES, max_reseeds=3)
         # Every seed of the last case repeats an accepted or a frozen v1 image.
         last = caught.exception.reseed_log[-4:]
         self.assertEqual([item['attempt'] for item in last], [0, 1, 2, 3])
@@ -220,6 +223,29 @@ class HeldoutFactorialV2Tests(unittest.TestCase):
                     {'params': first, 'early': GEN.draw_background('checker', 0, 0)},
                     {'params': second, 'early': GEN.draw_background('checker', *offset)})
             self.assertEqual(pair['offset_px'], distance)
+
+    def test_paired_positions_and_displacements_match_across_backgrounds(self):
+        # Compare every paired trial, including stratum S, in generated pixels.
+        cases = GEN.json.loads(
+            (self.stage / 'private/verification.json').read_bytes())['cases']
+        arms = {cell: [c for c in cases if c['cell'] == cell] for cell in V1.CELLS}
+
+        def mask(case, side):
+            path = self.stage / 'private/cases' / case['internal_id'] / f'{side}.png'
+            with Image.open(path) as image:
+                return bytes(map(GEN.MAPPING.sprite_key, image.get_flattened_data()))
+
+        for index, shift in enumerate((32, -32, 48, -64, -32, 32, -48, 64, 32, -32)):
+            with self.subTest(index=index):
+                b0, b1 = arms['F1B0'][index], arms['F1B1'][index]
+                for moved in (b0, b1):
+                    self.assertEqual([t['bbox_dx'] for t in moved['per_tile']], [shift] * 4)
+                self.assertTrue(mask(b0, 'early') == mask(b1, 'early'))
+                end = mask(b1, 'late')
+                for cell, rows in arms.items():
+                    self.assertTrue(mask(rows[index], 'late') == end, cell)
+                    if cell.startswith('F0'):
+                        self.assertTrue(mask(rows[index], 'early') == end, cell)
 
     def test_b1_late_sprite_and_repaint_masks_match_across_movement(self):
         # Compare the rendered pixels, including clipped and partial rings,

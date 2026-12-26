@@ -5,7 +5,7 @@ freeze and results stay as recorded; v2 does not rescore them.
 
 - Generator: `scripts/prepare_stage_a_factorial_heldout_v2.py`
 - Tests: `tests/test_stage_a_factorial_heldout_v2.py`
-- Draft set: `outputs/offset-v2/` on the test host
+- Draft set: `outputs/paired-review4/` on the test host
 
 ## Why v2
 
@@ -41,12 +41,11 @@ images are shared by c01/c02/c06/c22, by c14/c20 and by c18/c40. The 40 cases ho
    engineering thresholds reject both the 1.78% quarry pair and the 1 px
    wave shift even though the latter changes 11% of pixels. They make no
    claim about perceptual independence. Retry seed + attempt up to eight times.
-4. Pair each B1 movement trial with a stationary control of the same sprite
-   layout and replacement fraction. Use signed displacements of +32, −32,
+4. Use the same start and end positions in B0 and B1 for each movement
+   trial. Pair it with a stationary control at the end position. Use signed displacements of +32, −32,
    +48, −64, −32, +32, −48, +64 px in main and +32, −32 px in stratum S.
-   Both sprites finish at half the signed displacement relative to their
-   original anchor. Only the moving sprite starts at the opposite endpoint.
-   Grow the repaint in rectangular rings around that opposite endpoint for
+   All four cells finish at half the signed displacement from the anchor.
+   Only moving sprites start at the opposite endpoint. In B1, grow the repaint in rectangular rings around that opposite endpoint for
    both arms, skipping late ink. This covers the full vacated footprint.
    Match the entire late sprite and replacement masks, including clipped
    rings. The earlier draft centered each patch on the early sprite, which
@@ -60,24 +59,30 @@ images are shared by c01/c02/c06/c22, by c14/c20 and by c18/c40. The 40 cases ho
 
 See [reports](../experiments/stage-a-factorial-heldout-v2/). Two reseeds
 removed 1 px phase neighbors. All 40 passed, with 70 distinct
-rasters and 40 distinct pairs. Closest comparable early pair differed by 3.62%.
+rasters and 40 distinct pairs. Closest comparable early pair differed by 4.69%.
 Reproduce in a fresh directory with Python 3.14.11 and Pillow 12.2.0.
 
 ```sh
 python3.14 scripts/prepare_stage_a_factorial_heldout_v2.py --output outputs/issue2-replay
 ```
 
-The first shuffled read of vertically aligned 320×180 pairs matched 38/40.
-An independent blind read matched 40/40 on the same sheets. Both errors
-in the first read were foreground judgments. At native tile size the c40 stool
-moves 48 px left while the c18 kite stays fixed despite the green repaint.
-No visible old silhouette remained in the ten F1B1 pairs. In c09 brown
-dots fill the area left by the kite, with blue stripes outside the patch.
-The independent reviewer flagged brown tips near the replacement in c15
-and c29. Native panels show the same checker artwork outside both patches,
-including the stationary control. Assess that possible distraction before
-freezing. See visual.json for the ordered judgments. This checks two factors only.
-The previous draft's two reads remain in Git at 677e989.
+At afa0629 only B1 used paired endpoints. B0 still inherited v1 positions,
+so comparing B0 with B1 also changed movement size. The new regression
+failed at all ten trial indices on that version. It compares measured tile
+displacements and rendered foreground masks across the four cells.
+Both moving cells now have six 32 px, two 48 px and two 64 px trials
+(mean 41.6 px overall and 44 px in main). The stationary controls share
+the moving trials’ late masks. This removes an input imbalance. It does
+not establish whether repainting hides movement under ADR 0012.
+
+Two shuffled reads of 320×180 early/late panels scored 38/40 and 40/40
+on the two factors. See visual.json for the ordered judgments. Both misses
+in the first read were foreground judgments on repainted backgrounds.
+At native size the c35 blocks move 32 px right and the c14 cart stays still.
+Neither read found a visible pink trail. The independent reader flagged
+brown edges in c29 and c15. Native tiles show the checker artwork extending
+beyond both patches, including the stationary case. This remains a possible
+distraction. The previous draft and its judgments are in Git at afa0629.
 
 The offline report identifies ADR 0012, stage-a-visible-state-v2 and the
 local prompt digest. This identifies the intended contract. It cannot attest
