@@ -1,0 +1,40 @@
+{
+  "exhausted": false,
+  "maximum_reseeds_per_case": 8,
+  "rejections": [
+    {
+      "attempt": 0,
+      "internal_id": "m07",
+      "reasons": [
+        {
+          "cases": [
+            "m03",
+            "m07"
+          ],
+          "changed_pixel_fraction": 0.23762345679012342,
+          "early_background": "waves",
+          "kind": "near_duplicate",
+          "offset_px": 1
+        }
+      ],
+      "rejected_seed": 97907316
+    },
+    {
+      "attempt": 0,
+      "internal_id": "m22",
+      "reasons": [
+        {
+          "cases": [
+            "m18",
+            "m22"
+          ],
+          "changed_pixel_fraction": 0.1088117283950617,
+          "early_background": "diagonal",
+          "kind": "near_duplicate",
+          "offset_px": 1
+        }
+      ],
+      "rejected_seed": 1623067775
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 # Current handoff
 
-Updated: 2026-12-26T13:27:56+08:00
+Updated: 2026-12-26T14:55:00+08:00
 Repository: aegis-360
-Branch: agent/issue-1
-Baseline commit: facba7f
-Remote status: Draft PR #3 for #1 incorporates origin/main at 7a2ef95. Check CI on the latest head before merge.
-Working tree at checkpoint: Launcher timeout fix, tests and evidence. Preserve untracked scripts/run_cursor_acp_text_review.py and the separate uncommitted AGENTS.md reload rule.
+Branch: agent/issue-2
+Baseline commit: 691caf3
+Remote status: PR #3 merged at 691caf3. Draft PR #4 incorporates 691caf3. Verify CI on its latest head.
+Working tree at checkpoint: paired v2 controls, tests and draft reports ready for review.
 
 ## Objective
 
@@ -20,6 +20,10 @@ For #1, cancel policy delivery permanently on timeout and refuse publication.
 
 ## Last completed milestone
 
+Issue #2 adds synthetic QA, an offline callback/replay runner and a v2
+failure binder. Replay retains earlier observations on a bad capture and
+reports the affected packet separately from model failures. See
+docs/experiments/stage-a-factorial-heldout-v2/ for draft evidence.
 The coordinator requires both PGID and SID ownership. Late ownership after
 timeout enables group cleanup without registering the closed writer again.
 
@@ -46,7 +50,7 @@ Not a Stage A pass. No evidence yet that v2 improves accuracy.
 ## Repository state
 
 Stage A work through facba7f is on origin/main. v1 grammar, schema, binder, generator,
-mapping, checker and freezes are hash-pinned and unchanged; v2 is new files.
+mapping, checker and freezes are hash-pinned and unchanged; only v2 changes here.
 
 ## Verified
 
@@ -88,11 +92,15 @@ launcher and substitute descendant boundaries. Handoff and diff checks pass.
   stay open after weak values, v1 after status abstain leaves 0 of 10 open.
   Evidence: docs/experiments/stage-a-grammar-contract-v2-replay-evidence.json.
   The 4B and 8B tokenizer files are byte-identical.
-- v2 draft set re-hashed from disk: 40 cases, 70 distinct PNGs, none shared
-  across cases, none from v1; pixel verifier passes 40/40; one re-seed used.
-- 208 Stage A tests pass, zero skips (Swift emit test runs on macOS only, not CI).
-- CI portability, confirmed by the facba7f CI run: CI installs Pillow 12.2.0; three tests skip
-  without the external disk; one frozen-PNG-hash test skips on zlib-ng Pillow wheels.
+- Python 3.14.11, Pillow 12.2.0. Portable discovery ran 1,171 tests with
+  90 skips and no failures. Stage A skips include three external-data tests
+  and a classic-zlib PNG reference. All 160 draft file and RGB hashes matched.
+- Draft generation verified 40/40, 70 distinct rasters and no v1 RGB overlap.
+  All four arms share late positions. Both movement arms average 41.6 px
+  overall and 44 px in main. The regression failed all ten indices before
+  pairing B0. Shuffled reads scored 38/40 and 40/40. Native inspection
+  confirmed c35 moves and c14 stays fixed. No visible ghost.
+- Replay tests pass for missing, changed, oversized and malformed captures.
 
 ## Rejected
 
@@ -103,7 +111,7 @@ withdrew ablation. Vision GELU disagreement was adjudicated by Claude; proposed 
 
 ## Pending
 
-Bin to decide whether substitute descendant coverage suffices for #1.
+Review c35 and c14 and the checker edges in c29 and c15 before freezing.
 
 Original Stage A remains unpassed; six labels, schema, binder, thresholds and old
 failures stay unchanged. Semantic authority: ADR0012.
@@ -124,25 +132,18 @@ meaning remain unresolved policy counterexamples.
 Open ADR0012 challenge: all 16 non-abstained v1 B1 cases answered foreground
 absent, so F0B1 6/8 correct is not evidence of perception.
 
-Owner decisions needed before any v2 freeze or run:
-1. F1B1 ghost. The repaint leaves a sprite-shaped patch of old background where
-   the sprite was, only in F1B1. v1 has it too, so it is a possible confound in
-   the v1 F1B1 0/8 (untested). Fixing it changes the repaint and the
-   replaced_fraction definition. Recommendation: fix before freezing.
-2. Near-duplicates. Closest early images differ in 1.78% of pixels (m20/m24);
-   m03/m07 differ by a 1 px offset. Recommendation: set a minimum difference.
-3. Run design. v2 changes grammar, prompt and images together. Recommendation:
-   run v1 and v2 contracts on the same new set so an effect can be attributed.
-
-Still to build before a run: v2 adapter/runner and a v2 operational-failure
-binder (the v1 failure functions would reject valid v2 output). Then fresh blind
-labels, a freeze and a new owner run intent. Do not compare v1 and v2 abstention
-rates: one non-weak field makes a v2 document observed.
+Before freezing, review the replacement geometry and independent labels.
+Choose a fresh private permutation seed because the draft assignment is public.
+The v1 ghost may have affected F1B1 (0/8). This remains untested. Compare
+both contracts on the same new images to separate input and contract effects.
+Do not compare abstention rates directly. One non-weak v2 field suffices
+for observed status. Native integration, runtime sealing, a freeze and a new
+owner run intent remain outstanding.
 
 ## Next commands
 
 ```sh
-python3 -m unittest tests.test_sparse_story_transport_event -v
+python3.14 -m unittest tests.test_stage_a_factorial_heldout_v2 -v
 ```
 
 ```sh

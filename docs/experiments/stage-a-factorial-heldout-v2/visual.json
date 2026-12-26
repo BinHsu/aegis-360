@@ -1,0 +1,408 @@
+{
+  "layout": "320x180 early above late, shuffled numbered pairs",
+  "scope": "Two factors only. No acceptance authority.",
+  "read": [
+    {
+      "case": "c10",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c33",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c05",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c04",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c24",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c13",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c12",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c25",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c36",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c29",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c31",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c40",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c23",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c28",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c27",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c34",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c17",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c21",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c30",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c02",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c32",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c16",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c39",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c08",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c18",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c22",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c07",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c38",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c09",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c20",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c37",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c11",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c19",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c35",
+      "observed": "F0B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c26",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c14",
+      "observed": "F1B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c01",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c03",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c15",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c06",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    }
+  ],
+  "independent": [
+    {
+      "case": "c10",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c33",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c05",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c04",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c24",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c13",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c12",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c25",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c36",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c29",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c31",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c40",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c23",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c28",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c27",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c34",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c17",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c21",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c30",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c02",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c32",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c16",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c39",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c08",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c18",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c22",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c07",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c38",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c09",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c20",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c37",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c11",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c19",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    },
+    {
+      "case": "c35",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c26",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c14",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c01",
+      "observed": "F0B0",
+      "expected": "F0B0"
+    },
+    {
+      "case": "c03",
+      "observed": "F0B1",
+      "expected": "F0B1"
+    },
+    {
+      "case": "c15",
+      "observed": "F1B1",
+      "expected": "F1B1"
+    },
+    {
+      "case": "c06",
+      "observed": "F1B0",
+      "expected": "F1B0"
+    }
+  ]
+}

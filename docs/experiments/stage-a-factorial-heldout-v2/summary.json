@@ -1,0 +1,292 @@
+{
+  "acceptance_authority": false,
+  "counts": {
+    "F0B0": {
+      "main": 8,
+      "stratum_s": 2
+    },
+    "F0B1": {
+      "main": 8,
+      "stratum_s": 2
+    },
+    "F1B0": {
+      "main": 8,
+      "stratum_s": 2
+    },
+    "F1B1": {
+      "main": 8,
+      "stratum_s": 2
+    }
+  },
+  "distinct_pairs": 40,
+  "distinct_png": 70,
+  "hash_basis": "960x540 RGB row-major bytes",
+  "manifest_sha256": "e956762f61f9ad8cedf30a7fc497faf842a6ee1de03cae9dc246b5f87c5c8dab",
+  "mapping_sha256": "8b815c4095771615269214798849d2d900eb3752587af68e2545a249686900f2",
+  "master_seed": 90417263,
+  "max_displacement_error_px": 0.0,
+  "max_replaced_fraction_error": 4.415790868073088e-06,
+  "minimum_changed_fraction": 0.03,
+  "minimum_offset_px": 2,
+  "model_calls": 0,
+  "nearest_early_pairs": [
+    {
+      "cases": [
+        "s04",
+        "s08"
+      ],
+      "changed_pixel_fraction": 0.04689043209876542,
+      "early_background": "quarry",
+      "offset_px": 5
+    },
+    {
+      "cases": [
+        "s02",
+        "s06"
+      ],
+      "changed_pixel_fraction": 0.05188850308641979,
+      "early_background": "quarry",
+      "offset_px": 6
+    },
+    {
+      "cases": [
+        "m02",
+        "m06"
+      ],
+      "changed_pixel_fraction": 0.1099768518518518,
+      "early_background": "quarry",
+      "offset_px": 3
+    },
+    {
+      "cases": [
+        "s02",
+        "s04"
+      ],
+      "changed_pixel_fraction": 0.1299131944444445,
+      "early_background": "quarry",
+      "offset_px": 5
+    },
+    {
+      "cases": [
+        "s02",
+        "s08"
+      ],
+      "changed_pixel_fraction": 0.1304822530864198,
+      "early_background": "quarry",
+      "offset_px": 4
+    },
+    {
+      "cases": [
+        "s04",
+        "s06"
+      ],
+      "changed_pixel_fraction": 0.13440586419753087,
+      "early_background": "quarry",
+      "offset_px": 5
+    },
+    {
+      "cases": [
+        "m09",
+        "m13"
+      ],
+      "changed_pixel_fraction": 0.14847222222222223,
+      "early_background": "quarry",
+      "offset_px": 3
+    },
+    {
+      "cases": [
+        "s06",
+        "s08"
+      ],
+      "changed_pixel_fraction": 0.1544347993827161,
+      "early_background": "quarry",
+      "offset_px": 6
+    },
+    {
+      "cases": [
+        "m27",
+        "m31"
+      ],
+      "changed_pixel_fraction": 0.16969135802469137,
+      "early_background": "quarry",
+      "offset_px": 4
+    },
+    {
+      "cases": [
+        "m20",
+        "m24"
+      ],
+      "changed_pixel_fraction": 0.18694444444444447,
+      "early_background": "quarry",
+      "offset_px": 3
+    },
+    {
+      "cases": [
+        "m25",
+        "m29"
+      ],
+      "changed_pixel_fraction": 0.3186805555555555,
+      "early_background": "diagonal",
+      "offset_px": 7
+    },
+    {
+      "cases": [
+        "s01",
+        "s07"
+      ],
+      "changed_pixel_fraction": 0.3194155092592592,
+      "early_background": "checker",
+      "offset_px": 20
+    },
+    {
+      "cases": [
+        "m11",
+        "m15"
+      ],
+      "changed_pixel_fraction": 0.3369598765432099,
+      "early_background": "diagonal",
+      "offset_px": 6
+    },
+    {
+      "cases": [
+        "s01",
+        "s05"
+      ],
+      "changed_pixel_fraction": 0.39568865740740744,
+      "early_background": "checker",
+      "offset_px": 21
+    },
+    {
+      "cases": [
+        "m19",
+        "m23"
+      ],
+      "changed_pixel_fraction": 0.3981404320987655,
+      "early_background": "checker",
+      "offset_px": 8
+    },
+    {
+      "cases": [
+        "s03",
+        "s07"
+      ],
+      "changed_pixel_fraction": 0.3987229938271605,
+      "early_background": "checker",
+      "offset_px": 25
+    },
+    {
+      "cases": [
+        "s05",
+        "s07"
+      ],
+      "changed_pixel_fraction": 0.402181712962963,
+      "early_background": "checker",
+      "offset_px": 15
+    },
+    {
+      "cases": [
+        "m12",
+        "m16"
+      ],
+      "changed_pixel_fraction": 0.4090972222222222,
+      "early_background": "checker",
+      "offset_px": 8
+    },
+    {
+      "cases": [
+        "s03",
+        "s05"
+      ],
+      "changed_pixel_fraction": 0.42415123456790127,
+      "early_background": "checker",
+      "offset_px": 20
+    },
+    {
+      "cases": [
+        "m28",
+        "m32"
+      ],
+      "changed_pixel_fraction": 0.4486882716049383,
+      "early_background": "waves",
+      "offset_px": 3
+    },
+    {
+      "cases": [
+        "m26",
+        "m30"
+      ],
+      "changed_pixel_fraction": 0.4738117283950617,
+      "early_background": "checker",
+      "offset_px": 14
+    },
+    {
+      "cases": [
+        "m10",
+        "m14"
+      ],
+      "changed_pixel_fraction": 0.5054012345679013,
+      "early_background": "waves",
+      "offset_px": 4
+    },
+    {
+      "cases": [
+        "m01",
+        "m05"
+      ],
+      "changed_pixel_fraction": 0.5085648148148147,
+      "early_background": "checker",
+      "offset_px": 17
+    },
+    {
+      "cases": [
+        "m03",
+        "m07"
+      ],
+      "changed_pixel_fraction": 0.5346064814814815,
+      "early_background": "waves",
+      "offset_px": 4
+    },
+    {
+      "cases": [
+        "m17",
+        "m21"
+      ],
+      "changed_pixel_fraction": 0.557608024691358,
+      "early_background": "waves",
+      "offset_px": 5
+    },
+    {
+      "cases": [
+        "s01",
+        "s03"
+      ],
+      "changed_pixel_fraction": 0.5763117283950617,
+      "early_background": "checker",
+      "offset_px": 26
+    },
+    {
+      "cases": [
+        "m18",
+        "m22"
+      ],
+      "changed_pixel_fraction": 0.6140817901234568,
+      "early_background": "diagonal",
+      "offset_px": 15
+    },
+    {
+      "cases": [
+        "m04",
+        "m08"
+      ],
+      "changed_pixel_fraction": 0.6488503086419752,
+      "early_background": "diagonal",
+      "offset_px": 15
+    }
+  ],
+  "permutation_seed": 36251908,
+  "pillow": "12.2.0",
+  "reseeds_used": 2,
+  "status": "draft_unfrozen_unrun",
+  "v1_png_overlap": 0,
+  "verified_cases": 40
+}
