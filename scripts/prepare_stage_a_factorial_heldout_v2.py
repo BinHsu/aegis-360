@@ -1,24 +1,13 @@
 #!/usr/bin/env python3
 """Draft v2 held-out 2x2 factorial panels. No model calls and no network.
 
-v1 snapped the checker phase to its 30 px step, so 17 phases gave two
-patterns and several cases shared a PNG. v2 draws sub-step x and y offsets
-over the full pattern period and rejects any PNG that appears in two cases or
-in the frozen v1 set. Truth mapping, pixel verifier, plan structure, sprites,
-compositing and the B1 repaint are the v1 code, imported unchanged.
-
-Open ADR 0012 challenge, NOT solved here: in v1 the 4B observer answered
-foreground absent in all 16 non-abstained B1 cases. The B1 repaint may swamp
-the foreground signal. v2 keeps the same repaint method on purpose, so a
-later test can address that question separately.
-
-Also inherited: the repaint skips pixels that were sprite in the early image,
-so in F1B1 the vacated area still shows the old background as a sprite-shaped
-patch. That is a visible cue unique to F1B1.
+Compare decoded RGB panels, including a reconstruction of the pinned v1 plan.
+Synthetic separation does not resolve the ADR 0012 background-swamping question.
 """
 
 from __future__ import annotations
 
+import argparse
 import functools
 import importlib.util
 import json
@@ -32,8 +21,7 @@ import PIL
 
 
 REPO = Path(__file__).resolve().parents[1]
-ROOT = Path('/Volumes/T7/aegis-360-items')
-STAGE = ROOT / 'build/stage-a-factorial-heldout-v2-draft'
+STAGE = REPO / 'outputs/stage-a-factorial-heldout-v2'
 V1_FREEZE = REPO / 'docs/experiments/stage-a-factorial-heldout-freeze-v1.json'
 V1_FREEZE_SHA256 = '979efe19477387366b5f8218e507c4f43e8f7995122187933edead9419992e5d'
 MASTER_SEED = 90417263
@@ -62,7 +50,6 @@ def _load(name):
 
 
 V1 = _load('prepare_stage_a_factorial_heldout.py')
-CHECK = V1.CHECK
 MAPPING = V1.MAPPING
 TILE_W = V1.TILE_W
 TILE_H = V1.TILE_H
@@ -149,19 +136,84 @@ def paint_background(name: str, ox: int, oy: int) -> Image.Image:
 
 
 def _v2_renderer():
-    """A private v1 module instance whose only change is the phase source.
-
-    Tiling, compositing and the B1 repaint therefore stay v1 code. Other
-    loads of the v1 generator, including V1 above, are not affected.
-    """
+    """Isolate v2 phase and repaint changes from the frozen generator."""
     module = _load('prepare_stage_a_factorial_heldout.py')
     module.phase_for = lambda seed, tile_index, _tile_mode: (seed, tile_index)
     module.paint_background = lambda name, phase: paint_background(
         name, *phase_xy(*phase, name))
+    module.repaint_fraction = repaint_fraction
     return module
 
 
+REPLACED_FRACTION_DEFINITION = (
+    'Fraction of late non-sprite pixels differing from the unobstructed '
+    'early background, including the vacated footprint. In B1 every vacated '
+    'pixel must change, independently of the fraction tolerance.'
+)
+
+
+def repaint_fraction(early, late, pattern, target):
+    # Start with a rectangle containing the entire early sprite. Grow it in
+    # rectangular rings so even partial replacements leave no silhouette.
+    before, after, paint = early.load(), late.load(), pattern.load()
+    sprite = [(x, y) for y in range(TILE_H) for x in range(TILE_W)
+              if MAPPING.sprite_key(before[x, y])]
+    xs, ys = zip(*sprite)
+    left, right, top, bottom = min(xs), max(xs), min(ys), max(ys)
+    rings = [[] for _ in range(max(TILE_W, TILE_H))]
+    for y in range(TILE_H):
+        for x in range(TILE_W):
+            if not MAPPING.sprite_key(after[x, y]):
+                rings[max(0, left-x, x-right, top-y, y-bottom)].append((x, y))
+    remaining = round(target * sum(map(len, rings)))
+    if remaining < len(rings[0]) or target > 1:
+        raise ValueError('replacement cannot cover sprite rectangle')
+    for ring in rings:
+        for point in ring[:remaining]:
+            after[point] = V1.contrasting(after[point], paint[point])
+        remaining -= len(ring)
+        if remaining <= 0:
+            break
+
+
 RENDER = _v2_renderer()
+RENDER.MAPPING.REPLACED_FRACTION_DEFINITION = REPLACED_FRACTION_DEFINITION
+
+
+def bare_background(params):
+    return V1.assemble([
+        paint_background(params['early_background'], *phase_xy(
+            params['seed'], 0 if params['tile_mode'] == 'identical' else tile,
+            params['early_background'])) for tile in range(4)])
+
+
+def verify_case(early, late, params):
+    # Reuse v1 displacement and tile checks with an isolated fraction oracle.
+    checker = _load('check_stage_a_factorial_heldout.py')
+    bare = bare_background(params)
+    measure = checker.measure_replaced_fraction
+    checker.measure_replaced_fraction = lambda first, last: measure(bare, last)
+    report = checker.verify_case(early, late, params)
+    if params['background_replaced'] and early.size == late.size == bare.size:
+        for old, new, background in zip(early.get_flattened_data(),
+                                       late.get_flattened_data(),
+                                       bare.get_flattened_data()):
+            if MAPPING.sprite_key(old) and new == background:
+                report['failures'].append('old background in vacated footprint')
+                report['ok'] = False
+                break
+    return report
+
+
+def pixel_hash(image):
+    if image.mode != 'RGB' or image.size != (V1.PANEL_W, V1.PANEL_H):
+        raise ValueError('expected RGB panel')
+    return V1.sha256_bytes(image.tobytes())
+
+
+def disk_hash(path):
+    with Image.open(path) as image:
+        return pixel_hash(image)
 
 
 def render_case(params):
@@ -169,21 +221,48 @@ def render_case(params):
 
 
 def load_v1_records():
-    """Frozen v1 PNG hashes and cells, read-only and pinned by file hash."""
+    """Reconstruct v1 by frozen opaque assignment, independent of PNG codec."""
+    if V1.sha256_bytes(Path(V1.__file__).read_bytes()) != (
+            'cab76a067c827b9d81a0bf4aacfc2d6e4118cbcc7a48f785684e223259ee474f'):
+        raise RuntimeError('v1 reconstruction source changed')
     data = V1_FREEZE.read_bytes()
     if V1.sha256_bytes(data) != V1_FREEZE_SHA256:
         raise RuntimeError('v1 freeze file changed')
-    freeze = json.loads(data)
-    hashes = freeze['blind_snapshot_png_sha256']
-    return [
-        {
-            'case_id': case['opaque_id'],
-            'cell': case['cell'],
-            'early': hashes[f"{case['opaque_id']}/early.png"],
-            'late': hashes[f"{case['opaque_id']}/late.png"],
-        }
-        for case in freeze['cases']
-    ]
+    plan = {item['internal_id']: item for item in V1.build_plan()}
+    records = []
+    for case in json.loads(data)['cases']:
+        params = plan[case['internal_id']]
+        if params['cell'] != case['cell']:
+            raise RuntimeError('v1 cell mismatch')
+        early, late = V1.render_case(params)
+        records.append({'case_id': case['opaque_id'], 'cell': case['cell'],
+                        'early': pixel_hash(early), 'late': pixel_hash(late)})
+    return records
+
+
+MIN_CHANGED = 0.03
+MIN_OFFSET = 2
+
+
+def separation(first, second):
+    a, b = first['params'], second['params']
+    name = a['early_background']
+    if name != b['early_background'] or a['sprite_ids'] != b['sprite_ids']:
+        return None
+    red, green, blue = ImageChops.difference(first['early'], second['early']).split()
+    peak = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+    distances = []
+    for tile in range(1 if a['tile_mode'] == 'identical' else 4):
+        ax, ay = phase_xy(a['seed'], tile, name)
+        bx, by = phase_xy(b['seed'], tile, name)
+        w, h = PERIODS[name]
+        # Checker parity is also invariant under a half-period diagonal shift.
+        distances.append(min(max(min((x-y) % n, (y-x) % n)
+                                 for x, y, n in ((ax, bx+d, w), (ay, by+d, h)))
+                             for d in ((0, 30) if name == 'checker' else (0,))))
+    return {'cases': [a['internal_id'], b['internal_id']],
+            'early_background': name, 'offset_px': max(distances),
+            'changed_pixel_fraction': 1 - peak.histogram()[0] / (peak.width * peak.height)}
 
 
 def dedupe_violations(records, forbidden=frozenset()):
@@ -237,12 +316,18 @@ def produce(plan, forbidden, max_reseeds: int = MAX_RESEEDS_PER_CASE):
             record = {
                 'case_id': current['internal_id'],
                 'cell': current['cell'],
-                'early': V1.sha256_bytes(png['early']),
-                'late': V1.sha256_bytes(png['late']),
+                'early': pixel_hash(early),
+                'late': pixel_hash(late),
             }
             reasons = dedupe_violations(records + [record], forbidden)
             if not reasons:
-                report = CHECK.verify_case(early, late, current)
+                for prior in produced:
+                    pair = separation(prior, {'params': current, 'early': early})
+                    if pair and (pair['changed_pixel_fraction'] < MIN_CHANGED
+                                 or pair['offset_px'] < MIN_OFFSET):
+                        reasons.append({'kind': 'near_duplicate', **pair})
+            if not reasons:
+                report = verify_case(early, late, current)
                 if report['ok']:
                     break
                 reasons = [{'kind': 'verifier', 'cases': [current['internal_id']],
@@ -271,8 +356,8 @@ def disk_records(snapshot_dir: Path, assignment: dict, cells: dict):
         {
             'case_id': opaque,
             'cell': cells[internal_id],
-            'early': V1.sha256_bytes((snapshot_dir / opaque / 'early.png').read_bytes()),
-            'late': V1.sha256_bytes((snapshot_dir / opaque / 'late.png').read_bytes()),
+            'early': disk_hash(snapshot_dir / opaque / 'early.png'),
+            'late': disk_hash(snapshot_dir / opaque / 'late.png'),
         }
         for opaque, internal_id in assignment.items()
     ]
@@ -283,20 +368,9 @@ def nearest_early_pairs(produced):
     pairs = []
     for index, first in enumerate(produced):
         for second in produced[index + 1:]:
-            keys = [(item['params']['sprite_ids'], item['params']['early_background'])
-                    for item in (first, second)]
-            if keys[0] != keys[1]:
-                continue
-            red, green, blue = ImageChops.difference(
-                first['early'], second['early']).split()
-            peak = ImageChops.lighter(ImageChops.lighter(red, green), blue)
-            total = peak.size[0] * peak.size[1]
-            pairs.append({
-                'cases': [first['params']['internal_id'], second['params']['internal_id']],
-                'sprite_id': first['params']['sprite_id'],
-                'early_background': keys[0][1],
-                'changed_pixel_fraction': (total - peak.histogram()[0]) / total,
-            })
+            pair = separation(first, second)
+            if pair:
+                pairs.append(pair)
     return sorted(pairs, key=lambda item: item['changed_pixel_fraction'])
 
 
@@ -307,17 +381,19 @@ def generate(stage: Path = STAGE, master_seed: int = MASTER_SEED,
         raise FileNotFoundError(stage.parent)
     if stage.exists():
         raise FileExistsError(stage)
-    v1_records = load_v1_records()
-    forbidden = {record[side] for record in v1_records for side in ('early', 'late')}
     # Hash the mapping from its source bytes before any image is rendered.
-    mapping_bytes = V1.MAPPING_PATH.read_bytes()
+    mapping_bytes = V1.MAPPING_PATH.read_bytes() + (
+        f'\nREPLACED_FRACTION_DEFINITION = {REPLACED_FRACTION_DEFINITION!r}\n'
+    ).encode()
     mapping_sha = V1.sha256_bytes(mapping_bytes)
     private = stage / 'private'
     private.mkdir(parents=True, mode=0o700)
     os.chmod(stage, 0o700)
     (private / 'mapping.py').write_bytes(mapping_bytes)
     (private / 'mapping.sha256').write_text(mapping_sha + '\n')
-    plan = V1.build_plan(master_seed)
+    v1_records = load_v1_records()
+    forbidden = {record[side] for record in v1_records for side in ('early', 'late')}
+    plan = RENDER.build_plan(master_seed)
     (private / 'plan.json').write_bytes(V1.canonical_json(plan))
     try:
         produced, reseed_log = produce(plan, forbidden)
@@ -353,6 +429,7 @@ def generate(stage: Path = STAGE, master_seed: int = MASTER_SEED,
         'mapping_sha256': mapping_sha,
         'mapping_hashed_before_images': True,
         'displacement_tolerance_px': MAPPING.DISPLACEMENT_TOLERANCE_PX,
+        'replaced_fraction_definition': REPLACED_FRACTION_DEFINITION,
         'replaced_fraction_tolerance': MAPPING.REPLACED_FRACTION_TOLERANCE,
         'cases': cases,
     }))
@@ -379,6 +456,7 @@ def generate(stage: Path = STAGE, master_seed: int = MASTER_SEED,
     manifest = V1.canonical_json({'files': [
         {
             'path': path.relative_to(stage).as_posix(),
+            'pixel_sha256': disk_hash(path),
             'bytes': path.stat().st_size,
             'sha256': V1.sha256_bytes(path.read_bytes()),
         }
@@ -397,6 +475,9 @@ def generate(stage: Path = STAGE, master_seed: int = MASTER_SEED,
         'manifest_sha256': V1.sha256_bytes(manifest),
         'verified_cases': len(produced),
         'counts': V1._counts(produced),
+        'hash_basis': '960x540 RGB row-major bytes',
+        'minimum_changed_fraction': MIN_CHANGED,
+        'minimum_offset_px': MIN_OFFSET,
         'distinct_png': len(hashes),
         'distinct_pairs': len({(item['early'], item['late']) for item in written}),
         'v1_png_overlap': len(hashes & forbidden),
@@ -412,7 +493,11 @@ def generate(stage: Path = STAGE, master_seed: int = MASTER_SEED,
 
 
 def main():
-    summary = generate()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=STAGE)
+    args = parser.parse_args()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    summary = generate(args.output)
     summary['nearest_early_pairs'] = summary['nearest_early_pairs'][:3]
     print(json.dumps(summary, sort_keys=True))
 

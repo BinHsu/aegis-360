@@ -190,8 +190,8 @@ Prior 4B, 8B and v1 held-out 2x2 diagnostics are consumed and must not be rerun;
 a Stage A pass (held-out verdict H2, seal 979efe19..., ADR0012 retained). The binder is
 faithful and the image shift reaches the model, which responds weakly.
 
-2026-12-25: a v2 observation contract (ten fields, derived status) and a draft
-duplicate-free v2 held-out set exist, verified without inference. The set is unfrozen:
-the F1B1 ghost patch, near-duplicates and the run design need owner decisions first. See
-`docs/handoff/current.md` and `docs/design/stage-a-factorial-heldout-v2.md`. ADR0012,
-label or threshold changes stay with the owner. No publication is authorized.
+The v2 ten-field contract now has an offline diagnostic runner and failure
+binder. The regenerated 40-case draft passes pixel checks. Blind foreground
+judgments differed by presentation and reviewer. Review before freezing.
+See `docs/handoff/current.md` and `docs/design/stage-a-factorial-heldout-v2.md`.
+No new inference or change to ADR 0012, labels or thresholds for acceptance.

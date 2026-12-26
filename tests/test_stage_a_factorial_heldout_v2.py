@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from PIL import features
+from PIL import Image
 
 
 def load(name):
@@ -100,6 +100,11 @@ class HeldoutFactorialV2Tests(unittest.TestCase):
         ])
 
     def test_full_v2_set_is_clean_on_disk(self):
+        plan = GEN.json.loads((self.stage / 'private/plan.json').read_bytes())
+        self.assertEqual(plan[0]['expected_truth']['policy']['replaced_fraction'],
+                         GEN.REPLACED_FRACTION_DEFINITION)
+        self.assertNotEqual(V1.MAPPING.REPLACED_FRACTION_DEFINITION,
+                            GEN.REPLACED_FRACTION_DEFINITION)
         self.assertEqual(len(self.records), 40)
         self.assertEqual(GEN.dedupe_violations(self.records, V1_HASHES), [])
         hashes = {record[side] for record in self.records for side in ('early', 'late')}
@@ -125,7 +130,7 @@ class HeldoutFactorialV2Tests(unittest.TestCase):
         for case in cases:
             images = GEN.render_case({**by_id[case['internal_id']], 'seed': case['seed']})
             self.assertEqual(
-                [V1.sha256_bytes(V1.png_bytes(image)) for image in images],
+                [GEN.pixel_hash(image) for image in images],
                 [case['early_sha256'], case['late_sha256']], case['internal_id'])
 
     def test_duplicated_case_is_caught_and_bound_fails_closed(self):
@@ -188,13 +193,47 @@ class HeldoutFactorialV2Tests(unittest.TestCase):
         frozen = next(item for item in V1_RECORDS if item['case_id'] == 'c17')
         self.assertEqual(*(module.render_case(params)[0].tobytes()
                            for module in (fresh, V1)))
-        # The frozen hashes cover PNG bytes deflated by classic zlib. PyPI
-        # Pillow wheels bundle zlib-ng, which packs equal pixels differently.
-        if features.check_feature('zlib_ng'):
-            self.skipTest('frozen v1 PNG hashes need Pillow built with classic zlib')
-        for module in (fresh, V1):
-            early, _late = module.render_case(params)
-            self.assertEqual(V1.sha256_bytes(V1.png_bytes(early)), frozen['early'])
+        self.assertEqual(GEN.pixel_hash(fresh.render_case(params)[0]), frozen['early'])
+
+    def test_codec_independent_overlap(self):
+        path = self.stage / 'blind-snapshot/c01/early.png'
+        other = self.stage / 'alternate.png'
+        with Image.open(path) as image:
+            image.save(other, compress_level=0)
+        self.assertNotEqual(path.read_bytes(), other.read_bytes())
+        self.assertEqual(GEN.disk_hash(other), GEN.disk_hash(path))
+        self.assertIn('forbidden_png', kinds(GEN.dedupe_violations(
+            self.records, {GEN.disk_hash(other)})))
+
+    def test_near_duplicates_reseed_for_both_reasons(self):
+        log = GEN.json.loads((self.stage / 'private/reseed-log.json').read_bytes())
+        reasons = {r['internal_id']: r['reasons'][0] for r in log['rejections']}
+        self.assertEqual(reasons['m07']['offset_px'], 1)
+        self.assertLess(reasons['m24']['changed_pixel_fraction'], GEN.MIN_CHANGED)
+        for pair in self.summary['nearest_early_pairs']:
+            self.assertGreaterEqual(pair['changed_pixel_fraction'], GEN.MIN_CHANGED)
+            self.assertGreaterEqual(pair['offset_px'], GEN.MIN_OFFSET)
+
+    def test_vacated_pixels_are_in_denominator_and_must_all_change(self):
+        params = next(p for p in V1.build_plan(GEN.MASTER_SEED) if p['cell'] == 'F1B1')
+        early, late = GEN.render_case(params)
+        bare = GEN.bare_background(params)
+        report = GEN.verify_case(early, late, params)
+        self.assertTrue(report['ok'])
+        self.assertEqual(report['replaced_fraction_visible_pixels'],
+                         late.width * late.height - V1._key_count(late))
+        vacated = []
+        for y in range(GEN.TILE_H):
+            for x in range(GEN.TILE_W):
+                if (GEN.MAPPING.sprite_key(early.getpixel((x, y))) and
+                        not GEN.MAPPING.sprite_key(late.getpixel((x, y)))):
+                    vacated.append((x, y))
+                    self.assertNotEqual(late.getpixel((x, y)), bare.getpixel((x, y)))
+        self.assertTrue(vacated)
+        point = vacated[0]
+        late.putpixel(point, bare.getpixel(point))
+        self.assertIn('old background in vacated footprint',
+                      GEN.verify_case(early, late, params)['failures'])
 
 
 if __name__ == '__main__':
